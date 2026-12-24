@@ -271,7 +271,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
   ];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       {/* Sharp Bottom-Bordered Horizontal Ledger Tabs (ZERO pills) */}
       <div
         role="tablist"
@@ -322,7 +322,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                   Complete Supreme Court Archive (1950 to 2026)
                 </p>
                 <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
-                  Annual Constitution Bench Share Across 77 Years
+                  Annual Constitution Bench Share Across 76 Years
                 </h2>
                 <p className="mt-0.5 font-sans text-[13px] text-muted">
                   Hover or select any annual column to inspect total rulings, five-judge benches, and median waiting time.
@@ -349,7 +349,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
 
             {loading.timeline || !timelineData ? (
               <div className="py-16 text-center font-mono text-xs text-muted">
-                Loading 77-year Supreme Court series...
+                Loading 76-year Supreme Court series...
               </div>
             ) : (
               <>
@@ -417,7 +417,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                             <tr key={`${c.cji}-${c.start}`} className="transition-colors hover:bg-wash/60">
                               <td className="py-2.5 pr-4 font-medium text-ink">{c.cji}</td>
                               <td className="px-4 py-2.5 font-mono text-xs text-muted">
-                                {c.start.slice(0, 4)} to {c.end.slice(0, 4)}
+                                {c.start.slice(0, 4)} to {Math.min(2026, Number(c.end.slice(0, 4)))}
                               </td>
                               <td className="px-4 py-2.5 text-right font-mono tabular-nums text-body">
                                 {c.total_judgments.toLocaleString()}

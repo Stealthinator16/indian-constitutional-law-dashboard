@@ -527,7 +527,7 @@ export const STORIES: StoryChapter[] = [
     accentColor: '#C43E29',
     era: '1950 to 2026',
     title: 'The Vanishing Constitution Bench',
-    subtitle: 'A 77-year census of all 38,429 Supreme Court judgments reveals how five-judge benches quietly disappeared.',
+    subtitle: 'A 76-year census of all 38,429 Supreme Court judgments reveals how five-judge benches quietly disappeared.',
     oneLineHook: 'In the 1950s, four in ten Supreme Court rulings came from five-judge Constitution Benches. Today, barely one in a hundred do.',
     heroStat: {
       value: '40.4% → 1.1%',
@@ -551,7 +551,7 @@ export const STORIES: StoryChapter[] = [
       },
     ],
     whatWeLookedAt:
-      'Article 145(3) of India\'s Constitution requires at least five judges to decide any "substantial question of constitutional law." We ran a complete 77-year census of all 38,429 reported Supreme Court judgments from 1950 to 2026, plus a full-text audit of 50 recent 2025 to 2026 rulings.',
+      'Article 145(3) of India\'s Constitution requires at least five judges to decide any "substantial question of constitutional law." We ran a complete 76-year census of all 38,429 reported Supreme Court judgments from 1950 to 2026, plus a full-text audit of 50 recent 2025 to 2026 rulings.',
     whatWeFound:
       'The Constitution Bench has nearly vanished from daily Indian law. Its share of Supreme Court judgments collapsed 37-fold, from 40.4% in the 1950s to roughly 1.1% over the last three decades. Today, tiny two- and three-judge benches decide 93.6% of fundamental rights writs, and not a single one of the 50 recent rulings we audited even mentioned Article 145(3). Meanwhile, waiting times for a five-judge bench jumped sixfold, from 1 year to 6 years.',
     whyItMatters:
@@ -572,11 +572,11 @@ export const STORIES: StoryChapter[] = [
         { label: '2010s', value: 1.17, displayValue: '1.2%', note: '93 of 7,931 rulings' },
         { label: '2020s', value: 1.1, displayValue: '1.1%', note: '56 of 5,108 rulings' },
       ],
-      footnote: 'Complete 77-year census of 38,429 Supreme Court judgments (1950 to 2026).',
+      footnote: 'Complete 76-year census of 38,429 Supreme Court judgments (1950 to 2026).',
     },
     pdfPath: 'downloads/p06_art145_main.pdf',
     csvDownloads: [
-      { label: 'Annual Supreme Court Series 1950 to 2026 (77 yrs)', path: 'downloads/p06_art145_annual_series.csv' },
+      { label: 'Annual Supreme Court Series 1950 to 2026 (76 yrs)', path: 'downloads/p06_art145_annual_series.csv' },
       { label: 'Chief Justice Era Summary (53 CJIs)', path: 'downloads/p06_art145_cji_era_summary.csv' },
     ],
     researchMethodNote:

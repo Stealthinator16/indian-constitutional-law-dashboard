@@ -234,19 +234,31 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-5 font-sans text-[13px] font-medium">
-              <a
-                href={joinUrl(baseUrl, 'studies/uapa-bail/')}
-                className="border-b border-ink pb-0.5 text-ink hover:border-vermilion hover:text-vermilion"
-              >
-                Monograph No. 03 →
-              </a>
-              <a
-                href={joinUrl(baseUrl, 'studies/hc-emergencies/')}
-                className="border-b border-ink pb-0.5 text-ink hover:border-vermilion hover:text-vermilion"
-              >
-                Monograph No. 08 →
-              </a>
+            <div className="mt-5 font-sans text-[13.5px] font-medium">
+              {geoMode === 'uapa' && (
+                <a
+                  href={joinUrl(baseUrl, 'studies/uapa-bail/')}
+                  className="inline-block border-b border-ink pb-0.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion"
+                >
+                  Read Monograph No. 03 (UAPA Bail) →
+                </a>
+              )}
+              {geoMode === 'demolitions' && (
+                <a
+                  href={joinUrl(baseUrl, 'studies/hc-emergencies/')}
+                  className="inline-block border-b border-ink pb-0.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion"
+                >
+                  Read Monograph No. 08 (High Court Emergencies) →
+                </a>
+              )}
+              {geoMode === 'guidelines' && (
+                <a
+                  href={joinUrl(baseUrl, 'studies/guidelines-impunity/')}
+                  className="inline-block border-b border-ink pb-0.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion"
+                >
+                  Read Monograph No. 10 (Guidelines Enforcement) →
+                </a>
+              )}
             </div>
           </div>
 
@@ -260,7 +272,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                   Tufte dot plot of UAPA Section 43D(5) bail grant rates across courts with 10+ decided orders (2019–2026)
                 </p>
 
-                {/* Tufte Horizontal Cleveland Dot / Range Plot directly on #F6F3EC */}
+                {/* Tufte Horizontal Cleveland Dot / Range Plot with dedicated right value column */}
                 <div className="mt-5">
                   <svg
                     viewBox="0 0 640 285"
@@ -268,9 +280,9 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                     role="img"
                     aria-label="Cleveland dot plot comparing UAPA bail grant rates from 25 percent in Patna High Court to 80 percent in Bombay High Court"
                   >
-                    {/* Vertical percentage gridlines */}
+                    {/* Vertical percentage gridlines strictly inside 0-100% track (x=155 to x=495) */}
                     {[0, 25, 50, 75, 100].map((tick) => {
-                      const x = 165 + (tick / 100) * 415;
+                      const x = 155 + (tick / 100) * 340;
                       return (
                         <g key={tick}>
                           <line
@@ -296,17 +308,27 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
 
                     {/* Subtle range band between min (25%) and max (80%) */}
                     <rect
-                      x={165 + 0.25 * 415}
+                      x={155 + 0.25 * 340}
                       y="14"
-                      width={(0.8 - 0.25) * 415}
+                      width={(0.8 - 0.25) * 340}
                       height="241"
                       fill="#ECE6DA"
                       fillOpacity="0.55"
                     />
 
+                    {/* Dedicated right-hand tabular column header */}
+                    <text
+                      x="634"
+                      y="10"
+                      textAnchor="end"
+                      className="fill-muted font-mono text-[9.5px] uppercase tracking-[0.08em]"
+                    >
+                      Granted (n)
+                    </text>
+
                     {UAPA_COURTS.map((row, idx) => {
                       const y = 26 + idx * 27;
-                      const xDot = 165 + (row.pct / 100) * 415;
+                      const xDot = 155 + (row.pct / 100) * 340;
                       const dotColor = row.isSC
                         ? '#274856'
                         : row.pct <= 38
@@ -315,7 +337,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                       return (
                         <g key={row.court}>
                           <line
-                            x1="165"
+                            x1="155"
                             y1={y}
                             x2={xDot}
                             y2={y}
@@ -324,7 +346,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                             strokeOpacity="0.45"
                           />
                           <text
-                            x="155"
+                            x="145"
                             y={y + 4}
                             textAnchor="end"
                             className={`font-sans text-[12px] ${
@@ -341,11 +363,12 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                             initial={{ opacity: 0, scale: 0.4 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true, amount: 0.2 }}
-                            transition={{ duration: 0.45, delay: idx * 0.04 }}
+                            transition={{ duration: 0.4, delay: idx * 0.03, ease: 'easeOut' }}
                           />
                           <text
-                            x={xDot + 10}
+                            x="634"
                             y={y + 4}
+                            textAnchor="end"
                             className="fill-ink font-mono text-[11px] font-medium tabular-nums"
                           >
                             {row.pct.toFixed(0)}%{' '}
@@ -499,39 +522,42 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                   role="img"
                   aria-label="Slope chart showing proportionality citations jumping from 1.0 percent before 2017 to 17.2 percent after 2017"
                 >
-                  <line x1="36" y1="24" x2="36" y2="144" stroke="#D5CEC0" strokeWidth="1" />
-                  <line x1="178" y1="24" x2="178" y2="144" stroke="#D5CEC0" strokeWidth="1" />
-                  <line x1="36" y1="144" x2="178" y2="144" stroke="#141312" strokeWidth="1" />
+                  <line x1="52" y1="24" x2="52" y2="144" stroke="#D5CEC0" strokeWidth="1" />
+                  <line x1="184" y1="24" x2="184" y2="144" stroke="#D5CEC0" strokeWidth="1" />
+                  <line x1="52" y1="144" x2="184" y2="144" stroke="#141312" strokeWidth="1" />
 
                   <motion.line
-                    x1="36"
+                    x1="52"
                     y1="138"
-                    x2="178"
+                    x2="184"
                     y2="34"
                     stroke="#B52E24"
                     strokeWidth="2.4"
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.9 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
                   />
-                  <circle cx="36" cy="138" r="4" fill="#141312" />
-                  <circle cx="178" cy="34" r="4.5" fill="#B52E24" />
+                  <circle cx="52" cy="138" r="4" fill="#141312" />
+                  <circle cx="184" cy="34" r="4.5" fill="#B52E24" />
 
-                  <text x="36" y="128" textAnchor="middle" className="fill-ink font-mono text-[11px] font-medium">
+                  <text x="40" y="141" textAnchor="end" className="fill-ink font-mono text-[11px] font-medium tabular-nums">
                     1.0%
                   </text>
-                  <text x="178" y="23" textAnchor="middle" className="fill-vermilion font-mono text-[12px] font-semibold">
+                  <text x="184" y="21" textAnchor="middle" className="fill-vermilion font-mono text-[12px] font-semibold tabular-nums">
                     17.2%
                   </text>
-                  <text x="108" y="76" textAnchor="middle" className="fill-vermilion font-mono text-[11px] font-semibold">
+
+                  {/* 17x callout lifted cleanly above the red slope with #F6F3EC paper halo */}
+                  <rect x="92" y="51" width="32" height="16" fill="#F6F3EC" />
+                  <text x="108" y="63" textAnchor="middle" className="fill-vermilion font-mono text-[11.5px] font-semibold">
                     17x
                   </text>
 
-                  <text x="36" y="162" textAnchor="middle" className="fill-muted font-mono text-[10px]">
+                  <text x="52" y="162" textAnchor="middle" className="fill-muted font-mono text-[10px]">
                     Pre-2017
                   </text>
-                  <text x="178" y="162" textAnchor="middle" className="fill-muted font-mono text-[10px]">
+                  <text x="184" y="162" textAnchor="middle" className="fill-muted font-mono text-[10px]">
                     Post-2017
                   </text>
                 </svg>

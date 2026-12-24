@@ -12,7 +12,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 const exploreHref = withBase('/explore/');
 const webgraphHref = withBase('/webgraph/webgraph.html');
 
-// Load real 77-year Supreme Court census series at build time for instant SSR Figure I
+// Load real 76-year Supreme Court census series at build time for instant SSR Figure I
 const timelinePath = path.resolve(process.cwd(), 'public/data/timeline_1950_2026.json');
 const timelineJson = JSON.parse(fs.readFileSync(timelinePath, 'utf-8'));
 const annualSeries: AnnualPoint[] = (timelineJson.annual_sc_1950_2026 || []).map((d: any) => ({

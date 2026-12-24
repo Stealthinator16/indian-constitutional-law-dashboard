@@ -215,7 +215,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
 
           <div className="mt-5 grid border-t border-rule sm:grid-cols-2 sm:divide-x sm:divide-rule lg:grid-cols-3">
             {story.visualData.splits.map((s, idx) => {
-              const ink = idx === 0 ? '#B52E24' : idx === 1 ? '#274856' : '#6B655C';
+              const ink = idx === 0 ? '#B52E24' : idx === 1 ? '#274856' : '#4F4A43';
               return (
                 <div
                   key={s.label}
@@ -320,7 +320,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.8 }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
                   />
                   <motion.path
                     d={linePath}
@@ -331,7 +331,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
                     viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
                   />
 
                   {/* Active vertical hairline */}

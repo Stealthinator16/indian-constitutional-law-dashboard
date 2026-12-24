@@ -163,39 +163,54 @@ const homeStoriesUrl = `${withBase('/')}#monographs`;
           </div>
         </dl>
 
-        <!-- Primary Downloads (Sharp 1px solid #141312 print buttons) -->
+        <!-- Primary Downloads (Clean typographic hairline ledger rows matching Archival Dossier) -->
         <div class="mt-7">
           <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
             Primary Downloads
           </p>
 
-          <div class="mt-3.5 flex flex-col gap-2.5">
+          <div class="mt-2.5 divide-y divide-rule border-t border-b border-rule">
             <a
               href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="block border border-ink bg-ink px-4 py-2.5 text-center font-sans text-[13px] font-medium text-paper transition-colors hover:border-vermilion hover:bg-vermilion"
+              class="group flex items-center justify-between gap-3 py-2.5"
             >
-              Read Full Paper (PDF) ↗
+              <span class="font-sans text-[13px] font-medium text-ink transition-colors group-hover:text-vermilion group-hover:underline">
+                Read Full Research Paper
+              </span>
+              <span class="shrink-0 font-mono text-[11px] font-medium text-vermilion">
+                PDF ↗
+              </span>
             </a>
 
             {story.csvDownloads.map((dl) => (
               <a
                 href={withBase(dl.path)}
                 download
-                class="block border border-ink px-4 py-2.5 text-left font-sans text-[13px] font-medium text-ink transition-colors hover:border-vermilion hover:text-vermilion"
+                class="group flex items-center justify-between gap-3 py-2.5"
               >
-                {dl.label} (CSV) ↓
+                <span class="font-sans text-[13px] font-medium text-ink transition-colors group-hover:text-vermilion group-hover:underline">
+                  {dl.label}
+                </span>
+                <span class="shrink-0 font-mono text-[11px] text-muted">
+                  CSV ↓
+                </span>
               </a>
             ))}
-          </div>
 
-          <a
-            href={explorerUrl}
-            class="mt-4 inline-block border-b border-vermilion pb-0.5 font-sans text-[13px] font-medium text-vermilion transition-colors hover:border-ink hover:text-ink"
-          >
-            Inspect in The Data Desk →
-          </a>
+            <a
+              href={explorerUrl}
+              class="group flex items-center justify-between gap-3 py-2.5"
+            >
+              <span class="font-sans text-[13px] font-medium text-ink transition-colors group-hover:text-vermilion group-hover:underline">
+                Inspect in The Data Desk
+              </span>
+              <span class="shrink-0 font-mono text-[11px] font-medium text-vermilion">
+                OPEN →
+              </span>
+            </a>
+          </div>
         </div>
 
         <!-- Editorial Sidenote -->

@@ -11,17 +11,17 @@ const baseUrl = import.meta.env.BASE_URL || '/';
   description="Statistical ledger of 76 years of Supreme Court judgments, High Court comparisons, 80 judge profiles, 159,092 legal articles, and 2,363 verified constitutional rulings."
   activeNav="explore"
 >
-  <section class="mx-auto max-w-[1280px] px-5 pt-7 sm:px-8 sm:pt-9">
-    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-6">
+  <section class="mx-auto max-w-[1280px] px-5 pt-4 sm:px-8 sm:pt-5">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4">
       <div class="max-w-3xl">
         <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
           Statistical Ledger · Open Replication Archive
         </p>
-        <h1 class="font-editorial mt-2 text-[clamp(2.25rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
+        <h1 class="font-editorial mt-1 text-[clamp(2rem,3.6vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
           The Data Desk
         </h1>
-        <p class="font-editorial mt-3 max-w-[60ch] text-[18.5px] italic leading-relaxed text-body">
-          Inspect all 77 years of Supreme Court judgments, compare High Courts side by side, audit 80 Supreme Court judges, explore the 159,092-document scholarship census, or search 2,363 coded rulings.
+        <p class="font-editorial mt-1.5 max-w-[64ch] text-[16.5px] italic leading-snug text-body">
+          Inspect 76 years of Supreme Court judgments, compare High Courts side by side, audit 80 Supreme Court judges, explore the 159,092-document scholarship census, or search 2,363 coded rulings.
         </p>
       </div>
 
@@ -34,7 +34,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1280px] px-5 pt-8 sm:px-8">
+  <section class="mx-auto max-w-[1280px] px-5 pt-5 sm:px-8">
     <ExplorerIsland client:load baseUrl={baseUrl} />
   </section>
 </Layout>

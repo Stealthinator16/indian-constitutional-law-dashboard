@@ -81,11 +81,11 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
 
   const chart = useMemo(() => {
     const W = 720;
-    const H = 290;
+    const H = 264;
     const padL = 38;
     const padR = 16;
-    const padT = 26;
-    const padB = 34;
+    const padT = 22;
+    const padB = 30;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const maxY = 66;
@@ -117,20 +117,20 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
   const pt2024 = chart.byYear(2024);
 
   return (
-    <section className="mx-auto max-w-[1280px] px-5 pt-6 sm:px-8 sm:pt-8">
+    <section className="mx-auto max-w-[1280px] px-5 pt-4 sm:px-8 sm:pt-5">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-0">
         {/* Left 8 Columns: Lead Headline, Standfirst, and Unboxed Figure I */}
         <div className="lg:col-span-8 lg:pr-9">
-          <h1 className="font-editorial text-[clamp(2.6rem,5vw,4.55rem)] font-medium leading-[1.02] tracking-[-0.025em] text-ink">
+          <h1 className="font-editorial text-[clamp(2.45rem,4.6vw,4.15rem)] font-medium leading-[1.02] tracking-[-0.025em] text-ink">
             How India&apos;s Courts Actually Decide
           </h1>
 
-          <p className="font-editorial mt-5 max-w-[56ch] text-[20px] italic leading-[1.5] text-body sm:text-[21.5px]">
+          <p className="font-editorial mt-3.5 max-w-[58ch] text-[19px] italic leading-[1.48] text-body sm:text-[20.5px]">
             Across seventy-six years of Supreme Court and High Court rulings, constitutional outcomes rarely turn on famous courtroom balancing tests. Most cases are decided at the doorway.
           </p>
 
           {/* Figure I plotted directly on #F6F3EC newsprint (ZERO card box) */}
-          <figure className="mt-9 border-t-2 border-ink pt-4">
+          <figure className="mt-6 border-t-2 border-ink pt-3.5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                 Figure I · Complete Supreme Court Census (1950–2026)
@@ -197,8 +197,8 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
                   );
                 })}
 
-                {/* X-axis decade ticks */}
-                {[1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2026].map((yr) => {
+                {/* X-axis decade ticks (omit 2020 so 2010 -> 2026 breathes cleanly) */}
+                {[1950, 1960, 1970, 1980, 1990, 2000, 2010, 2026].map((yr) => {
                   const pt = chart.byYear(yr);
                   if (!pt) return null;
                   return (
@@ -229,7 +229,7 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
                   fill="url(#newsprintAreaWash)"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ duration: 0.9 }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
                 />
                 <motion.path
                   d={chart.linePath}
@@ -239,7 +239,7 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
                   strokeLinejoin="round"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
                 />
 
                 {/* Direct on-chart typographic annotations with thin pointer lines */}
@@ -257,9 +257,22 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
 
                 {pt1976 && (
                   <g className="pointer-events-none">
-                    <line x1={pt1976.x} y1={pt1976.y - 4} x2={pt1976.x} y2={pt1976.y - 56} stroke="#6B655C" strokeWidth="0.8" strokeDasharray="2 2" />
+                    <line
+                      x1={pt1976.x}
+                      y1={pt1976.y - 4}
+                      x2={pt1976.x + 14}
+                      y2={pt1976.y - 76}
+                      stroke="#4F4A43"
+                      strokeWidth="0.8"
+                      strokeDasharray="2 2"
+                    />
                     <circle cx={pt1976.x} cy={pt1976.y} r="2.8" fill="#141312" />
-                    <text x={pt1976.x - 4} y={pt1976.y - 61} textAnchor="end" className="fill-ink font-sans text-[10px] font-semibold">
+                    <text
+                      x={pt1976.x + 18}
+                      y={pt1976.y - 74}
+                      textAnchor="start"
+                      className="fill-ink font-sans text-[10px] font-semibold"
+                    >
                       1976 Emergency
                     </text>
                   </g>
@@ -267,9 +280,9 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
 
                 {pt1979 && (
                   <g className="pointer-events-none">
-                    <line x1={pt1979.x} y1={pt1979.y - 4} x2={pt1979.x + 22} y2={pt1979.y - 36} stroke="#6B655C" strokeWidth="0.8" />
+                    <line x1={pt1979.x} y1={pt1979.y - 4} x2={pt1979.x + 26} y2={pt1979.y - 34} stroke="#4F4A43" strokeWidth="0.8" />
                     <circle cx={pt1979.x} cy={pt1979.y} r="2.8" fill="#141312" />
-                    <text x={pt1979.x + 26} y={pt1979.y - 34} className="fill-ink font-sans text-[10px] font-medium">
+                    <text x={pt1979.x + 30} y={pt1979.y - 32} className="fill-ink font-sans text-[10px] font-medium">
                       1979 PIL era begins
                     </text>
                   </g>
@@ -277,7 +290,7 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
 
                 {pt2017 && (
                   <g className="pointer-events-none">
-                    <line x1={pt2017.x} y1={pt2017.y - 4} x2={pt2017.x - 16} y2={pt2017.y - 52} stroke="#6B655C" strokeWidth="0.8" />
+                    <line x1={pt2017.x} y1={pt2017.y - 4} x2={pt2017.x - 16} y2={pt2017.y - 52} stroke="#4F4A43" strokeWidth="0.8" />
                     <circle cx={pt2017.x} cy={pt2017.y} r="2.8" fill="#141312" />
                     <text x={pt2017.x - 18} y={pt2017.y - 56} textAnchor="end" className="fill-ink font-sans text-[10px] font-medium">
                       2017 Puttaswamy
@@ -318,7 +331,7 @@ export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionPro
                   </g>
                 )}
 
-                {/* Invisible vertical hover hit columns across all 77 years */}
+                {/* Invisible vertical hover hit columns across all 76 years */}
                 {chart.points.map((pt, idx) => {
                   const colW = chart.plotW / Math.max(1, chart.points.length);
                   return (
