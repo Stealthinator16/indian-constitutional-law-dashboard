@@ -1,30 +1,244 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import ChapterVisual from '../../components/ChapterVisual';
+import StudyRecords, { type StudyRecordRow } from '../../components/StudyRecords';
 import { STORIES, type StoryChapter } from '../../data/stories';
+import { ALL_ESSAYS, type EssayDetail } from '../../data/essays';
 import { withBase } from '../../utils/url';
 
+interface RawCase {
+  id: string;
+  study_id: string;
+  title: string;
+  year: number | null;
+  era?: string;
+  court_name?: string;
+  outcome?: string;
+  doctrinal_tag?: string;
+  quote?: string;
+  url?: string;
+  citation?: string;
+  extra?: Record<string, unknown>;
+}
+
+interface RawCjiEra {
+  cji: string;
+  start: string;
+  end: string;
+  total_judgments: number;
+  cb_count: number;
+  cb_pct: number;
+}
+
+interface RawJudge {
+  judge_id: string;
+  is_cji: boolean;
+  total_judgments: number;
+  obs_cb_seats: number;
+  exp_cb_seats: number;
+  excess_cb_seats: number;
+  deference_index?: number | null;
+}
+
+interface RawWesternGazeTier {
+  corpus_group: string;
+  n_docs: number;
+  micro_rate_pct: number;
+}
+
+interface RawAiSlopTier {
+  corpus_group: string;
+  label?: string;
+  fixed_weight_llm_ratio?: number;
+}
+
 export function getStaticPaths() {
-  return STORIES.map((story, index) => ({
-    params: { slug: story.slug },
-    props: {
-      story,
-      prevStory: index > 0 ? STORIES[index - 1] : null,
-      nextStory: index < STORIES.length - 1 ? STORIES[index + 1] : null,
-    },
-  }));
+  const formatLabel = (raw?: string | null): string | undefined => {
+    if (!raw) return undefined;
+    const cleaned = raw.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!cleaned) return undefined;
+    return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  };
+
+  const toTitleCaseName = (name: string): string =>
+    name
+      .split(' ')
+      .map((part) => {
+        if (part.includes('.')) return part.toUpperCase();
+        return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+      })
+      .join(' ');
+
+  const mapCaseToRecord = (c: RawCase): StudyRecordRow => {
+    const metaParts: string[] = [];
+    if (c.court_name) metaParts.push(c.court_name);
+    if (c.year) metaParts.push(String(c.year));
+    if (c.citation) metaParts.push(c.citation);
+    if (c.doctrinal_tag) {
+      metaParts.push(c.doctrinal_tag.replace(/_/g, ' ').replace(/\|/g, ', '));
+    }
+    const excerpt = c.quote && c.quote.trim().length > 0 ? c.quote.trim() : undefined;
+    return {
+      id: c.id,
+      title: c.title,
+      meta: metaParts.join(' · '),
+      outcomeLabel: formatLabel(c.outcome),
+      excerpt: excerpt && excerpt.length > 260 ? `${excerpt.slice(0, 257)}...` : excerpt,
+      url: c.url && c.url.startsWith('http') ? c.url : undefined,
+    };
+  };
+
+  const dataDir = path.resolve(process.cwd(), 'public/data');
+  const casesBrowser = JSON.parse(
+    fs.readFileSync(path.join(dataDir, 'cases_browser.json'), 'utf8')
+  ) as { cases: RawCase[] };
+  const timeline = JSON.parse(
+    fs.readFileSync(path.join(dataDir, 'timeline_1950_2026.json'), 'utf8')
+  ) as { cji_eras: RawCjiEra[] };
+  const judgesData = JSON.parse(
+    fs.readFileSync(path.join(dataDir, 'judges_profile.json'), 'utf8')
+  ) as { judges_2019_2026: RawJudge[] };
+  const westernGaze = JSON.parse(
+    fs.readFileSync(path.join(dataDir, 'ext_scholarship_audit/western_gaze.json'), 'utf8')
+  ) as { tables: { all_clean: RawWesternGazeTier[] } };
+  const aiSlop = JSON.parse(
+    fs.readFileSync(path.join(dataDir, 'ext_scholarship_audit/ai_slop_timeseries.json'), 'utf8')
+  ) as { balanced_panel_tiers: RawAiSlopTier[] };
+
+  const aiByTier = new Map<string, RawAiSlopTier>();
+  for (const tier of aiSlop.balanced_panel_tiers) {
+    aiByTier.set(tier.corpus_group, tier);
+  }
+
+  return STORIES.map((story, index) => {
+    const detail = ALL_ESSAYS[story.slug];
+    if (!detail) {
+      throw new Error(`Missing EssayDetail for slug: ${story.slug}`);
+    }
+
+    let studyRecords: StudyRecordRow[] = [];
+    let recordsLabel = '';
+
+    if (story.studyId === 'p06_art145') {
+      const eras = [...timeline.cji_eras].reverse();
+      studyRecords = eras.map((era, i) => ({
+        id: `cji-${i}-${era.cji}`,
+        title: `Chief Justice ${era.cji}`,
+        meta: `${era.start.slice(0, 4)} to ${era.end.slice(0, 4)} · ${era.total_judgments.toLocaleString()} total rulings · ${era.cb_count} five-judge benches`,
+        outcomeLabel: `${era.cb_pct.toFixed(1)}% 5+J share`,
+      }));
+      recordsLabel = `${eras.length} Chief Justice eras (1950 to 2026)`;
+    } else if (story.studyId === 'p12_judges') {
+      const sortedJudges = [...judgesData.judges_2019_2026].sort(
+        (a, b) => b.obs_cb_seats - a.obs_cb_seats || b.total_judgments - a.total_judgments
+      );
+      studyRecords = sortedJudges.map((j) => {
+        const sign = j.excess_cb_seats >= 0 ? '+' : '';
+        const role = j.is_cji ? 'Chief Justice' : 'Justice';
+        return {
+          id: `judge-${j.judge_id}`,
+          title: `${role} ${toTitleCaseName(j.judge_id)}`,
+          meta: `${j.obs_cb_seats} actual vs. ${j.exp_cb_seats.toFixed(1)} lottery-expected seats · ${j.total_judgments} total rulings`,
+          outcomeLabel: `${sign}${j.excess_cb_seats.toFixed(1)} excess seats`,
+        };
+      });
+      recordsLabel = `${sortedJudges.length} Supreme Court judges (2019 to 2026)`;
+    } else if (story.studyId === 'ext_scholarship_audit') {
+      const tiers = westernGaze.tables.all_clean;
+      studyRecords = tiers.map((t) => {
+        const ai = aiByTier.get(t.corpus_group);
+        const label = ai?.label ?? formatLabel(t.corpus_group) ?? t.corpus_group;
+        const aiText =
+          ai?.fixed_weight_llm_ratio !== undefined
+            ? ` · ${ai.fixed_weight_llm_ratio.toFixed(2)}x post-ChatGPT AI shift`
+            : '';
+        return {
+          id: `tier-${t.corpus_group}`,
+          title: label,
+          meta: `${t.n_docs.toLocaleString()} clean documents${aiText}`,
+          outcomeLabel: `${t.micro_rate_pct.toFixed(1)}% Western Gaze`,
+        };
+      });
+      recordsLabel = `${tiers.length} institutional venue tiers (159,092 documents)`;
+    } else if (story.studyId === 'p11_threshold') {
+      const eligible = casesBrowser.cases.filter((c) =>
+        ['p01_ser', 'p02_erp', 'p03_uapa', 'p04_core_periphery'].includes(c.study_id)
+      );
+      const withQuotes = eligible.filter((c) => c.quote && c.quote.trim().length > 20);
+      const sampled = withQuotes.slice(0, 80);
+      studyRecords = sampled.map(mapCaseToRecord);
+      recordsLabel = `80 representative rulings from 1,531 harmonized records`;
+    } else if (story.studyId === 'p13_puttaswamy') {
+      const eligible = casesBrowser.cases.filter((c) =>
+        ['p01_ser', 'p02_erp', 'p04_core_periphery', 'p07_exec_court'].includes(c.study_id)
+      );
+      const prioritized = eligible.sort((a, b) => {
+        const aProp =
+          (a.doctrinal_tag?.toLowerCase().includes('proportion') ? 2 : 0) +
+          (a.extra?.cites_puttaswamy_md === 'True' ? 3 : 0) +
+          ((a.year ?? 0) >= 2018 ? 1 : 0);
+        const bProp =
+          (b.doctrinal_tag?.toLowerCase().includes('proportion') ? 2 : 0) +
+          (b.extra?.cites_puttaswamy_md === 'True' ? 3 : 0) +
+          ((b.year ?? 0) >= 2018 ? 1 : 0);
+        return bProp - aProp || (b.year ?? 0) - (a.year ?? 0);
+      });
+      const sampled = prioritized.slice(0, 75);
+      studyRecords = sampled.map(mapCaseToRecord);
+      recordsLabel = `75 post-2017 & proportionality-audited rulings (of 937 records)`;
+    } else {
+      const matching = casesBrowser.cases.filter((c) => c.study_id === story.studyId);
+      studyRecords = matching.map(mapCaseToRecord);
+      recordsLabel = `${matching.length.toLocaleString()} coded rulings in this dataset`;
+    }
+
+    return {
+      params: { slug: story.slug },
+      props: {
+        story,
+        detail,
+        studyRecords,
+        recordsLabel,
+        prevStory: index > 0 ? STORIES[index - 1] : null,
+        nextStory: index < STORIES.length - 1 ? STORIES[index + 1] : null,
+      },
+    };
+  });
 }
 
 interface Props {
   story: StoryChapter;
+  detail: EssayDetail;
+  studyRecords: StudyRecordRow[];
+  recordsLabel: string;
   prevStory: StoryChapter | null;
   nextStory: StoryChapter | null;
 }
 
-const { story, prevStory, nextStory } = Astro.props;
+const { story, detail, studyRecords, recordsLabel, prevStory, nextStory } = Astro.props;
 const pdfUrl = withBase(story.pdfPath);
 const explorerUrl = `${withBase('/explore/')}?tab=${story.explorerTab}`;
 const homeUrl = withBase('/');
+
+const secondaryMax =
+  detail.secondaryChart.maxScale ??
+  Math.max(...detail.secondaryChart.bars.map((b) => b.value), 100);
+
+function barColor(tone?: 'vermilion' | 'slate' | 'ink' | 'stone'): string {
+  if (tone === 'vermilion') return '#B52E24';
+  if (tone === 'slate') return '#274856';
+  if (tone === 'stone') return '#9E9689';
+  return '#141312';
+}
+
+const spotlightHeading =
+  story.slug === 'judge-profiling'
+    ? 'Key Roster Patterns in Focus'
+    : story.slug === 'scholarship-audit'
+      ? 'Key Venue Tiers in Focus'
+      : 'Key Cases in Focus';
 ---
 
 <Layout
@@ -32,34 +246,190 @@ const homeUrl = withBase('/');
   description={story.oneLineHook}
   activeNav="research"
 >
-  <article class="mx-auto max-w-[700px] px-5 sm:px-8">
-    <div class="pt-6 pb-4 font-sans text-[13.5px] text-muted">
+  <article class="mx-auto max-w-[720px] px-5 sm:px-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 pt-6 pb-4 font-sans text-[13.5px] text-muted">
       <a
         href={homeUrl}
         class="transition-colors hover:text-vermilion hover:underline"
       >
         ← All Research
       </a>
+      <span class="tabular-nums">{story.era}</span>
     </div>
 
-    <header class="pt-4">
-      <h1 class="font-editorial text-[clamp(1.9rem,3.5vw,2.65rem)] font-medium leading-[1.14] tracking-[-0.02em] text-ink">
+    <header class="pt-3">
+      <h1 class="font-editorial text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-ink">
         {story.title}
       </h1>
+      <p class="mt-4 font-editorial text-[19.5px] leading-[1.62] text-body">
+        {detail.leadSummary}
+      </p>
+      <p class="mt-3 font-sans text-[13px] text-muted">
+        {detail.scopeLine}
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-sans text-[13.5px]">
+        <a
+          href={pdfUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border-b border-vermilion pb-0.5 font-medium text-vermilion transition-colors hover:border-ink hover:text-ink"
+        >
+          Full paper (PDF) ↗
+        </a>
+
+        {story.csvDownloads.map((dl) => (
+          <a
+            href={withBase(dl.path)}
+            download
+            class="text-muted transition-colors hover:text-vermilion hover:underline"
+          >
+            {dl.label} (CSV) ↓
+          </a>
+        ))}
+
+        <a
+          href={explorerUrl}
+          class="text-muted transition-colors hover:text-vermilion hover:underline"
+        >
+          Explore raw data →
+        </a>
+      </div>
     </header>
 
-    <section class="my-8 border-y border-rule py-7" aria-label="Research chart">
+    <section class="my-10 border-y border-rule py-7" aria-label="Primary empirical visual">
       <ChapterVisual client:load story={story} />
     </section>
 
-    <div class="space-y-6 font-editorial text-[18.5px] leading-[1.72] text-body">
-      <p>{story.whatWeLookedAt}</p>
-      <p>{story.whatWeFound}</p>
-      <p>{story.whyItMatters}</p>
-      <p class="text-[16.5px] leading-[1.65] text-muted">{story.honestCaveat}</p>
+    <div class="space-y-2">
+      {detail.openingSections.map((section) => (
+        <section>
+          <h2 class="mt-11 mb-3.5 font-editorial text-[24px] font-medium leading-[1.25] text-ink">
+            {section.heading}
+          </h2>
+          <div class="space-y-5 font-editorial text-[18.5px] leading-[1.74] text-body">
+            {section.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5 font-sans text-[13.5px]">
+    <section class="my-11 border-y border-rule py-7" aria-label="Secondary empirical visual">
+      <h3 class="mb-5 font-sans text-[15px] font-medium text-ink">
+        {detail.secondaryChart.title}
+      </h3>
+      <div class="space-y-4">
+        {detail.secondaryChart.bars.map((bar) => {
+          const pct = Math.max(0, Math.min(100, (bar.value / secondaryMax) * 100));
+          return (
+            <div>
+              <div class="mb-1.5 flex items-baseline justify-between gap-4">
+                <div>
+                  <div class="font-sans text-[13.5px] font-medium text-ink">
+                    {bar.label}
+                  </div>
+                  {bar.sublabel && (
+                    <div class="font-sans text-[12.5px] text-muted">
+                      {bar.sublabel}
+                    </div>
+                  )}
+                </div>
+                <div class="shrink-0 font-sans text-[13.5px] font-medium text-ink tabular-nums">
+                  {bar.displayValue}
+                </div>
+              </div>
+              <div class="h-2.5 w-full bg-wash">
+                <div
+                  class="h-full"
+                  style={`width: ${pct.toFixed(1)}%; background-color: ${barColor(bar.tone)};`}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="my-11" aria-label="Empirical breakdown table">
+      <h3 class="mb-3 font-sans text-[15px] font-medium text-ink">
+        {detail.findingsTable.title}
+      </h3>
+      <div class="overflow-x-auto">
+        <table class="w-full border-t-[1.5px] border-b-[1.5px] border-ink font-sans text-[13.5px]">
+          <thead class="border-b border-ink text-left text-[12.5px] text-muted">
+            <tr>
+              <th class="py-2.5 pr-4 font-medium">{detail.findingsTable.columns[0]}</th>
+              <th class="py-2.5 pr-4 font-medium">{detail.findingsTable.columns[1]}</th>
+              <th class="py-2.5 text-right font-medium">{detail.findingsTable.columns[2]}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rule">
+            {detail.findingsTable.rows.map((row) => (
+              <tr>
+                <td class="py-2.5 pr-4 align-top font-medium text-ink">{row.measure}</td>
+                <td class="py-2.5 pr-4 align-top text-body">{row.comparison}</td>
+                <td
+                  class={`py-2.5 text-right align-top tabular-nums ${
+                    row.highlight ? 'font-medium text-vermilion' : 'text-ink'
+                  }`}
+                >
+                  {row.figure}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="space-y-2">
+      {detail.closingSections.map((section) => (
+        <section>
+          <h2 class="mt-11 mb-3.5 font-editorial text-[24px] font-medium leading-[1.25] text-ink">
+            {section.heading}
+          </h2>
+          <div class="space-y-5 font-editorial text-[18.5px] leading-[1.74] text-body">
+            {section.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section class="mt-12" aria-label={spotlightHeading}>
+      <h2 class="mb-4 font-editorial text-[24px] font-medium leading-[1.25] text-ink">
+        {spotlightHeading}
+      </h2>
+      <div class="divide-y divide-rule border-y border-rule">
+        {detail.caseSpotlights.map((spot) => (
+          <div class="py-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="font-editorial text-[19.5px] font-medium leading-[1.3] text-ink">
+                {spot.caseName}
+              </h3>
+              <span class="font-sans text-[13px] text-muted tabular-nums">
+                {spot.courtAndYear}
+              </span>
+            </div>
+            <p class="mt-2 font-editorial text-[17px] leading-[1.66] text-body">
+              {spot.whatHappened}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="mt-12">
+      <StudyRecords
+        client:visible
+        records={studyRecords}
+        totalLabel={recordsLabel}
+      />
+    </div>
+
+    <div class="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5 font-sans text-[13.5px]">
       <a
         href={pdfUrl}
         target="_blank"
@@ -89,7 +459,7 @@ const homeUrl = withBase('/');
 
     <nav
       aria-label="Adjacent research notes"
-      class="mt-12 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2"
+      class="mt-10 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2"
     >
       {prevStory ? (
         <a
