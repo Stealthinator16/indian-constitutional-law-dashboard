@@ -1,28 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #FAF7F2;
-  --color-linen: #F2ECE1;
-  --color-card: #FFFDF9;
-  --color-border: #E6DEC8;
-  --color-border-strong: #D5C9AC;
+  --color-paper: #F6F3EC;
+  --color-wash: #ECE6DA;
+  --color-rule: #D5CEC0;
 
-  --color-ink: #181614;
-  --color-ink-secondary: #57514A;
-  --color-ink-muted: #8A8175;
+  --color-ink: #141312;
+  --color-body: #2C2A27;
+  --color-muted: #6B655C;
 
-  --color-vermilion: #C43E29;
-  --color-vermilion-soft: #F9EAE6;
-  --color-gold: #B3882A;
-  --color-gold-soft: #F7F1E1;
-  --color-forest: #264B44;
-  --color-forest-soft: #E6F0EE;
-  --color-indigo: #2D3B5E;
-  --color-indigo-soft: #E8ECF4;
+  --color-vermilion: #B52E24;
+  --color-slate: #274856;
+  --color-stone: #9E9689;
 
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -43,8 +36,8 @@
   }
 
   ::selection {
-    background-color: #C43E29;
-    color: #FFFDF9;
+    background-color: #B52E24;
+    color: #F6F3EC;
   }
 }
 
@@ -55,14 +48,14 @@
   }
 }
 
-/* Scroll progress hairline at top of viewport */
+/* Minimal 2px vermilion reading hairline at top of viewport */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #C43E29 0%, #B3882A 100%);
+  height: 2px;
+  background-color: #B52E24;
   transform-origin: 0% 50%;
   transform: scaleX(var(--scroll-progress, 0));
   z-index: 60;
@@ -90,20 +83,39 @@
 /* Editorial typography utilities */
 .font-editorial {
   font-family: var(--font-serif);
-  font-variation-settings: "SOFT" 50, "WONK" 1;
+  font-optical-sizing: auto;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle paper grain overlay */
-.paper-grain {
-  background-image: radial-gradient(rgba(24, 22, 20, 0.03) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Classic broadsheet double rule */
+.double-rule {
+  height: 5px;
+  border-top: 2px solid #141312;
+  border-bottom: 1px solid #141312;
 }
 
-/* Smooth details disclosure styling */
+.double-rule-thin {
+  height: 4px;
+  border-top: 1px solid #141312;
+  border-bottom: 1px solid #141312;
+}
+
+/* Authentic 3-line editorial drop cap for monograph openings */
+.editorial-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.9rem;
+  line-height: 0.82;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  font-weight: 500;
+  color: #141312;
+}
+
+/* Clean details disclosure */
 details > summary {
   list-style: none;
 }

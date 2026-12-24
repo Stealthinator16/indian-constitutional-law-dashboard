@@ -24,193 +24,206 @@ interface Props {
 const { story, prevStory, nextStory } = Astro.props;
 const pdfUrl = withBase(story.pdfPath);
 const explorerUrl = `${withBase('/explore/')}?tab=${story.explorerTab}`;
-const homeStoriesUrl = `${withBase('/')}#stories`;
+const homeStoriesUrl = `${withBase('/')}#monographs`;
 ---
 
 <Layout
-  title={`Issue ${story.issueNumber}: ${story.title} | The Constitutional Atlas`}
+  title={`Monograph No. ${story.issueNumber}: ${story.title} | The Constitutional Atlas`}
   description={story.oneLineHook}
   activeNav="stories"
 >
-  <!-- Chapter Masthead -->
-  <section class="border-b border-border bg-paper paper-grain">
-    <div class="mx-auto max-w-5xl px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <a
-          href={homeStoriesUrl}
-          class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition-colors hover:text-vermilion"
-        >
-          ← Back to all 14 investigations
-        </a>
-        <div class="flex items-center gap-2.5">
-          <span class="font-mono text-xs font-semibold text-ink-muted">
-            ISSUE {story.issueNumber} OF 14
-          </span>
-          <span
-            class="rounded-full px-3 py-1 font-mono text-[11px] font-semibold"
-            style={`background-color: ${story.accentColor}18; color: ${story.accentColor};`}
-          >
-            {story.theme}
-          </span>
-          <span class="hidden rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-ink-muted sm:inline-block">
-            {story.era}
-          </span>
-        </div>
-      </div>
+  <article class="mx-auto max-w-[1280px] px-5 pt-6 sm:px-8 sm:pt-8">
+    <!-- Top Hairline Navigation & Monograph Folio -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+      <a
+        href={homeStoriesUrl}
+        class="text-muted transition-colors hover:text-vermilion hover:underline"
+      >
+        ← All 14 Monographs
+      </a>
+      <p class="text-muted">
+        MONOGRAPH NO. {story.issueNumber} · {story.theme} · {story.era}
+      </p>
+    </div>
 
-      <h1 class="font-editorial mt-6 text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
+    <!-- Monograph Display Headline & Italic Standfirst -->
+    <header class="pt-8 pb-8">
+      <h1 class="font-editorial max-w-[20ch] text-[clamp(2.35rem,4.5vw,3.85rem)] font-medium leading-[1.05] tracking-[-0.025em] text-ink">
         {story.title}
       </h1>
 
-      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-secondary sm:text-xl">
+      <p class="font-editorial mt-5 max-w-[56ch] text-[20px] italic leading-[1.52] text-body sm:text-[21.5px]">
         {story.subtitle}
       </p>
 
-      <!-- Three Plain-English Big-Number Cards -->
-      <div class="mt-9 grid gap-4 sm:grid-cols-3">
-        {story.threeStats.map((stat) => (
-          <div class="rounded-2xl border border-border bg-card p-5 shadow-xs">
+      <!-- Hairline Key-Figures Ledger (ZERO boxes, ZERO rounded corners) -->
+      <div class="mt-9 grid border-t-[1.5px] border-t-ink border-b border-b-rule sm:grid-cols-3 sm:divide-x sm:divide-rule">
+        {story.threeStats.map((stat, idx) => (
+          <div
+            class:list={[
+              'py-5',
+              idx === 0 ? 'sm:pr-6' : idx === 1 ? 'border-t border-rule sm:border-t-0 sm:px-6' : 'border-t border-rule sm:border-t-0 sm:pl-6',
+            ]}
+          >
             <p
-              class="font-mono text-2xl font-semibold tracking-tight sm:text-3xl"
-              style={`color: ${story.accentColor};`}
+              class:list={[
+                'font-editorial text-[30px] font-medium leading-none tracking-[-0.02em] tabular-nums sm:text-[34px]',
+                idx === 0 ? 'text-vermilion' : 'text-ink',
+              ]}
             >
               {stat.value}
             </p>
-            <p class="mt-1.5 text-sm font-semibold text-ink">{stat.label}</p>
-            <p class="mt-1 text-xs leading-relaxed text-ink-muted">{stat.detail}</p>
+            <p class="mt-2 font-sans text-[13.5px] font-semibold text-ink">
+              {stat.label}
+            </p>
+            <p class="mt-1 font-sans text-[12.5px] leading-snug text-muted">
+              {stat.detail}
+            </p>
           </div>
         ))}
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- Main Chapter Content -->
-  <article class="mx-auto max-w-5xl px-5 pt-12 sm:px-8 sm:pt-16">
-    <!-- Interactive Chapter Visualization -->
-    <ChapterVisual client:visible story={story} />
-
-    <!-- The Story in 60 Seconds -->
-    <section class="mt-14">
-      <div class="mb-6">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-vermilion">
-          The Story in 60 Seconds
+    <!-- Asymmetric Essay Body (8 cols) + Tufte Marginalia Rail (4 cols) -->
+    <div class="mt-4 grid gap-12 lg:grid-cols-12 lg:gap-0">
+      <!-- Left 8 Columns: Long-Form Editorial Prose + Outset Figure 1 -->
+      <div class="lg:col-span-8 lg:pr-12">
+        <!-- Opening paragraph with authentic 3-line editorial drop cap -->
+        <p class="editorial-dropcap font-editorial max-w-[62ch] text-[19.5px] leading-[1.72] text-body">
+          {story.whatWeLookedAt}
         </p>
-        <h2 class="font-editorial mt-1.5 text-2xl font-semibold text-ink sm:text-3xl">
-          What the Evidence Shows
-        </h2>
-      </div>
 
-      <div class="grid gap-5 md:grid-cols-3">
-        <div class="rounded-3xl border border-border bg-card p-6">
-          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-            01 · What We Examined
-          </p>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-            {story.whatWeLookedAt}
-          </p>
+        <!-- Outset Figure 1 (Directly on #F6F3EC newsprint) -->
+        <div class="my-11">
+          <ChapterVisual client:visible story={story} />
         </div>
 
-        <div class="rounded-3xl border border-vermilion/30 bg-card p-6 shadow-[0_12px_28px_-22px_rgba(196,62,41,0.35)]">
-          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-vermilion">
-            02 · What We Found
-          </p>
-          <p class="mt-3 text-sm leading-relaxed text-ink">
+        <!-- Section: The Finding -->
+        <section class="max-w-[62ch]">
+          <h2 class="font-editorial text-[24px] font-normal italic tracking-[-0.01em] text-ink">
+            The Finding
+          </h2>
+          <p class="font-editorial mt-3 text-[19.5px] leading-[1.72] text-body">
             {story.whatWeFound}
           </p>
-        </div>
+        </section>
 
-        <div class="rounded-3xl border border-border bg-card p-6">
-          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
-            03 · Why It Matters
-          </p>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+        <!-- Section: Constitutional Consequence -->
+        <section class="mt-9 max-w-[62ch]">
+          <h2 class="font-editorial text-[24px] font-normal italic tracking-[-0.01em] text-ink">
+            Constitutional Consequence
+          </h2>
+          <p class="font-editorial mt-3 text-[19.5px] leading-[1.72] text-body">
             {story.whyItMatters}
           </p>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- Important Context / Honest Caveat Box -->
-    <section class="mt-10 rounded-3xl border border-gold/35 bg-gold-soft/55 p-6 sm:p-8">
-      <div class="flex items-center gap-2.5">
-        <span class="h-2.5 w-2.5 rounded-full bg-gold"></span>
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-gold">
-          Important Context &amp; Nuance
-        </p>
-      </div>
-      <p class="mt-3 text-sm leading-relaxed text-ink sm:text-base">
-        {story.honestCaveat}
-      </p>
-    </section>
-
-    <!-- Collapsible Researcher Section: Behind the Numbers, PDF & CSV Downloads -->
-    <section class="mt-10">
-      <details class="group rounded-3xl border border-border bg-linen/60 p-6 transition-colors open:bg-card sm:p-7">
-        <summary class="flex cursor-pointer items-center justify-between gap-4">
-          <div>
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-muted">
-              For Researchers &amp; Journalists
-            </p>
-            <p class="font-editorial mt-1 text-xl font-semibold text-ink">
-              Download Full Paper (PDF), Open Datasets (CSV) &amp; Behind the Numbers
-            </p>
-          </div>
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-paper font-mono text-sm text-ink transition-transform duration-200 group-open:rotate-45">
-            +
-          </span>
-        </summary>
-
-        <div class="mt-6 border-t border-border/80 pt-6">
-          <p class="text-sm leading-relaxed text-ink-secondary">
-            <strong class="font-semibold text-ink">Verification note:</strong>{' '}
+        <!-- Scope & Methodological Endnote -->
+        <section class="mt-12 max-w-[62ch] pt-2">
+          <div class="w-12 border-t-2 border-ink" aria-hidden="true"></div>
+          <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            Scope &amp; Methodological Note
+          </p>
+          <p class="font-editorial mt-3 text-[16.5px] italic leading-[1.68] text-body">
+            {story.honestCaveat}
+          </p>
+          <p class="font-editorial mt-3 text-[15.5px] leading-[1.65] text-muted">
+            <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-ink not-italic">
+              Verification:
+            </span>{' '}
             {story.researchMethodNote}
           </p>
+        </section>
+      </div>
 
-          <div class="mt-5 flex flex-wrap gap-3">
+      <!-- Right 4 Columns: Tufte Sidenote / Archival Marginalia Rail -->
+      <aside class="lg:col-span-4 lg:border-l lg:border-rule lg:pl-8">
+        <div class="border-t-2 border-ink pt-3.5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            Archival Dossier
+          </p>
+        </div>
+
+        <dl class="mt-4 divide-y divide-rule border-b border-rule font-sans text-[13px]">
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Monograph</dt>
+            <dd class="font-mono font-medium text-ink">No. {story.issueNumber} of 14</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Section</dt>
+            <dd class="text-right font-medium text-ink">{story.theme}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Timeframe</dt>
+            <dd class="font-mono text-ink">{story.era}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Key Figure</dt>
+            <dd class="font-mono font-medium text-vermilion">{story.heroStat.value}</dd>
+          </div>
+        </dl>
+
+        <!-- Primary Downloads (Sharp 1px solid #141312 print buttons) -->
+        <div class="mt-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            Primary Downloads
+          </p>
+
+          <div class="mt-3.5 flex flex-col gap-2.5">
             <a
               href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-card transition-colors hover:bg-vermilion"
+              class="block border border-ink bg-ink px-4 py-2.5 text-center font-sans text-[13px] font-medium text-paper transition-colors hover:border-vermilion hover:bg-vermilion"
             >
-              Download Research Paper (PDF) ↗
+              Read Full Paper (PDF) ↗
             </a>
 
             {story.csvDownloads.map((dl) => (
               <a
                 href={withBase(dl.path)}
                 download
-                class="inline-flex items-center gap-2 rounded-full border border-border-strong bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-linen"
+                class="block border border-ink px-4 py-2.5 text-left font-sans text-[13px] font-medium text-ink transition-colors hover:border-vermilion hover:text-vermilion"
               >
                 {dl.label} (CSV) ↓
               </a>
             ))}
-
-            <a
-              href={explorerUrl}
-              class="inline-flex items-center gap-2 rounded-full border border-vermilion/35 bg-vermilion-soft px-5 py-2.5 text-sm font-semibold text-vermilion transition-colors hover:bg-vermilion hover:text-card"
-            >
-              Inspect in Interactive Explorer →
-            </a>
           </div>
-        </div>
-      </details>
-    </section>
 
-    <!-- Previous / Next Chapter Magazine Navigation -->
+          <a
+            href={explorerUrl}
+            class="mt-4 inline-block border-b border-vermilion pb-0.5 font-sans text-[13px] font-medium text-vermilion transition-colors hover:border-ink hover:text-ink"
+          >
+            Inspect in The Data Desk →
+          </a>
+        </div>
+
+        <!-- Editorial Sidenote -->
+        <div class="mt-9 border-t border-rule pt-4">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+            Summary Thesis
+          </p>
+          <p class="font-editorial mt-2 text-[15.5px] italic leading-relaxed text-body">
+            {story.oneLineHook}
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Typographic Pagination (ZERO cards) -->
     <nav
-      aria-label="Chapter pagination"
-      class="mt-14 grid gap-4 border-t border-border pt-10 sm:grid-cols-2"
+      aria-label="Monograph pagination"
+      class="mt-20 grid gap-8 border-t-2 border-ink pt-7 sm:grid-cols-2"
     >
       {prevStory ? (
         <a
           href={withBase(`/studies/${prevStory.slug}/`)}
-          class="group rounded-3xl border border-border bg-card p-5 transition-all hover:border-ink/35 hover:bg-paper"
+          class="group block"
         >
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-            ← Previous · Issue {prevStory.issueNumber}
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            ← Previous Monograph · No. {prevStory.issueNumber}
           </p>
-          <p class="font-editorial mt-1.5 text-lg font-semibold text-ink group-hover:text-vermilion">
+          <p class="font-editorial mt-1.5 text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-vermilion">
             {prevStory.title}
           </p>
         </a>
@@ -221,25 +234,25 @@ const homeStoriesUrl = `${withBase('/')}#stories`;
       {nextStory ? (
         <a
           href={withBase(`/studies/${nextStory.slug}/`)}
-          class="group rounded-3xl border border-border bg-card p-5 text-left transition-all hover:border-ink/35 hover:bg-paper sm:text-right"
+          class="group block text-left sm:text-right"
         >
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-            Next · Issue {nextStory.issueNumber} →
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            Next Monograph · No. {nextStory.issueNumber} →
           </p>
-          <p class="font-editorial mt-1.5 text-lg font-semibold text-ink group-hover:text-vermilion">
+          <p class="font-editorial mt-1.5 text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-vermilion">
             {nextStory.title}
           </p>
         </a>
       ) : (
         <a
           href={withBase('/explore/')}
-          class="group rounded-3xl border border-vermilion/30 bg-vermilion-soft/60 p-5 text-left transition-all hover:border-vermilion sm:text-right"
+          class="group block text-left sm:text-right"
         >
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion">
-            Finished all 14 chapters →
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion">
+            End of Archive · Continue →
           </p>
-          <p class="font-editorial mt-1.5 text-lg font-semibold text-ink">
-            Continue to the Interactive Data Explorer
+          <p class="font-editorial mt-1.5 text-[22px] font-medium leading-snug text-ink transition-colors group-hover:text-vermilion">
+            Open The Data Desk
           </p>
         </a>
       )}

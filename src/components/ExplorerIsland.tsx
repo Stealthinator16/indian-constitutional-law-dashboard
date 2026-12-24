@@ -1,15 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Search,
-  ExternalLink,
-  Clock,
-  Scale,
-  Users,
-  BookOpen,
-  FileSearch,
-  AlertCircle,
-} from 'lucide-react';
 
 interface ExplorerIslandProps {
   baseUrl: string;
@@ -136,7 +126,6 @@ function formatOutcome(raw: string): string {
 export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
   const [activeTab, setActiveTab] = useState<ExplorerTab>('timeline');
 
-  // Data states
   const [timelineData, setTimelineData] = useState<{
     annual: AnnualPoint[];
     cjiEras: CjiEra[];
@@ -165,7 +154,6 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
   const [loading, setLoading] = useState<Record<string, boolean>>({});
   const [error, setError] = useState<string | null>(null);
 
-  // Read initial tab from URL query string (?tab=...)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get('tab') as ExplorerTab | null;
@@ -174,7 +162,6 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
     }
   }, []);
 
-  // Lazy-fetch JSON per tab
   useEffect(() => {
     let cancelled = false;
 
@@ -245,7 +232,6 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
     };
   }, [activeTab, baseUrl, timelineData, courtsData, judgesData, scholarshipData, casesData]);
 
-  // Filtered judges
   const filteredJudges = useMemo(() => {
     if (!judgesData) return [];
     const q = judgeSearch.trim().toLowerCase();
@@ -257,7 +243,6 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
     });
   }, [judgesData, judgeSearch, judgeSort]);
 
-  // Filtered cases
   const filteredCases = useMemo(() => {
     if (!casesData) return [];
     const q = caseQuery.trim().toLowerCase();
@@ -277,86 +262,85 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
   const totalPages = Math.max(1, Math.ceil(filteredCases.length / pageSize));
   const pagedCases = filteredCases.slice((casePage - 1) * pageSize, casePage * pageSize);
 
-  const TABS: Array<{ id: ExplorerTab; label: string; icon: React.ReactNode }> = [
-    { id: 'timeline', label: '76-Year Timeline', icon: <Clock className="h-4 w-4" /> },
-    { id: 'high-courts', label: 'High Courts', icon: <Scale className="h-4 w-4" /> },
-    { id: 'judges', label: 'Supreme Court Judges', icon: <Users className="h-4 w-4" /> },
-    { id: 'scholarship', label: 'Legal Scholarship', icon: <BookOpen className="h-4 w-4" /> },
-    { id: 'cases', label: 'Case Finder', icon: <FileSearch className="h-4 w-4" /> },
+  const TABS: Array<{ id: ExplorerTab; label: string }> = [
+    { id: 'timeline', label: '1950–2026 Census' },
+    { id: 'high-courts', label: 'High Courts' },
+    { id: 'judges', label: 'Supreme Court Judges' },
+    { id: 'scholarship', label: 'Legal Scholarship' },
+    { id: 'cases', label: '2,363 Rulings' },
   ];
 
   return (
-    <div className="space-y-8">
-      {/* Animated Tab Switcher */}
+    <div className="space-y-10">
+      {/* Sharp Bottom-Bordered Horizontal Ledger Tabs (ZERO pills) */}
       <div
         role="tablist"
-        aria-label="Interactive explorer views"
-        className="flex flex-wrap gap-1.5 rounded-2xl border border-border bg-linen/80 p-1.5"
+        aria-label="Data Desk views"
+        className="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-ink"
       >
         {TABS.map((t) => {
           const isActive = activeTab === t.id;
           return (
             <button
               key={t.id}
+              type="button"
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(t.id)}
-              className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
-                isActive ? 'text-card' : 'text-ink-secondary hover:text-ink'
+              className={`relative pb-3 font-sans text-[13.5px] font-medium transition-colors ${
+                isActive ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >
+              {t.label}
               {isActive && (
                 <motion.span
-                  layoutId="explorerActiveTab"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-xl bg-ink"
+                  layoutId="dataDeskTabUnderline"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  className="absolute bottom-[-1px] left-0 right-0 h-[2.5px] bg-vermilion"
                 />
               )}
-              <span className="relative z-10 flex items-center gap-2">
-                {t.icon}
-                {t.label}
-              </span>
             </button>
           );
         })}
       </div>
 
       {error && (
-        <div className="flex items-center gap-3 rounded-2xl border border-vermilion/30 bg-vermilion-soft px-5 py-4 text-sm text-vermilion">
-          <AlertCircle className="h-5 w-5 shrink-0" />
-          <span>{error}</span>
+        <div className="border-l-2 border-vermilion bg-wash/70 px-4 py-3 font-sans text-sm text-vermilion">
+          {error}
         </div>
       )}
 
-      {/* TAB 1: 76-Year Timeline */}
+      {/* ================================================================
+          TAB 1: 1950-2026 Census
+         ================================================================ */}
       {activeTab === 'timeline' && (
-        <div className="space-y-8">
-          <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-            <div className="flex flex-col justify-between gap-4 border-b border-border/80 pb-5 sm:flex-row sm:items-end">
+        <div className="space-y-12">
+          <div className="border-t-2 border-ink pt-4">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-vermilion">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                   Complete Supreme Court Archive (1950 to 2026)
                 </p>
-                <h2 className="font-editorial mt-1 text-2xl font-semibold text-ink sm:text-3xl">
+                <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
                   Annual Constitution Bench Share Across 77 Years
                 </h2>
-                <p className="mt-1 text-sm text-ink-secondary">
-                  Hover or tap any year bar to inspect total rulings, five-judge benches, and median waiting time.
+                <p className="mt-0.5 font-sans text-[13px] text-muted">
+                  Hover or select any annual column to inspect total rulings, five-judge benches, and median waiting time.
                 </p>
               </div>
               {timelineData && timelineData.annual[selectedYearIdx] && (
-                <div className="rounded-2xl border border-border bg-paper px-4 py-3 text-right">
-                  <p className="font-mono text-xs text-ink-muted">
+                <div className="border-l-2 border-vermilion pl-4 text-left sm:text-right sm:border-l-0 sm:border-r-2 sm:pl-0 sm:pr-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
                     Year {timelineData.annual[selectedYearIdx].year}
                   </p>
-                  <p className="font-mono text-2xl font-semibold text-vermilion">
+                  <p className="font-mono text-2xl font-medium tabular-nums text-vermilion">
                     {timelineData.annual[selectedYearIdx].cb_pct.toFixed(1)}%
                   </p>
-                  <p className="text-xs text-ink-secondary">
+                  <p className="font-mono text-[11.5px] text-body">
                     {timelineData.annual[selectedYearIdx].cb_count} of{' '}
                     {timelineData.annual[selectedYearIdx].total} rulings
                     {timelineData.annual[selectedYearIdx].cb_median_delay != null
-                      ? ` · ${timelineData.annual[selectedYearIdx].cb_median_delay.toFixed(1)} yr median wait`
+                      ? ` · ${timelineData.annual[selectedYearIdx].cb_median_delay.toFixed(1)} yr wait`
                       : ''}
                   </p>
                 </div>
@@ -364,15 +348,14 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
             </div>
 
             {loading.timeline || !timelineData ? (
-              <div className="py-16 text-center font-mono text-sm text-ink-muted">
+              <div className="py-16 text-center font-mono text-xs text-muted">
                 Loading 77-year Supreme Court series...
               </div>
             ) : (
               <>
-                {/* Interactive Bar Strip */}
-                <div className="mt-6 flex h-56 items-end gap-[2px] rounded-2xl border border-border/70 bg-paper px-3 pb-3 pt-6 sm:gap-1 sm:px-5">
+                <div className="mt-6 flex h-56 items-end gap-[2px] border-b border-ink pb-0 pt-6 sm:gap-[3px]">
                   {timelineData.annual.map((pt, idx) => {
-                    const heightPct = Math.max(2, (pt.cb_pct / 58) * 100);
+                    const heightPct = Math.max(1.5, (pt.cb_pct / 64) * 100);
                     const isSel = idx === selectedYearIdx;
                     return (
                       <button
@@ -385,19 +368,19 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                       >
                         <span
                           style={{ height: `${heightPct}%` }}
-                          className={`w-full rounded-t-sm transition-colors ${
+                          className={`w-full transition-colors ${
                             isSel
                               ? 'bg-vermilion'
                               : pt.year < 1970
-                              ? 'bg-forest/75 group-hover:bg-vermilion'
-                              : 'bg-indigo/55 group-hover:bg-vermilion'
+                              ? 'bg-ink/80 group-hover:bg-vermilion'
+                              : 'bg-slate/65 group-hover:bg-vermilion'
                           }`}
                         />
                       </button>
                     );
                   })}
                 </div>
-                <div className="mt-2 flex justify-between font-mono text-[11px] text-ink-muted">
+                <div className="mt-2 flex justify-between font-mono text-[10.5px] tabular-nums text-muted">
                   <span>1950</span>
                   <span>1965</span>
                   <span>1980</span>
@@ -406,46 +389,46 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                   <span>2026</span>
                 </div>
 
-                {/* Recent Chief Justices Table */}
-                <div className="mt-10">
-                  <h3 className="font-editorial text-xl font-semibold text-ink">
+                {/* Booktabs Table: Recent Chief Justices */}
+                <div className="mt-12">
+                  <h3 className="font-editorial text-[24px] font-medium text-ink">
                     Recent Chief Justices at a Glance
                   </h3>
-                  <p className="mt-1 text-sm text-ink-secondary">
-                    How many five-judge Constitution Benches each recent Chief Justice convened and how many sitting judges participated.
+                  <p className="mt-1 font-sans text-[13px] text-muted">
+                    Five-judge Constitution Benches convened and judicial participation across the 12 most recent Chief Justices.
                   </p>
-                  <div className="mt-4 overflow-x-auto rounded-2xl border border-border">
-                    <table className="w-full text-left text-sm">
-                      <thead className="border-b border-border bg-linen/70 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  <div className="mt-4 overflow-x-auto">
+                    <table className="w-full border-t-2 border-b-2 border-ink text-left font-sans text-[13.5px]">
+                      <thead className="border-b border-ink font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">
                         <tr>
-                          <th className="px-4 py-3">Chief Justice</th>
-                          <th className="px-4 py-3">Tenure</th>
-                          <th className="px-4 py-3 text-right">Total Rulings</th>
-                          <th className="px-4 py-3 text-right">5+ Judge Benches</th>
-                          <th className="px-4 py-3 text-right">Share</th>
-                          <th className="px-4 py-3 text-right">Judges Included</th>
+                          <th className="py-2.5 pr-4 font-medium">Chief Justice</th>
+                          <th className="px-4 py-2.5 font-medium">Tenure</th>
+                          <th className="px-4 py-2.5 text-right font-medium">Total Rulings</th>
+                          <th className="px-4 py-2.5 text-right font-medium">5+ Judge Benches</th>
+                          <th className="px-4 py-2.5 text-right font-medium">Share</th>
+                          <th className="py-2.5 pl-4 text-right font-medium">Judges Included</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border/70 bg-card">
+                      <tbody className="divide-y divide-rule">
                         {timelineData.cjiEras
                           .slice(-12)
                           .reverse()
                           .map((c) => (
-                            <tr key={`${c.cji}-${c.start}`} className="hover:bg-paper">
-                              <td className="px-4 py-3 font-semibold text-ink">{c.cji}</td>
-                              <td className="px-4 py-3 font-mono text-xs text-ink-muted">
+                            <tr key={`${c.cji}-${c.start}`} className="transition-colors hover:bg-wash/60">
+                              <td className="py-2.5 pr-4 font-medium text-ink">{c.cji}</td>
+                              <td className="px-4 py-2.5 font-mono text-xs text-muted">
                                 {c.start.slice(0, 4)} to {c.end.slice(0, 4)}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono tabular-nums text-ink-secondary">
+                              <td className="px-4 py-2.5 text-right font-mono tabular-nums text-body">
                                 {c.total_judgments.toLocaleString()}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums text-vermilion">
+                              <td className="px-4 py-2.5 text-right font-mono font-medium tabular-nums text-vermilion">
                                 {c.cb_count}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono tabular-nums text-ink-secondary">
+                              <td className="px-4 py-2.5 text-right font-mono tabular-nums text-body">
                                 {c.cb_pct.toFixed(1)}%
                               </td>
-                              <td className="px-4 py-3 text-right font-mono tabular-nums text-ink-secondary">
+                              <td className="py-2.5 pl-4 text-right font-mono tabular-nums text-body">
                                 {c.cb_participating_judges} / {c.active_judges}
                               </td>
                             </tr>
@@ -460,23 +443,25 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
         </div>
       )}
 
-      {/* TAB 2: High Courts */}
+      {/* ================================================================
+          TAB 2: High Courts
+         ================================================================ */}
       {activeTab === 'high-courts' && (
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-border/80 pb-5 lg:flex-row lg:items-end">
+        <div className="border-t-2 border-ink pt-4">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-vermilion">
-                Cross-Court Comparison
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                Cross-Court Ledger
               </p>
-              <h2 className="font-editorial mt-1 text-2xl font-semibold text-ink sm:text-3xl">
+              <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
                 How India&apos;s High Courts Compare to the Supreme Court
               </h2>
-              <p className="mt-1 text-sm text-ink-secondary">
-                Choose a constitutional measure below to compare courts side by side.
+              <p className="mt-0.5 font-sans text-[13px] text-muted">
+                Select a constitutional measure to compare courts side by side.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 rounded-2xl border border-border bg-linen p-1">
+            <div className="flex flex-wrap gap-5 border-b border-rule pb-1.5">
               {[
                 { id: 'uapa', label: 'UAPA Bail Granted' },
                 { id: 'hc_emergency', label: 'Emergency Relief' },
@@ -485,11 +470,12 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
               ].map((m) => (
                 <button
                   key={m.id}
+                  type="button"
                   onClick={() => setHcMetric(m.id as typeof hcMetric)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`pb-1.5 font-sans text-[12.5px] font-medium transition-colors ${
                     hcMetric === m.id
-                      ? 'bg-ink text-card'
-                      : 'text-ink-secondary hover:text-ink'
+                      ? 'border-b-2 border-vermilion text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   {m.label}
@@ -499,11 +485,11 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
           </div>
 
           {loading['high-courts'] || !courtsData ? (
-            <div className="py-16 text-center font-mono text-sm text-ink-muted">
+            <div className="py-16 text-center font-mono text-xs text-muted">
               Loading High Court comparison matrix...
             </div>
           ) : (
-            <div className="mt-7 space-y-4">
+            <div className="mt-7 divide-y divide-rule border-t border-b border-ink">
               {(() => {
                 const rows = courtsData
                   .map((c) => {
@@ -513,7 +499,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         level: c.court_level,
                         pct: c.uapa.pct,
                         detail: `${c.uapa.k} of ${c.uapa.n} bail petitions granted`,
-                        color: c.court_level === 'SC' ? '#2D3B5E' : c.uapa.pct >= 60 ? '#264B44' : '#C43E29',
+                        color: c.court_level === 'SC' ? '#274856' : c.uapa.pct <= 40 ? '#B52E24' : '#141312',
                       };
                     }
                     if (hcMetric === 'hc_emergency' && c.hc_emergency && c.hc_emergency.n >= 3) {
@@ -522,7 +508,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         level: c.court_level,
                         pct: c.hc_emergency.pct,
                         detail: `${c.hc_emergency.k} of ${c.hc_emergency.n} emergency petitions granted relief`,
-                        color: c.court_level === 'SC' ? '#264B44' : '#B3882A',
+                        color: c.court_level === 'SC' ? '#274856' : '#141312',
                       };
                     }
                     if (hcMetric === 'guidelines' && c.guidelines && c.guidelines.n >= 3) {
@@ -531,7 +517,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         level: c.court_level,
                         pct: c.guidelines.paper_pct,
                         detail: `${c.guidelines.paper_k} of ${c.guidelines.n} ended in paper reminders only`,
-                        color: c.guidelines.paper_pct >= 70 ? '#C43E29' : '#264B44',
+                        color: c.guidelines.paper_pct >= 70 ? '#B52E24' : '#274856',
                       };
                     }
                     if (hcMetric === 'ser' && c.ser && c.ser.n >= 5) {
@@ -540,7 +526,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         level: c.court_level,
                         pct: c.ser.zero_evid_pct,
                         detail: `${c.ser.zero_evid_k} of ${c.ser.n} accepted State claims with zero proof`,
-                        color: c.ser.zero_evid_pct >= 20 ? '#C43E29' : '#264B44',
+                        color: c.ser.zero_evid_pct >= 20 ? '#B52E24' : '#274856',
                       };
                     }
                     return null;
@@ -549,33 +535,35 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                   .sort((a, b) => b.pct - a.pct);
 
                 return rows.map((r, idx) => (
-                  <div key={r.name} className="space-y-1.5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-ink">{r.name}</span>
-                        {r.level === 'SC' && (
-                          <span className="rounded-full bg-indigo-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo">
-                            Supreme Court
-                          </span>
-                        )}
-                        <span className="text-xs text-ink-muted">{r.detail}</span>
-                      </div>
-                      <span
-                        className="font-mono text-sm font-semibold tabular-nums"
-                        style={{ color: r.color }}
-                      >
-                        {r.pct.toFixed(1)}%
+                  <div
+                    key={r.name}
+                    className="grid grid-cols-12 items-center gap-3 py-3 transition-colors hover:bg-wash/60"
+                  >
+                    <div className="col-span-12 sm:col-span-5">
+                      <span className="font-sans text-[14px] font-medium text-ink">
+                        {r.name}
                       </span>
+                      {r.level === 'SC' && (
+                        <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                          [Supreme Court]
+                        </span>
+                      )}
+                      <p className="font-sans text-[12px] text-muted">{r.detail}</p>
                     </div>
-                    <div className="h-3.5 w-full overflow-hidden rounded-full bg-linen">
-                      <motion.div
-                        key={`${hcMetric}-${r.name}`}
-                        initial={{ width: 0 }}
-                        animate={{ width: `${Math.min(100, r.pct)}%` }}
-                        transition={{ duration: 0.6, delay: idx * 0.04 }}
-                        className="h-full rounded-full"
-                        style={{ backgroundColor: r.color }}
-                      />
+                    <div className="col-span-10 sm:col-span-5">
+                      <div className="h-3 w-full bg-wash">
+                        <motion.div
+                          key={`${hcMetric}-${r.name}`}
+                          initial={{ width: 0 }}
+                          animate={{ width: `${Math.min(100, r.pct)}%` }}
+                          transition={{ duration: 0.55, delay: idx * 0.03 }}
+                          className="h-full"
+                          style={{ backgroundColor: r.color }}
+                        />
+                      </div>
+                    </div>
+                    <div className="col-span-2 text-right font-mono text-[14px] font-medium tabular-nums" style={{ color: r.color }}>
+                      {r.pct.toFixed(1)}%
                     </div>
                   </div>
                 ));
@@ -585,166 +573,165 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
         </div>
       )}
 
-      {/* TAB 3: Supreme Court Judges */}
+      {/* ================================================================
+          TAB 3: Supreme Court Judges (Booktabs Statistical Table)
+         ================================================================ */}
       {activeTab === 'judges' && (
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-border/80 pb-5 lg:flex-row lg:items-end">
+        <div className="border-t-2 border-ink pt-4">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-vermilion">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                 80 Supreme Court Judges (2019 to 2026)
               </p>
-              <h2 className="font-editorial mt-1 text-2xl font-semibold text-ink sm:text-3xl">
-                Constitution Bench Seats: Actual vs Random Lottery
+              <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
+                Constitution Bench Seats: Actual vs. Tenure-Weighted Lottery
               </h2>
-              <p className="mt-1 text-sm text-ink-secondary">
-                Search any judge to compare their real five-judge bench seats against what a fair tenure-weighted lottery predicts.
+              <p className="mt-0.5 font-sans text-[13px] text-muted">
+                Simulated across 2,000 random tenure-weighted roster lotteries.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
-                <input
-                  type="text"
-                  value={judgeSearch}
-                  onChange={(e) => setJudgeSearch(e.target.value)}
-                  placeholder="Search judge name..."
-                  className="rounded-xl border border-border bg-paper py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-vermilion focus:outline-none"
-                />
-              </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <input
+                type="text"
+                value={judgeSearch}
+                onChange={(e) => setJudgeSearch(e.target.value)}
+                placeholder="Filter by judge name..."
+                className="border border-ink/35 bg-transparent px-3 py-1.5 font-sans text-[13px] text-ink placeholder:text-muted focus:border-vermilion focus:outline-none"
+              />
               <select
                 value={judgeSort}
                 onChange={(e) => setJudgeSort(e.target.value as typeof judgeSort)}
                 aria-label="Sort judges"
-                className="rounded-xl border border-border bg-paper px-3 py-2 text-sm text-ink focus:border-vermilion focus:outline-none"
+                className="border border-ink/35 bg-paper px-3 py-1.5 font-sans text-[13px] text-ink focus:border-vermilion focus:outline-none"
               >
-                <option value="seats">Most CB Seats</option>
-                <option value="excess">Highest Above Lottery</option>
-                <option value="judgments">Most Total Judgments</option>
+                <option value="seats">Sort: Most CB Seats</option>
+                <option value="excess">Sort: Highest Above Lottery</option>
+                <option value="judgments">Sort: Most Total Judgments</option>
               </select>
             </div>
           </div>
 
           {loading.judges || !judgesData ? (
-            <div className="py-16 text-center font-mono text-sm text-ink-muted">
+            <div className="py-16 text-center font-mono text-xs text-muted">
               Loading 80 Supreme Court judge profiles...
             </div>
           ) : (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredJudges.slice(0, 30).map((j) => {
-                const maxBar = 35;
-                const obsPct = Math.min(100, (j.obs_cb_seats / maxBar) * 100);
-                const expPct = Math.min(100, (j.exp_cb_seats / maxBar) * 100);
-                const diff = j.excess_cb_seats;
-                return (
-                  <div
-                    key={j.judge_id}
-                    className="rounded-2xl border border-border/90 bg-paper p-4 transition-colors hover:border-ink/30"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <p className="font-editorial text-base font-semibold text-ink">
-                          {j.judge_id}
-                        </p>
-                        <p className="font-mono text-[11px] text-ink-muted">
-                          {j.total_judgments} rulings · {j.active_years} yrs active
-                        </p>
-                      </div>
-                      {j.is_cji && (
-                        <span className="rounded-full bg-gold-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-gold">
-                          CJI
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mt-4 space-y-2">
-                      <div>
-                        <div className="flex justify-between text-xs">
-                          <span className="text-ink-secondary">Actual CB Seats</span>
-                          <span className="font-mono font-semibold text-ink">
-                            {j.obs_cb_seats}
+            <div className="mt-6 overflow-x-auto">
+              <table className="w-full border-t-2 border-b-2 border-ink text-left font-sans text-[13.5px]">
+                <thead className="border-b border-ink font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">
+                  <tr>
+                    <th className="py-2.5 pr-4 font-medium">Judge</th>
+                    <th className="px-3 py-2.5 text-right font-medium">Rulings</th>
+                    <th className="px-3 py-2.5 text-right font-medium">Actual CB</th>
+                    <th className="px-3 py-2.5 text-right font-medium">Expected</th>
+                    <th className="px-3 py-2.5 font-medium">Actual vs. Expected</th>
+                    <th className="px-3 py-2.5 text-right font-medium">Diff</th>
+                    <th className="py-2.5 pl-3 text-right font-medium">High-Stakes Votes</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-rule">
+                  {filteredJudges.slice(0, 40).map((j) => {
+                    const maxBar = 35;
+                    const obsPct = Math.min(100, (j.obs_cb_seats / maxBar) * 100);
+                    const expPct = Math.min(100, (j.exp_cb_seats / maxBar) * 100);
+                    const diff = j.excess_cb_seats;
+                    return (
+                      <tr key={j.judge_id} className="transition-colors hover:bg-wash/60">
+                        <td className="py-2.5 pr-4">
+                          <span className="font-editorial text-[16px] font-medium text-ink">
+                            {j.judge_id}
                           </span>
-                        </div>
-                        <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-linen">
-                          <div
-                            style={{ width: `${obsPct}%` }}
-                            className="h-full rounded-full bg-indigo"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <div className="flex justify-between text-xs">
-                          <span className="text-ink-muted">Expected by Lottery</span>
-                          <span className="font-mono text-ink-muted">
-                            {j.exp_cb_seats.toFixed(1)}
+                          {j.is_cji && (
+                            <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.08em] text-vermilion">
+                              [CJI]
+                            </span>
+                          )}
+                          <span className="ml-2 font-mono text-[11px] text-muted">
+                            {j.active_years}y
                           </span>
-                        </div>
-                        <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-linen">
-                          <div
-                            style={{ width: `${expPct}%` }}
-                            className="h-full rounded-full bg-border-strong"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-3 flex items-center justify-between border-t border-border/70 pt-2.5 font-mono text-[11px]">
-                      <span
-                        className={
-                          diff >= 3
-                            ? 'font-semibold text-vermilion'
-                            : diff <= -3
-                            ? 'text-forest'
-                            : 'text-ink-muted'
-                        }
-                      >
-                        {diff >= 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1)} vs lottery
-                      </span>
-                      {j.small_n_flag ? (
-                        <span className="text-ink-muted">Small vote sample</span>
-                      ) : (
-                        <span className="text-ink-secondary">
-                          {j.n_exec_periph} high-stakes votes
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+                        </td>
+                        <td className="px-3 py-2.5 text-right font-mono tabular-nums text-body">
+                          {j.total_judgments}
+                        </td>
+                        <td className="px-3 py-2.5 text-right font-mono font-medium tabular-nums text-ink">
+                          {j.obs_cb_seats}
+                        </td>
+                        <td className="px-3 py-2.5 text-right font-mono tabular-nums text-muted">
+                          {j.exp_cb_seats.toFixed(1)}
+                        </td>
+                        <td className="w-40 px-3 py-2.5">
+                          <div className="space-y-1">
+                            <div className="h-2 w-full bg-wash">
+                              <div
+                                style={{ width: `${obsPct}%` }}
+                                className="h-full bg-slate"
+                              />
+                            </div>
+                            <div className="h-1.5 w-full bg-wash">
+                              <div
+                                style={{ width: `${expPct}%` }}
+                                className="h-full bg-stone"
+                              />
+                            </div>
+                          </div>
+                        </td>
+                        <td
+                          className={`px-3 py-2.5 text-right font-mono font-medium tabular-nums ${
+                            diff >= 3
+                              ? 'text-vermilion'
+                              : diff <= -3
+                              ? 'text-slate'
+                              : 'text-muted'
+                          }`}
+                        >
+                          {diff >= 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1)}
+                        </td>
+                        <td className="py-2.5 pl-3 text-right font-mono text-xs text-muted">
+                          {j.small_n_flag ? 'Small sample' : `${j.n_exec_periph} votes`}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           )}
         </div>
       )}
 
-      {/* TAB 4: Legal Scholarship */}
+      {/* ================================================================
+          TAB 4: Legal Scholarship
+         ================================================================ */}
       {activeTab === 'scholarship' && (
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-border/80 pb-5 lg:flex-row lg:items-end">
+        <div className="border-t-2 border-ink pt-4">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-vermilion">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                 159,092 Legal Articles Across 162 Venues
               </p>
-              <h2 className="font-editorial mt-1 text-2xl font-semibold text-ink sm:text-3xl">
-                Indian Legal Scholarship vs US &amp; UK Benchmarks
+              <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
+                Indian Legal Scholarship vs. US &amp; UK Benchmarks
               </h2>
-              <p className="mt-1 text-sm text-ink-secondary">
+              <p className="mt-0.5 font-sans text-[13px] text-muted">
                 Compare post-ChatGPT AI phrasing surges, outsider-audience framing, and blind originality scores.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 rounded-2xl border border-border bg-linen p-1">
+            <div className="flex flex-wrap gap-5 border-b border-rule pb-1.5">
               {[
                 { id: 'ai', label: 'Post-ChatGPT AI Surge' },
                 { id: 'gaze', label: 'Western Gaze Framing' },
-                { id: 'originality', label: 'Originality Score (1 to 5)' },
+                { id: 'originality', label: 'Originality (1 to 5)' },
               ].map((m) => (
                 <button
                   key={m.id}
+                  type="button"
                   onClick={() => setScholMetric(m.id as typeof scholMetric)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`pb-1.5 font-sans text-[12.5px] font-medium transition-colors ${
                     scholMetric === m.id
-                      ? 'bg-ink text-card'
-                      : 'text-ink-secondary hover:text-ink'
+                      ? 'border-b-2 border-vermilion text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   {m.label}
@@ -754,148 +741,167 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
           </div>
 
           {loading.scholarship || !scholarshipData ? (
-            <div className="py-16 text-center font-mono text-sm text-ink-muted">
+            <div className="py-16 text-center font-mono text-xs text-muted">
               Loading 159,092-document scholarship audit...
             </div>
           ) : (
-            <div className="mt-7 space-y-4">
+            <div className="mt-7 divide-y divide-rule border-t border-b border-ink">
               {scholMetric === 'ai' &&
                 [...scholarshipData.aiSlop]
                   .sort((a, b) => b.fixed_weight_llm_ratio - a.fixed_weight_llm_ratio)
-                  .map((r, idx) => (
-                    <div key={r.corpus_group} className="space-y-1.5">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="text-sm font-semibold text-ink">{r.label}</span>
-                        <span className="font-mono text-sm font-semibold text-vermilion">
-                          {r.fixed_weight_llm_ratio.toFixed(2)}x surge
+                  .map((r, idx) => {
+                    const ink =
+                      r.fixed_weight_llm_ratio >= 3
+                        ? '#B52E24'
+                        : r.region === 'US' || r.region === 'UK_Comparative'
+                        ? '#274856'
+                        : '#141312';
+                    return (
+                      <div key={r.corpus_group} className="grid grid-cols-12 items-center gap-3 py-3">
+                        <span className="col-span-12 font-sans text-[13.5px] font-medium text-ink sm:col-span-5">
+                          {r.label}
+                        </span>
+                        <div className="col-span-9 sm:col-span-5">
+                          <div className="h-3 w-full bg-wash">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${Math.min(100, (r.fixed_weight_llm_ratio / 6) * 100)}%` }}
+                              transition={{ duration: 0.55, delay: idx * 0.03 }}
+                              className="h-full"
+                              style={{ backgroundColor: ink }}
+                            />
+                          </div>
+                        </div>
+                        <span
+                          className="col-span-3 text-right font-mono text-[13.5px] font-medium tabular-nums sm:col-span-2"
+                          style={{ color: ink }}
+                        >
+                          {r.fixed_weight_llm_ratio.toFixed(2)}x
                         </span>
                       </div>
-                      <div className="h-3.5 w-full overflow-hidden rounded-full bg-linen">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${Math.min(100, (r.fixed_weight_llm_ratio / 6) * 100)}%` }}
-                          transition={{ duration: 0.6, delay: idx * 0.03 }}
-                          className="h-full rounded-full"
-                          style={{
-                            backgroundColor:
-                              r.fixed_weight_llm_ratio >= 3
-                                ? '#C43E29'
-                                : r.region === 'US' || r.region === 'UK_Comparative'
-                                ? '#264B44'
-                                : '#B3882A',
-                          }}
-                        />
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
 
               {scholMetric === 'gaze' &&
                 [...scholarshipData.westernGaze]
                   .sort((a, b) => b.micro_rate_pct - a.micro_rate_pct)
-                  .map((r, idx) => (
-                    <div key={r.corpus_group} className="space-y-1.5">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <div>
-                          <span className="text-sm font-semibold text-ink">{r.label}</span>
-                          <span className="ml-2 font-mono text-xs text-ink-muted">
+                  .map((r, idx) => {
+                    const ink =
+                      r.region === 'US' || r.region === 'UK_Comparative'
+                        ? '#274856'
+                        : r.micro_rate_pct >= 20
+                        ? '#B52E24'
+                        : '#141312';
+                    return (
+                      <div key={r.corpus_group} className="grid grid-cols-12 items-center gap-3 py-3">
+                        <div className="col-span-12 sm:col-span-5">
+                          <span className="font-sans text-[13.5px] font-medium text-ink">
+                            {r.label}
+                          </span>
+                          <span className="ml-2 font-mono text-[11px] text-muted">
                             ({r.n_docs.toLocaleString()} docs)
                           </span>
                         </div>
-                        <span className="font-mono text-sm font-semibold text-indigo">
+                        <div className="col-span-9 sm:col-span-5">
+                          <div className="h-3 w-full bg-wash">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${Math.min(100, (r.micro_rate_pct / 40) * 100)}%` }}
+                              transition={{ duration: 0.55, delay: idx * 0.03 }}
+                              className="h-full"
+                              style={{ backgroundColor: ink }}
+                            />
+                          </div>
+                        </div>
+                        <span
+                          className="col-span-3 text-right font-mono text-[13.5px] font-medium tabular-nums sm:col-span-2"
+                          style={{ color: ink }}
+                        >
                           {r.micro_rate_pct.toFixed(1)}%
                         </span>
                       </div>
-                      <div className="h-3.5 w-full overflow-hidden rounded-full bg-linen">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${Math.min(100, (r.micro_rate_pct / 40) * 100)}%` }}
-                          transition={{ duration: 0.6, delay: idx * 0.03 }}
-                          className="h-full rounded-full"
-                          style={{
-                            backgroundColor:
-                              r.region === 'US' || r.region === 'UK_Comparative'
-                                ? '#264B44'
-                                : '#2D3B5E',
-                          }}
-                        />
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
 
               {scholMetric === 'originality' &&
                 [...scholarshipData.originality]
                   .sort((a, b) => b.originality_mean - a.originality_mean)
-                  .map((r, idx) => (
-                    <div key={r.corpus_group} className="space-y-1.5">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <div>
-                          <span className="text-sm font-semibold text-ink">{r.label}</span>
-                          <span className="ml-2 text-xs text-ink-muted">
-                            ({r.recap_pct_mean.toFixed(0)}% summary/recap)
+                  .map((r, idx) => {
+                    const ink = r.originality_mean >= 2.7 ? '#274856' : '#9E9689';
+                    return (
+                      <div key={r.corpus_group} className="grid grid-cols-12 items-center gap-3 py-3">
+                        <div className="col-span-12 sm:col-span-5">
+                          <span className="font-sans text-[13.5px] font-medium text-ink">
+                            {r.label}
+                          </span>
+                          <span className="ml-2 font-mono text-[11px] text-muted">
+                            ({r.recap_pct_mean.toFixed(0)}% recap)
                           </span>
                         </div>
-                        <span className="font-mono text-sm font-semibold text-forest">
-                          {r.originality_mean.toFixed(2)} / 5.0
+                        <div className="col-span-9 sm:col-span-5">
+                          <div className="h-3 w-full bg-wash">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${Math.min(100, (r.originality_mean / 5) * 100)}%` }}
+                              transition={{ duration: 0.55, delay: idx * 0.03 }}
+                              className="h-full"
+                              style={{ backgroundColor: ink }}
+                            />
+                          </div>
+                        </div>
+                        <span
+                          className="col-span-3 text-right font-mono text-[13.5px] font-medium tabular-nums sm:col-span-2"
+                          style={{ color: ink }}
+                        >
+                          {r.originality_mean.toFixed(2)} / 5
                         </span>
                       </div>
-                      <div className="h-3.5 w-full overflow-hidden rounded-full bg-linen">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${Math.min(100, (r.originality_mean / 5) * 100)}%` }}
-                          transition={{ duration: 0.6, delay: idx * 0.03 }}
-                          className="h-full rounded-full"
-                          style={{
-                            backgroundColor: r.originality_mean >= 2.7 ? '#264B44' : '#B3882A',
-                          }}
-                        />
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
             </div>
           )}
         </div>
       )}
 
-      {/* TAB 5: Case Finder */}
+      {/* ================================================================
+          TAB 5: 2,363 Rulings (Archival Ledger)
+         ================================================================ */}
       {activeTab === 'cases' && (
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-border/80 pb-5 lg:flex-row lg:items-end">
+        <div className="border-t-2 border-ink pt-4">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-vermilion">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                 Verified Constitutional Case Archive
               </p>
-              <h2 className="font-editorial mt-1 text-2xl font-semibold text-ink sm:text-3xl">
+              <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
                 Search {casesData ? casesData.length.toLocaleString() : '2,363'} Coded Judgments
               </h2>
-              <p className="mt-1 text-sm text-ink-secondary">
-                Search by case name, court, year, or quote and jump directly to the full judgment text.
+              <p className="mt-0.5 font-sans text-[13px] text-muted">
+                Search by case title, court, year, or excerpt and open the full judgment text.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
-                <input
-                  type="text"
-                  value={caseQuery}
-                  onChange={(e) => {
-                    setCaseQuery(e.target.value);
-                    setCasePage(1);
-                  }}
-                  placeholder="Search case, court, or keyword..."
-                  className="w-60 rounded-xl border border-border bg-paper py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-vermilion focus:outline-none sm:w-72"
-                />
-              </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <input
+                type="text"
+                value={caseQuery}
+                onChange={(e) => {
+                  setCaseQuery(e.target.value);
+                  setCasePage(1);
+                }}
+                placeholder="Search case, court, or keyword..."
+                className="w-60 border border-ink/35 bg-transparent px-3 py-1.5 font-sans text-[13px] text-ink placeholder:text-muted focus:border-vermilion focus:outline-none sm:w-72"
+              />
               <select
                 value={caseStudyFilter}
                 onChange={(e) => {
                   setCaseStudyFilter(e.target.value);
                   setCasePage(1);
                 }}
-                aria-label="Filter by investigation"
-                className="rounded-xl border border-border bg-paper px-3 py-2 text-sm text-ink focus:border-vermilion focus:outline-none"
+                aria-label="Filter by monograph"
+                className="border border-ink/35 bg-paper px-3 py-1.5 font-sans text-[13px] text-ink focus:border-vermilion focus:outline-none"
               >
-                <option value="all">All Investigations</option>
+                <option value="all">All Monographs</option>
                 {Object.entries(STUDY_LABELS).map(([id, label]) => (
                   <option key={id} value={id}>
                     {label}
@@ -906,48 +912,50 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
           </div>
 
           {loading.cases || !casesData ? (
-            <div className="py-16 text-center font-mono text-sm text-ink-muted">
+            <div className="py-16 text-center font-mono text-xs text-muted">
               Loading 2,363 verified constitutional judgments...
             </div>
           ) : (
             <>
-              <div className="mt-4 flex items-center justify-between font-mono text-xs text-ink-muted">
+              <div className="mt-5 flex items-center justify-between border-b border-ink pb-2 font-mono text-[11.5px] text-muted">
                 <span>
-                  Showing {pagedCases.length} of {filteredCases.length.toLocaleString()} matching cases
+                  Showing {pagedCases.length} of {filteredCases.length.toLocaleString()} matching records
                 </span>
                 <span>
                   Page {casePage} of {totalPages}
                 </span>
               </div>
 
-              <div className="mt-4 divide-y divide-border/80 rounded-2xl border border-border">
+              <div className="divide-y divide-rule border-b border-ink">
                 {pagedCases.length === 0 ? (
-                  <div className="p-8 text-center text-sm text-ink-muted">
-                    No judgments match your current search. Try clearing the filter.
+                  <div className="py-10 text-center font-sans text-sm text-muted">
+                    No judgments match your current filter.
                   </div>
                 ) : (
                   pagedCases.map((c) => (
                     <div
                       key={c.id}
-                      className="flex flex-col justify-between gap-3 bg-paper/50 p-4 transition-colors hover:bg-paper sm:flex-row sm:items-start"
+                      className="flex flex-col justify-between gap-3 py-4 transition-colors hover:bg-wash/50 sm:flex-row sm:items-start"
                     >
                       <div className="max-w-3xl">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-linen px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink-secondary">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px]">
+                          <span className="uppercase tracking-[0.06em] text-ink">
                             {STUDY_LABELS[c.study_id] || c.study_id}
                           </span>
-                          <span className="font-mono text-xs text-ink-muted">
-                            {c.court_name} {c.year ? `· ${c.year}` : ''}
+                          <span className="text-muted">·</span>
+                          <span className="text-muted">
+                            {c.court_name} {c.year ? `(${c.year})` : ''}
                           </span>
-                          <span className="rounded-full bg-vermilion-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-vermilion">
+                          <span className="text-muted">·</span>
+                          <span className="font-medium text-vermilion">
                             {formatOutcome(c.outcome)}
                           </span>
                         </div>
-                        <p className="font-editorial mt-2 text-base font-semibold text-ink">
+                        <p className="font-editorial mt-1.5 text-[18px] font-medium leading-snug text-ink">
                           {c.title}
                         </p>
                         {c.quote && (
-                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
+                          <p className="font-editorial mt-1 line-clamp-2 text-[14.5px] italic leading-relaxed text-body">
                             &ldquo;{c.quote}&rdquo;
                           </p>
                         )}
@@ -958,10 +966,9 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           href={c.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-vermilion hover:text-vermilion"
+                          className="shrink-0 border border-ink px-3.5 py-1.5 font-mono text-[11.5px] text-ink transition-colors hover:border-vermilion hover:text-vermilion"
                         >
-                          Read Judgment
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          Judgment ↗
                         </a>
                       )}
                     </div>
@@ -970,23 +977,25 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
               </div>
 
               {totalPages > 1 && (
-                <div className="mt-5 flex items-center justify-center gap-3">
+                <div className="mt-6 flex items-center justify-center gap-4 font-mono text-xs">
                   <button
+                    type="button"
                     disabled={casePage <= 1}
                     onClick={() => setCasePage((p) => Math.max(1, p - 1))}
-                    className="rounded-full border border-border bg-paper px-4 py-1.5 text-xs font-semibold text-ink disabled:opacity-40"
+                    className="border border-ink px-4 py-1.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion disabled:opacity-35"
                   >
-                    Previous
+                    ← Previous
                   </button>
-                  <span className="font-mono text-xs text-ink-muted">
+                  <span className="tabular-nums text-muted">
                     {casePage} / {totalPages}
                   </span>
                   <button
+                    type="button"
                     disabled={casePage >= totalPages}
                     onClick={() => setCasePage((p) => Math.min(totalPages, p + 1))}
-                    className="rounded-full border border-border bg-paper px-4 py-1.5 text-xs font-semibold text-ink disabled:opacity-40"
+                    className="border border-ink px-4 py-1.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion disabled:opacity-35"
                   >
-                    Next
+                    Next →
                   </button>
                 </div>
               )}

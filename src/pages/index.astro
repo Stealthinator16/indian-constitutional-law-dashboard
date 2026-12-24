@@ -1,7 +1,8 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
-import HeroSection from '../components/HeroSection';
-import CounterStrip from '../components/CounterStrip';
+import HeroSection, { type AnnualPoint, type CjiEraLite } from '../components/HeroSection';
 import FeaturedVisuals from '../components/FeaturedVisuals';
 import StoryShelf from '../components/StoryShelf';
 import { STORIES } from '../data/stories';
@@ -10,6 +11,22 @@ import { withBase } from '../utils/url';
 const baseUrl = import.meta.env.BASE_URL || '/';
 const exploreHref = withBase('/explore/');
 const webgraphHref = withBase('/webgraph/webgraph.html');
+
+// Load real 77-year Supreme Court census series at build time for instant SSR Figure I
+const timelinePath = path.resolve(process.cwd(), 'public/data/timeline_1950_2026.json');
+const timelineJson = JSON.parse(fs.readFileSync(timelinePath, 'utf-8'));
+const annualSeries: AnnualPoint[] = (timelineJson.annual_sc_1950_2026 || []).map((d: any) => ({
+  year: d.year,
+  total: d.total,
+  cb_count: d.cb_count,
+  cb_pct: d.cb_pct,
+  cb_median_delay: d.cb_median_delay ?? null,
+}));
+const cjiErasLite: CjiEraLite[] = (timelineJson.cji_eras || []).map((c: any) => ({
+  cji: c.cji,
+  start: c.start,
+  end: c.end,
+}));
 ---
 
 <Layout
@@ -18,55 +35,45 @@ const webgraphHref = withBase('/webgraph/webgraph.html');
 >
   <HeroSection
     client:load
-    storiesHref="#stories"
-    exploreHref={exploreHref}
+    baseUrl={baseUrl}
+    annual={annualSeries}
+    cjiEras={cjiErasLite}
   />
-
-  <CounterStrip client:visible />
 
   <FeaturedVisuals client:visible baseUrl={baseUrl} />
 
   <StoryShelf client:visible stories={STORIES} baseUrl={baseUrl} />
 
-  <!-- Explorer & Blog Graph Invitation Banner -->
-  <section class="mx-auto max-w-7xl px-5 pt-20 sm:px-8 sm:pt-28">
-    <div class="relative overflow-hidden rounded-[2rem] border border-border bg-ink px-7 py-12 text-card sm:px-12 sm:py-16">
-      <div
-        class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-vermilion/20 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        class="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-gold/15 blur-3xl"
-        aria-hidden="true"
-      />
-
-      <div class="relative grid items-center gap-8 lg:grid-cols-12">
+  <!-- Quiet Editorial Invitation to The Data Desk (directly on newsprint, zero dark rounded banner) -->
+  <section class="mx-auto max-w-[1280px] px-5 pt-20 sm:px-8 sm:pt-24">
+    <div class="border-t-2 border-ink pt-7">
+      <div class="grid items-baseline gap-8 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-            Go Deeper Into the Archive
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            The Data Desk &amp; Citation Network
           </p>
-          <h2 class="font-editorial mt-3 text-3xl font-semibold leading-tight text-card sm:text-4xl">
+          <h2 class="font-editorial mt-2 text-[28px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[34px]">
             Inspect Every Court, Every Judge, and Every Case Yourself
           </h2>
-          <p class="mt-4 max-w-2xl text-base leading-relaxed text-card/80">
-            Want to compare your state&apos;s High Court, look up a Supreme Court judge&apos;s Constitution Bench record, search 2,363 verified rulings, or explore our interactive network of Indian constitutional legal blogs?
+          <p class="font-editorial mt-3 max-w-[58ch] text-[17.5px] leading-[1.65] text-body">
+            Compare High Courts side by side, examine 80 Supreme Court judges against 2,000 simulated random lotteries, search 2,363 verified constitutional rulings, or traverse the citation network of Indian constitutional law blogs.
           </p>
         </div>
 
-        <div class="flex flex-wrap gap-3.5 lg:col-span-5 lg:justify-end">
+        <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
           <a
             href={exploreHref}
-            class="inline-flex items-center gap-2 rounded-full bg-vermilion px-6 py-3.5 text-sm font-semibold text-card transition-colors hover:bg-vermilion/90"
+            class="inline-block border border-ink bg-ink px-5 py-2.5 font-sans text-[13.5px] font-medium text-paper transition-colors hover:border-vermilion hover:bg-vermilion"
           >
-            Open Interactive Explorer →
+            Open The Data Desk →
           </a>
           <a
             href={webgraphHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full border border-card/25 bg-card/10 px-6 py-3.5 text-sm font-semibold text-card backdrop-blur-xs transition-colors hover:bg-card/20"
+            class="inline-block border border-ink px-5 py-2.5 font-sans text-[13.5px] font-medium text-ink transition-colors hover:border-vermilion hover:text-vermilion"
           >
-            Launch Legal Blog Graph ↗
+            ICLP Blog Graph ↗
           </a>
         </div>
       </div>

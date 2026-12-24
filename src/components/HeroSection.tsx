@@ -1,318 +1,430 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Compass, BookOpen } from 'lucide-react';
+
+export interface AnnualPoint {
+  year: number;
+  total: number;
+  cb_count: number;
+  cb_pct: number;
+  cb_median_delay: number | null;
+}
+
+export interface CjiEraLite {
+  cji: string;
+  start: string;
+  end: string;
+}
 
 interface HeroSectionProps {
-  storiesHref: string;
-  exploreHref: string;
+  baseUrl: string;
+  annual: AnnualPoint[];
+  cjiEras: CjiEraLite[];
 }
 
-interface LandmarkNode {
-  year: string;
-  label: string;
-  detail: string;
-  cx: number;
-  cy: number;
-  color: string;
+function joinUrl(baseUrl: string, path: string) {
+  const b = baseUrl.replace(/\/+$/, '');
+  const p = path.replace(/^\/+/, '');
+  return `${b}/${p}`;
 }
 
-const LANDMARKS: LandmarkNode[] = [
+interface DispatchItem {
+  no: string;
+  slug: string;
+  title: string;
+  figure: string;
+  prose: string;
+}
+
+const DISPATCHES: DispatchItem[] = [
   {
-    year: '1950',
-    label: 'Founding Decade',
-    detail: '40.4% of all Supreme Court rulings came from 5-judge Constitution Benches.',
-    cx: 82,
-    cy: 222,
-    color: '#264B44',
+    no: 'No. 11',
+    slug: 'threshold-avoidance',
+    title: 'Turned Away at the Door',
+    figure: '52.6%',
+    prose: 'of government victories exit at preliminary doorways before judges ever weigh the merits.',
   },
   {
-    year: '1954',
-    label: 'Shirur Mutt',
-    detail: 'Birth of the Essential Religious Practices test, tracked across 828 claims.',
-    cx: 132,
-    cy: 158,
-    color: '#B3882A',
+    no: 'No. 03',
+    slug: 'uapa-bail',
+    title: 'Justice by Geography',
+    figure: '48 of 49',
+    prose: 'accused lose anti-terror bail under strict review, yet Bombay grants 80% while Patna grants 25%.',
   },
   {
-    year: '1978',
-    label: 'Maneka Gandhi',
-    detail: 'Expanded Article 21 liberty just as 5-judge benches began shrinking below 10%.',
-    cx: 214,
-    cy: 112,
-    color: '#2D3B5E',
+    no: 'No. 13',
+    slug: 'puttaswamy-paradox',
+    title: 'The Privacy Paradox',
+    figure: '17x',
+    prose: 'jump in Puttaswamy citations since 2017, while citizen wins outside speech and privacy sit at 12.2%.',
   },
   {
-    year: '1979',
-    label: 'Birth of PIL',
-    detail: '99.2% of early PILs lacked cross-examination from the very first year.',
-    cx: 300,
-    cy: 102,
-    color: '#B3882A',
-  },
-  {
-    year: '2014',
-    label: 'Arnesh Kumar',
-    detail: 'Landmark arrest rules that 76.8% of follow-on orders only repeat on paper.',
-    cx: 382,
-    cy: 128,
-    color: '#C43E29',
-  },
-  {
-    year: '2017',
-    label: 'Puttaswamy',
-    detail: 'Privacy citations surged 17x, yet non-core citizen wins stayed at 12.2%.',
-    cx: 444,
-    cy: 178,
-    color: '#264B44',
-  },
-  {
-    year: '2026',
-    label: 'Today\'s Court',
-    detail: 'Constitution Benches sit at 1.1%, and 52.6% of State wins exit at the doorway.',
-    cx: 484,
-    cy: 244,
-    color: '#C43E29',
+    no: 'No. 14',
+    slug: 'scholarship-audit',
+    title: 'The Western Gaze in Legal Writing',
+    figure: '5.59x',
+    prose: 'post-ChatGPT AI surge in fast-track Indian journals, while independent blogs match US and UK peers.',
   },
 ];
 
-export default function HeroSection({ storiesHref, exploreHref }: HeroSectionProps) {
-  const [activeIdx, setActiveIdx] = useState<number>(6);
-  const active = LANDMARKS[activeIdx];
+function findCjiForYear(year: number, cjiEras: CjiEraLite[]): string {
+  const mid = `${year}-07-01`;
+  const exact = cjiEras.find((e) => e.start <= mid && e.end >= mid);
+  if (exact) return exact.cji;
+  const overlap = cjiEras.find(
+    (e) => Number(e.start.slice(0, 4)) <= year && Number(e.end.slice(0, 4)) >= year
+  );
+  return overlap ? overlap.cji : 'Supreme Court of India';
+}
+
+export default function HeroSection({ baseUrl, annual, cjiEras }: HeroSectionProps) {
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+
+  const chart = useMemo(() => {
+    const W = 720;
+    const H = 290;
+    const padL = 38;
+    const padR = 16;
+    const padT = 26;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxY = 66;
+
+    const points = annual.map((d, i) => {
+      const x = padL + (i / Math.max(1, annual.length - 1)) * plotW;
+      const y = padT + plotH - (d.cb_pct / maxY) * plotH;
+      return { ...d, x, y, cji: findCjiForYear(d.year, cjiEras) };
+    });
+
+    const linePath = points
+      .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+      .join(' ');
+    const areaPath =
+      points.length > 0
+        ? `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${points[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+        : '';
+
+    const byYear = (yr: number) => points.find((p) => p.year === yr);
+
+    return { W, H, padL, padR, padT, padB, plotW, plotH, maxY, points, linePath, areaPath, byYear };
+  }, [annual, cjiEras]);
+
+  const activePoint = hoverIdx !== null ? chart.points[hoverIdx] : null;
+  const pt1954 = chart.byYear(1954);
+  const pt1976 = chart.byYear(1976);
+  const pt1979 = chart.byYear(1979);
+  const pt2017 = chart.byYear(2017);
+  const pt2024 = chart.byYear(2024);
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-paper paper-grain">
-      <div className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:pt-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Editorial Copy Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 shadow-xs">
-              <span className="h-2 w-2 rounded-full bg-vermilion" />
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary">
-                14 Empirical Investigations · 1950 to 2026
-              </span>
-            </div>
+    <section className="mx-auto max-w-[1280px] px-5 pt-6 sm:px-8 sm:pt-8">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-0">
+        {/* Left 8 Columns: Lead Headline, Standfirst, and Unboxed Figure I */}
+        <div className="lg:col-span-8 lg:pr-9">
+          <h1 className="font-editorial text-[clamp(2.6rem,5vw,4.55rem)] font-medium leading-[1.02] tracking-[-0.025em] text-ink">
+            How India&apos;s Courts Actually Decide
+          </h1>
 
-            <h1 className="font-editorial mt-6 text-4xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-5xl lg:text-[3.75rem]">
-              How India&apos;s Courts{' '}
-              <span className="italic font-normal text-vermilion">Actually</span>{' '}
-              Decide
-            </h1>
+          <p className="font-editorial mt-5 max-w-[56ch] text-[20px] italic leading-[1.5] text-body sm:text-[21.5px]">
+            Across seventy-six years of Supreme Court and High Court rulings, constitutional outcomes rarely turn on famous courtroom balancing tests. Most cases are decided at the doorway.
+          </p>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Most debates about Indian constitutional law rely on a handful of famous headlines. We read 38,429 Supreme Court judgments, 2,363 hand-verified rulings, and 159,092 legal articles to map what happens in courtrooms every day.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href={storiesHref}
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-card shadow-sm transition-all duration-200 hover:bg-vermilion"
-              >
-                <BookOpen className="h-4 w-4" />
-                Read the Stories
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
-              <a
-                href={exploreHref}
-                className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-card px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-linen"
-              >
-                <Compass className="h-4 w-4 text-vermilion" />
-                Open Interactive Explorer
-              </a>
-            </div>
-
-            <p className="mt-6 font-mono text-xs text-ink-muted">
-              Plain-English stories upfront. Full research papers and CSV datasets inside every chapter.
-            </p>
-          </motion.div>
-
-          {/* Animated Bespoke SVG Constitutional Arc / Constellation */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
-            <div className="relative rounded-3xl border border-border bg-card p-5 shadow-[0_14px_40px_-20px_rgba(24,22,20,0.16)] sm:p-7">
-              <div className="flex items-center justify-between border-b border-border/80 pb-3.5">
-                <div>
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                    Interactive Constitutional Arc
-                  </p>
-                  <p className="font-editorial text-base font-medium text-ink">
-                    76 Years of Milestones (Tap a Node)
-                  </p>
-                </div>
-                <span className="rounded-full bg-linen px-2.5 py-1 font-mono text-[11px] font-medium text-ink-secondary">
-                  1950 to 2026
-                </span>
+          {/* Figure I plotted directly on #F6F3EC newsprint (ZERO card box) */}
+          <figure className="mt-9 border-t-2 border-ink pt-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                Figure I · Complete Supreme Court Census (1950–2026)
+              </p>
+              <div className="font-mono text-[11.5px] tabular-nums text-ink">
+                {activePoint ? (
+                  <span>
+                    <strong className="text-vermilion">{activePoint.year}:</strong>{' '}
+                    {activePoint.cb_pct.toFixed(1)}% ({activePoint.cb_count} of {activePoint.total}) · CJI {activePoint.cji}
+                  </span>
+                ) : (
+                  <span className="text-muted">Hover or tap any year for exact readout</span>
+                )}
               </div>
+            </div>
 
-              <div className="mt-2">
-                <svg
-                  viewBox="0 0 560 290"
-                  className="h-auto w-full overflow-visible"
-                  role="img"
-                  aria-label="Interactive timeline arc of Indian constitutional milestones from 1950 to 2026"
-                >
-                  {/* Concentric decorative decade rings */}
-                  <motion.path
-                    d="M 54 256 A 228 228 0 0 1 506 256"
-                    fill="none"
-                    stroke="#E6DEC8"
-                    strokeWidth="1"
-                    strokeDasharray="4 5"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.1, ease: 'easeOut' }}
-                  />
-                  <motion.path
-                    d="M 104 256 A 178 178 0 0 1 456 256"
-                    fill="none"
-                    stroke="#E6DEC8"
-                    strokeWidth="1"
-                    strokeDasharray="3 6"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.1, delay: 0.1, ease: 'easeOut' }}
-                  />
-                  <motion.path
-                    d="M 156 256 A 126 126 0 0 1 404 256"
-                    fill="none"
-                    stroke="#F2ECE1"
-                    strokeWidth="1.5"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.0, delay: 0.2, ease: 'easeOut' }}
-                  />
+            <figcaption className="mt-2">
+              <h2 className="font-sans text-[17px] font-semibold leading-snug text-ink sm:text-[18.5px]">
+                Five-judge Constitution Benches fell from 40% of rulings in the 1950s to barely 1% today
+              </h2>
+              <p className="mt-1 font-sans text-[13px] text-muted">
+                Share of Supreme Court judgments decided by benches of five or more judges, 1950 to 2026 (%)
+              </p>
+            </figcaption>
 
-                  {/* Baseline axis */}
-                  <line x1="40" y1="258" x2="520" y2="258" stroke="#E6DEC8" strokeWidth="1" />
+            <div className="mt-4">
+              <svg
+                viewBox={`0 0 ${chart.W} ${chart.H}`}
+                className="h-auto w-full select-none overflow-visible"
+                role="img"
+                aria-label="Annual percentage of Indian Supreme Court judgments decided by five-judge Constitution Benches from 1950 to 2026"
+                onMouseLeave={() => setHoverIdx(null)}
+              >
+                <defs>
+                  <linearGradient id="newsprintAreaWash" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#B52E24" stopOpacity="0.14" />
+                    <stop offset="100%" stopColor="#B52E24" stopOpacity="0.01" />
+                  </linearGradient>
+                </defs>
 
-                  {/* Main animated constitutional trajectory curve */}
-                  <motion.path
-                    d="M 82 222 C 135 140, 215 98, 300 102 C 378 106, 444 166, 484 244"
-                    fill="none"
-                    stroke="#C43E29"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
-                  />
-
-                  {/* Subtle radial spokes to each landmark */}
-                  {LANDMARKS.map((node, idx) => (
-                    <line
-                      key={`spoke-${node.year}`}
-                      x1="280"
-                      y1="258"
-                      x2={node.cx}
-                      y2={node.cy}
-                      stroke={idx === activeIdx ? node.color : '#E6DEC8'}
-                      strokeOpacity={idx === activeIdx ? 0.45 : 0.4}
-                      strokeWidth={idx === activeIdx ? 1.5 : 1}
-                    />
-                  ))}
-
-                  {/* Center compass anchor */}
-                  <circle cx="280" cy="258" r="4" fill="#181614" />
-                  <text
-                    x="280"
-                    y="278"
-                    textAnchor="middle"
-                    className="fill-ink-muted font-mono text-[10px] uppercase tracking-[0.14em]"
-                  >
-                    38,429 Supreme Court Judgments
-                  </text>
-
-                  {/* Interactive landmark nodes */}
-                  {LANDMARKS.map((node, idx) => {
-                    const isSelected = idx === activeIdx;
-                    return (
-                      <g
-                        key={node.year}
-                        onClick={() => setActiveIdx(idx)}
-                        onMouseEnter={() => setActiveIdx(idx)}
-                        className="cursor-pointer"
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`${node.year}: ${node.label}`}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setActiveIdx(idx);
-                          }
-                        }}
+                {/* Horizontal dotted gridlines */}
+                {[0, 20, 40, 60].map((tick) => {
+                  const y = chart.padT + chart.plotH - (tick / chart.maxY) * chart.plotH;
+                  return (
+                    <g key={tick}>
+                      <line
+                        x1={chart.padL}
+                        y1={y}
+                        x2={chart.W - chart.padR}
+                        y2={y}
+                        stroke={tick === 0 ? '#141312' : '#D5CEC0'}
+                        strokeWidth={tick === 0 ? 1 : 1}
+                        strokeDasharray={tick === 0 ? undefined : '2 3'}
+                      />
+                      <text
+                        x={chart.padL - 8}
+                        y={y + 3.5}
+                        textAnchor="end"
+                        className="fill-muted font-mono text-[10px] tabular-nums"
                       >
-                        {isSelected && (
-                          <motion.circle
-                            cx={node.cx}
-                            cy={node.cy}
-                            r="15"
-                            fill={node.color}
-                            fillOpacity="0.14"
-                            initial={{ scale: 0.7, opacity: 0.2 }}
-                            animate={{ scale: [1, 1.28, 1], opacity: [0.22, 0.08, 0.22] }}
-                            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                          />
-                        )}
-                        <circle
-                          cx={node.cx}
-                          cy={node.cy}
-                          r={isSelected ? 7.5 : 5.5}
-                          fill={isSelected ? node.color : '#FFFDF9'}
-                          stroke={node.color}
-                          strokeWidth="2.5"
-                        />
-                        <text
-                          x={node.cx}
-                          y={node.cy - 14}
-                          textAnchor="middle"
-                          className={`font-mono text-[10.5px] font-semibold ${
-                            isSelected ? 'fill-ink' : 'fill-ink-muted'
-                          }`}
-                        >
-                          {node.year}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
+                        {tick}%
+                      </text>
+                    </g>
+                  );
+                })}
 
-              {/* Active Milestone Callout Card */}
-              <motion.div
-                key={active.year}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.28 }}
-                className="mt-3 rounded-2xl border border-border bg-paper px-4 py-3.5"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="inline-block h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: active.color }}
-                  />
-                  <span className="font-mono text-xs font-semibold text-ink">
-                    {active.year}
-                  </span>
-                  <span className="text-ink-muted">·</span>
-                  <span className="font-editorial text-sm font-semibold text-ink">
-                    {active.label}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                  {active.detail}
-                </p>
-              </motion.div>
+                {/* X-axis decade ticks */}
+                {[1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2026].map((yr) => {
+                  const pt = chart.byYear(yr);
+                  if (!pt) return null;
+                  return (
+                    <g key={yr}>
+                      <line
+                        x1={pt.x}
+                        y1={chart.padT + chart.plotH}
+                        x2={pt.x}
+                        y2={chart.padT + chart.plotH + 5}
+                        stroke="#141312"
+                        strokeWidth="1"
+                      />
+                      <text
+                        x={pt.x}
+                        y={chart.padT + chart.plotH + 18}
+                        textAnchor={yr === 2026 ? 'end' : yr === 1950 ? 'start' : 'middle'}
+                        className="fill-muted font-mono text-[10px] tabular-nums"
+                      >
+                        {yr}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* Animated area and vermilion stroke */}
+                <motion.path
+                  d={chart.areaPath}
+                  fill="url(#newsprintAreaWash)"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.9 }}
+                />
+                <motion.path
+                  d={chart.linePath}
+                  fill="none"
+                  stroke="#B52E24"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+                />
+
+                {/* Direct on-chart typographic annotations with thin pointer lines */}
+                {pt1954 && (
+                  <g className="pointer-events-none">
+                    <line x1={pt1954.x + 4} y1={pt1954.y + 2} x2={pt1954.x + 48} y2={pt1954.y + 2} stroke="#141312" strokeWidth="0.8" />
+                    <text x={pt1954.x + 53} y={pt1954.y + 5} className="fill-ink font-sans text-[10.5px] font-semibold">
+                      1950s avg: 40.4%
+                    </text>
+                    <text x={pt1954.x + 53} y={pt1954.y + 18} className="fill-muted font-sans text-[9.5px]">
+                      Peak 63.0% in 1954
+                    </text>
+                  </g>
+                )}
+
+                {pt1976 && (
+                  <g className="pointer-events-none">
+                    <line x1={pt1976.x} y1={pt1976.y - 4} x2={pt1976.x} y2={pt1976.y - 56} stroke="#6B655C" strokeWidth="0.8" strokeDasharray="2 2" />
+                    <circle cx={pt1976.x} cy={pt1976.y} r="2.8" fill="#141312" />
+                    <text x={pt1976.x - 4} y={pt1976.y - 61} textAnchor="end" className="fill-ink font-sans text-[10px] font-semibold">
+                      1976 Emergency
+                    </text>
+                  </g>
+                )}
+
+                {pt1979 && (
+                  <g className="pointer-events-none">
+                    <line x1={pt1979.x} y1={pt1979.y - 4} x2={pt1979.x + 22} y2={pt1979.y - 36} stroke="#6B655C" strokeWidth="0.8" />
+                    <circle cx={pt1979.x} cy={pt1979.y} r="2.8" fill="#141312" />
+                    <text x={pt1979.x + 26} y={pt1979.y - 34} className="fill-ink font-sans text-[10px] font-medium">
+                      1979 PIL era begins
+                    </text>
+                  </g>
+                )}
+
+                {pt2017 && (
+                  <g className="pointer-events-none">
+                    <line x1={pt2017.x} y1={pt2017.y - 4} x2={pt2017.x - 16} y2={pt2017.y - 52} stroke="#6B655C" strokeWidth="0.8" />
+                    <circle cx={pt2017.x} cy={pt2017.y} r="2.8" fill="#141312" />
+                    <text x={pt2017.x - 18} y={pt2017.y - 56} textAnchor="end" className="fill-ink font-sans text-[10px] font-medium">
+                      2017 Puttaswamy
+                    </text>
+                  </g>
+                )}
+
+                {pt2024 && (
+                  <g className="pointer-events-none">
+                    <line x1={pt2024.x} y1={pt2024.y - 5} x2={pt2024.x} y2={pt2024.y - 32} stroke="#B52E24" strokeWidth="0.9" />
+                    <circle cx={pt2024.x} cy={pt2024.y} r="3.2" fill="#B52E24" />
+                    <text x={pt2024.x + 6} y={pt2024.y - 36} textAnchor="end" className="fill-vermilion font-sans text-[10.5px] font-semibold">
+                      2020s: 1.1%
+                    </text>
+                  </g>
+                )}
+
+                {/* Active hover hairline & dot */}
+                {activePoint && (
+                  <g className="pointer-events-none">
+                    <line
+                      x1={activePoint.x}
+                      y1={chart.padT}
+                      x2={activePoint.x}
+                      y2={chart.padT + chart.plotH}
+                      stroke="#141312"
+                      strokeWidth="1"
+                      strokeDasharray="2 2"
+                    />
+                    <circle
+                      cx={activePoint.x}
+                      cy={activePoint.y}
+                      r="4.5"
+                      fill="#B52E24"
+                      stroke="#F6F3EC"
+                      strokeWidth="1.5"
+                    />
+                  </g>
+                )}
+
+                {/* Invisible vertical hover hit columns across all 77 years */}
+                {chart.points.map((pt, idx) => {
+                  const colW = chart.plotW / Math.max(1, chart.points.length);
+                  return (
+                    <rect
+                      key={pt.year}
+                      x={pt.x - colW / 2}
+                      y={chart.padT}
+                      width={colW}
+                      height={chart.plotH}
+                      fill="transparent"
+                      className="cursor-crosshair"
+                      onMouseEnter={() => setHoverIdx(idx)}
+                      onClick={() => setHoverIdx(idx)}
+                    />
+                  );
+                })}
+              </svg>
             </div>
-          </motion.div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-2.5 font-mono text-[11px] text-muted">
+              <span>Source: Complete eSCR census of 38,429 Supreme Court judgments (1950–2026)</span>
+              <a
+                href={joinUrl(baseUrl, 'studies/art145-evasion/')}
+                className="font-medium text-ink transition-colors hover:text-vermilion hover:underline"
+              >
+                Read Monograph No. 06 →
+              </a>
+            </div>
+          </figure>
         </div>
+
+        {/* Right 4 Columns: Broadsheet Digest ("In This Archive") */}
+        <aside className="lg:col-span-4 lg:border-l lg:border-rule lg:pl-8">
+          <div className="border-t-2 border-ink pt-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              In This Archive
+            </p>
+          </div>
+
+          {/* 2x2 Hairline-Divided Corpus Ledger (ZERO boxes) */}
+          <div className="mt-4 grid grid-cols-2 border-y border-rule">
+            <div className="border-b border-r border-rule py-3.5 pr-3">
+              <p className="font-mono text-2xl font-medium tracking-tight tabular-nums text-ink">
+                38,429
+              </p>
+              <p className="mt-0.5 font-sans text-[12px] text-muted">SC Judgments</p>
+            </div>
+            <div className="border-b border-rule py-3.5 pl-4">
+              <p className="font-mono text-2xl font-medium tracking-tight tabular-nums text-ink">
+                2,363
+              </p>
+              <p className="mt-0.5 font-sans text-[12px] text-muted">Coded Rulings</p>
+            </div>
+            <div className="border-r border-rule py-3.5 pr-3">
+              <p className="font-mono text-2xl font-medium tracking-tight tabular-nums text-ink">
+                159,092
+              </p>
+              <p className="mt-0.5 font-sans text-[12px] text-muted">Legal Articles</p>
+            </div>
+            <div className="py-3.5 pl-4">
+              <p className="font-mono text-2xl font-medium tracking-tight tabular-nums text-ink">
+                76 Years
+              </p>
+              <p className="mt-0.5 font-sans text-[12px] text-muted">1950 to 2026</p>
+            </div>
+          </div>
+
+          {/* 4 Front-Page Dispatches */}
+          <div className="mt-2 divide-y divide-rule">
+            {DISPATCHES.map((d) => (
+              <a
+                key={d.slug}
+                href={joinUrl(baseUrl, `studies/${d.slug}/`)}
+                className="group block py-4 transition-colors"
+              >
+                <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                  {d.no}
+                </p>
+                <h3 className="font-editorial mt-1 text-[20px] font-medium leading-snug text-ink transition-colors group-hover:text-vermilion">
+                  {d.title}
+                </h3>
+                <p className="mt-1.5 font-sans text-[13.5px] leading-relaxed text-body">
+                  <span className="font-mono font-medium tabular-nums text-vermilion">
+                    {d.figure}
+                  </span>{' '}
+                  {d.prose}
+                </p>
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-3 border-t border-ink pt-3.5 flex items-center justify-between font-sans text-[13px] font-medium">
+            <a
+              href="#monographs"
+              className="text-ink transition-colors hover:text-vermilion hover:underline"
+            >
+              Index of 14 Monographs ↓
+            </a>
+            <a
+              href={joinUrl(baseUrl, 'explore/')}
+              className="text-vermilion hover:underline"
+            >
+              Open Data Desk →
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
   );
