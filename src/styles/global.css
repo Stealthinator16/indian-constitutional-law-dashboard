@@ -89,31 +89,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Classic broadsheet double rule */
-.double-rule {
-  height: 5px;
-  border-top: 2px solid #141312;
-  border-bottom: 1px solid #141312;
-}
-
-.double-rule-thin {
-  height: 4px;
-  border-top: 1px solid #141312;
-  border-bottom: 1px solid #141312;
-}
-
-/* Authentic 3-line editorial drop cap for monograph openings */
-.editorial-dropcap::first-letter {
-  float: left;
-  font-family: var(--font-serif);
-  font-size: 4.4rem;
-  line-height: 0.78;
-  padding-right: 0.42rem;
-  padding-top: 0.22rem;
-  font-weight: 500;
-  color: #141312;
-}
-
 /* Clean details disclosure */
 details > summary {
   list-style: none;

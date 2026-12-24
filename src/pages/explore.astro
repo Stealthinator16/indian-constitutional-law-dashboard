@@ -7,26 +7,26 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 ---
 
 <Layout
-  title="Data Desk | The Constitutional Atlas"
+  title="Explore Data | The Constitutional Atlas"
   description="Interactive data desk of 76 years of Supreme Court judgments, High Court comparisons, 80 judge profiles, 159,092 legal articles, and 2,363 verified constitutional rulings."
   activeNav="explore"
 >
-  <section class="mx-auto max-w-[1280px] px-5 pt-6 sm:px-8 sm:pt-8">
-    <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5">
-      <h1 class="font-editorial text-[34px] font-medium leading-tight tracking-[-0.02em] text-ink">
-        Data Desk
+  <section class="mx-auto max-w-[920px] px-5 pt-8 sm:px-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
+      <h1 class="font-editorial text-[32px] font-medium leading-tight tracking-[-0.02em] text-ink">
+        Explore Data
       </h1>
 
       <a
-        href={`${withBase('/')}#studies`}
+        href={withBase('/')}
         class="font-sans text-[13.5px] font-medium text-muted transition-colors hover:text-vermilion hover:underline"
       >
-        ← All 14 Studies
+        ← All 14 Papers
       </a>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1280px] px-5 sm:px-8">
+  <section class="mx-auto max-w-[920px] px-5 pt-6 sm:px-8">
     <ExplorerIsland client:load baseUrl={baseUrl} />
   </section>
 </Layout>

@@ -20,7 +20,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
   );
 
   return (
-    <figure className="border-t border-ink pt-4">
+    <figure>
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <figcaption className="font-sans text-[16px] font-medium leading-snug text-ink">
           {story.visualTitle}
