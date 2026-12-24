@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection';
+import CounterStrip from '../components/CounterStrip';
+import FeaturedVisuals from '../components/FeaturedVisuals';
+import StoryShelf from '../components/StoryShelf';
+import { STORIES } from '../data/stories';
+import { withBase } from '../utils/url';
+
+const baseUrl = import.meta.env.BASE_URL || '/';
+const exploreHref = withBase('/explore/');
+const webgraphHref = withBase('/webgraph/webgraph.html');
+---
+
+<Layout
+  title="The Constitutional Atlas | How India's Courts Actually Decide"
+  activeNav="home"
+>
+  <HeroSection
+    client:load
+    storiesHref="#stories"
+    exploreHref={exploreHref}
+  />
+
+  <CounterStrip client:visible />
+
+  <FeaturedVisuals client:visible baseUrl={baseUrl} />
+
+  <StoryShelf client:visible stories={STORIES} baseUrl={baseUrl} />
+
+  <!-- Explorer & Blog Graph Invitation Banner -->
+  <section class="mx-auto max-w-7xl px-5 pt-20 sm:px-8 sm:pt-28">
+    <div class="relative overflow-hidden rounded-[2rem] border border-border bg-ink px-7 py-12 text-card sm:px-12 sm:py-16">
+      <div
+        class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-vermilion/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        class="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-gold/15 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div class="relative grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+            Go Deeper Into the Archive
+          </p>
+          <h2 class="font-editorial mt-3 text-3xl font-semibold leading-tight text-card sm:text-4xl">
+            Inspect Every Court, Every Judge, and Every Case Yourself
+          </h2>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-card/80">
+            Want to compare your state&apos;s High Court, look up a Supreme Court judge&apos;s Constitution Bench record, search 2,363 verified rulings, or explore our interactive network of Indian constitutional legal blogs?
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3.5 lg:col-span-5 lg:justify-end">
+          <a
+            href={exploreHref}
+            class="inline-flex items-center gap-2 rounded-full bg-vermilion px-6 py-3.5 text-sm font-semibold text-card transition-colors hover:bg-vermilion/90"
+          >
+            Open Interactive Explorer →
+          </a>
+          <a
+            href={webgraphHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-card/25 bg-card/10 px-6 py-3.5 text-sm font-semibold text-card backdrop-blur-xs transition-colors hover:bg-card/20"
+          >
+            Launch Legal Blog Graph ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
