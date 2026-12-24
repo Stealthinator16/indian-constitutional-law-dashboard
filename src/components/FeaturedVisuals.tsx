@@ -13,40 +13,34 @@ function joinUrl(baseUrl: string, path: string) {
 
 interface DoorwayRow {
   id: string;
-  label: string;
-  studyNo: string;
+  label: React.ReactNode;
   pct: number;
-  note: string;
 }
 
 const DOORWAY_MECHANISMS: DoorwayRow[] = [
   {
     id: 'watali',
-    label: 'Strict Watali anti-terror bail gate',
-    studyNo: 'No. 03',
+    label: (
+      <>
+        Strict <em>Watali</em> anti-terror bail gate
+      </>
+    ),
     pct: 98.0,
-    note: '48 of 49 accused denied bail when judges take police chargesheets at face value.',
   },
   {
     id: 'periphery',
     label: 'Periphery national-security deference',
-    studyNo: 'No. 04',
     pct: 92.2,
-    note: 'Share of government wins in security and executive-prerogative cases decided via hands-off scrutiny.',
   },
   {
     id: 'ser',
     label: 'Socio-economic right-to-policy reframing',
-    studyNo: 'No. 01',
     pct: 85.0,
-    note: 'Government win rate whenever a housing, health, or welfare claim is recast as administrative policy.',
   },
   {
     id: 'erp',
     label: 'Essential religious practice threshold gate',
-    studyNo: 'No. 02',
     pct: 75.0,
-    note: 'Share of individual citizens subjected to the strict theological essentiality hurdle before rights balancing.',
   },
 ];
 
@@ -65,24 +59,15 @@ const UAPA_COURTS = [
 type GeoMode = 'uapa' | 'demolitions' | 'guidelines';
 
 export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
-  const [activeDoor, setActiveDoor] = useState<string>('watali');
   const [geoMode, setGeoMode] = useState<GeoMode>('uapa');
-
-  const selectedDoor =
-    DOORWAY_MECHANISMS.find((d) => d.id === activeDoor) || DOORWAY_MECHANISMS[0];
 
   return (
     <section className="mx-auto max-w-[1280px] px-5 pt-20 sm:px-8 sm:pt-24">
-      {/* ================================================================
-          VISUAL ESSAY I: Turned Away at the Door (Monograph No. 11)
-         ================================================================ */}
-      <div className="border-t-2 border-ink pt-6">
+      {/* Spread 1: Turned Away at the Door */}
+      <div className="border-t border-ink pt-7">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              Visual Essay I · Monograph No. 11
-            </p>
-            <h2 className="font-editorial mt-2 text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-[34px]">
+            <h2 className="font-editorial text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-[34px]">
               Turned Away at the Door
             </h2>
             <p className="font-editorial mt-4 text-[17.5px] leading-[1.68] text-body">
@@ -92,26 +77,22 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
               href={joinUrl(baseUrl, 'studies/threshold-avoidance/')}
               className="mt-5 inline-block border-b border-ink pb-0.5 font-sans text-[13.5px] font-medium text-ink transition-colors hover:border-vermilion hover:text-vermilion"
             >
-              Read Monograph No. 11 →
+              Read Study 11 →
             </a>
           </div>
 
           <div className="lg:col-span-8">
-            <p className="font-sans text-[15.5px] font-semibold text-ink">
-              52.6% of government victories exit at the procedural threshold
-            </p>
-            <p className="mt-0.5 font-sans text-[12.5px] text-muted">
-              Share of all 704 State wins across four constitutional dockets (1938 to 2026)
+            <p className="font-sans text-[15px] font-medium text-ink">
+              How the government wins constitutional cases (704 State victories)
             </p>
 
-            {/* Stacked Horizontal Proportional Bar (sharp 0px print geometry) */}
-            <div className="mt-5">
-              <div className="flex items-baseline justify-between font-mono text-xs">
+            <div className="mt-4">
+              <div className="flex items-baseline justify-between font-sans text-[13px] tabular-nums">
                 <span className="font-medium text-vermilion">
-                  THRESHOLD EXITS · 52.6% (370 wins)
+                  Threshold exits · 52.6% (370 wins)
                 </span>
                 <span className="text-slate">
-                  MERITS BALANCING · 47.4% (334 wins)
+                  Merits balancing · 47.4% (334 wins)
                 </span>
               </div>
               <div className="mt-2 flex h-7 w-full bg-wash">
@@ -132,106 +113,73 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
               </div>
             </div>
 
-            {/* Interactive breakdown of the 4 doorway mechanisms */}
-            <div className="mt-7 border-t border-rule pt-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                Four Doorway Mechanisms (Select a row to inspect)
-              </p>
-
-              <div className="mt-3 divide-y divide-rule">
-                {DOORWAY_MECHANISMS.map((row) => {
-                  const isActive = row.id === activeDoor;
-                  return (
-                    <button
-                      key={row.id}
-                      type="button"
-                      onMouseEnter={() => setActiveDoor(row.id)}
-                      onClick={() => setActiveDoor(row.id)}
-                      className={`grid w-full grid-cols-12 items-center gap-3 py-2.5 text-left transition-colors ${
-                        isActive ? 'bg-wash/75' : 'hover:bg-wash/40'
-                      }`}
-                    >
-                      <span className="col-span-5 pl-1 font-sans text-[13.5px] font-medium text-ink sm:col-span-5">
-                        {row.label}
-                      </span>
-                      <div className="col-span-5 flex items-center sm:col-span-5">
-                        <div className="h-2.5 w-full bg-wash">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${row.pct}%` }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            transition={{ duration: 0.7 }}
-                            className={`h-full ${isActive ? 'bg-vermilion' : 'bg-ink/80'}`}
-                          />
-                        </div>
-                      </div>
-                      <span
-                        className={`col-span-2 pr-1 text-right font-mono text-[13px] font-medium tabular-nums ${
-                          isActive ? 'text-vermilion' : 'text-ink'
-                        }`}
-                      >
-                        {row.pct.toFixed(0)}%
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-3 border-l-2 border-vermilion pl-3.5 font-sans text-[13px] leading-relaxed text-body">
-                <span className="font-mono text-[11px] uppercase text-muted">
-                  Monograph {selectedDoor.studyNo}:
-                </span>{' '}
-                {selectedDoor.note}
-              </div>
+            <div className="mt-7 divide-y divide-rule border-t border-rule">
+              {DOORWAY_MECHANISMS.map((row, idx) => (
+                <div
+                  key={row.id}
+                  className="grid grid-cols-12 items-center gap-3 py-3"
+                >
+                  <span className="col-span-5 font-sans text-[13.5px] text-ink">
+                    {row.label}
+                  </span>
+                  <div className="col-span-5 flex items-center">
+                    <div className="h-2.5 w-full bg-wash">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${row.pct}%` }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.7 }}
+                        className={`h-full ${idx === 0 ? 'bg-vermilion' : 'bg-ink/80'}`}
+                      />
+                    </div>
+                  </div>
+                  <span
+                    className={`col-span-2 text-right font-sans text-[13.5px] font-medium tabular-nums ${
+                      idx === 0 ? 'text-vermilion' : 'text-ink'
+                    }`}
+                  >
+                    {row.pct.toFixed(0)}%
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
-      {/* ================================================================
-          VISUAL ESSAY II: Justice by Geography (Monographs No. 03, 08, 10)
-         ================================================================ */}
-      <div className="mt-20 border-t-2 border-ink pt-6">
+      {/* Spread 2: Justice by Geography */}
+      <div className="mt-20 border-t border-ink pt-7">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              Visual Essay II · Monographs No. 03, 08 &amp; 10
-            </p>
-            <h2 className="font-editorial mt-2 text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-[34px]">
+            <h2 className="font-editorial text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-[34px]">
               Justice by Geography
             </h2>
             <p className="font-editorial mt-4 text-[17.5px] leading-[1.68] text-body">
               Under the same national statutes and constitutional articles, a citizen&apos;s odds of personal liberty swing dramatically depending on which High Court hears the petition, and whether the case ever reaches New Delhi.
             </p>
 
-            {/* Clean plain-text switcher (NO pills) */}
-            <div className="mt-6 border-t border-rule pt-4">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
-                Switch Dataset
-              </p>
-              <div className="mt-2.5 flex flex-col items-start gap-2 font-sans text-[13.5px]">
-                {[
-                  { id: 'uapa', label: 'Anti-Terror Bail (UAPA High Courts)' },
-                  { id: 'demolitions', label: 'Demolition Relief (SC 90% vs HC 14%)' },
-                  { id: 'guidelines', label: 'Arrest Guidelines (HC 91% Paper Only)' },
-                ].map((tab) => {
-                  const active = geoMode === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setGeoMode(tab.id as GeoMode)}
-                      className={`border-b pb-0.5 text-left transition-colors ${
-                        active
-                          ? 'border-vermilion font-semibold text-vermilion'
-                          : 'border-transparent text-body hover:border-ink hover:text-ink'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="mt-6 flex flex-col items-start gap-2.5 border-t border-rule pt-4 font-sans text-[13.5px]">
+              {[
+                { id: 'uapa', label: 'Anti-Terror Bail (UAPA High Courts)' },
+                { id: 'demolitions', label: 'Demolition Relief (SC 90% vs HC 14%)' },
+                { id: 'guidelines', label: 'Arrest Guidelines (HC 91% Paper Only)' },
+              ].map((tab) => {
+                const active = geoMode === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setGeoMode(tab.id as GeoMode)}
+                    className={`border-b pb-0.5 text-left transition-colors ${
+                      active
+                        ? 'border-vermilion font-medium text-vermilion'
+                        : 'border-transparent text-body hover:border-ink hover:text-ink'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="mt-5 font-sans text-[13.5px] font-medium">
@@ -240,7 +188,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                   href={joinUrl(baseUrl, 'studies/uapa-bail/')}
                   className="inline-block border-b border-ink pb-0.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion"
                 >
-                  Read Monograph No. 03 (UAPA Bail) →
+                  Read Study 03 →
                 </a>
               )}
               {geoMode === 'demolitions' && (
@@ -248,7 +196,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                   href={joinUrl(baseUrl, 'studies/hc-emergencies/')}
                   className="inline-block border-b border-ink pb-0.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion"
                 >
-                  Read Monograph No. 08 (High Court Emergencies) →
+                  Read Study 08 →
                 </a>
               )}
               {geoMode === 'guidelines' && (
@@ -256,7 +204,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                   href={joinUrl(baseUrl, 'studies/guidelines-impunity/')}
                   className="inline-block border-b border-ink pb-0.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion"
                 >
-                  Read Monograph No. 10 (Guidelines Enforcement) →
+                  Read Study 10 →
                 </a>
               )}
             </div>
@@ -265,22 +213,17 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
           <div className="lg:col-span-8">
             {geoMode === 'uapa' && (
               <div>
-                <p className="font-sans text-[15.5px] font-semibold text-ink">
-                  Anti-terror bail grants swing 55 percentage points across Indian courts
-                </p>
-                <p className="mt-0.5 font-sans text-[12.5px] text-muted">
-                  Tufte dot plot of UAPA Section 43D(5) bail grant rates across courts with 10+ decided orders (2019–2026)
+                <p className="font-sans text-[15px] font-medium text-ink">
+                  Anti-terror bail grant rate by court, 2019–2026 (136 decided orders)
                 </p>
 
-                {/* Tufte Horizontal Cleveland Dot / Range Plot with dedicated right value column */}
                 <div className="mt-5">
                   <svg
                     viewBox="0 0 640 285"
                     className="h-auto w-full overflow-visible"
                     role="img"
-                    aria-label="Cleveland dot plot comparing UAPA bail grant rates from 25 percent in Patna High Court to 80 percent in Bombay High Court"
+                    aria-label="Dot plot comparing UAPA bail grant rates from 25 percent in Patna High Court to 80 percent in Bombay High Court"
                   >
-                    {/* Vertical percentage gridlines strictly inside 0-100% track (x=155 to x=495) */}
                     {[0, 25, 50, 75, 100].map((tick) => {
                       const x = 155 + (tick / 100) * 340;
                       return (
@@ -298,7 +241,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                             x={x}
                             y="272"
                             textAnchor="middle"
-                            className="fill-muted font-mono text-[10px] tabular-nums"
+                            className="fill-muted font-sans text-[10.5px] tabular-nums"
                           >
                             {tick}%
                           </text>
@@ -306,7 +249,6 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                       );
                     })}
 
-                    {/* Subtle range band between min (25%) and max (80%) */}
                     <rect
                       x={155 + 0.25 * 340}
                       y="14"
@@ -316,12 +258,11 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                       fillOpacity="0.55"
                     />
 
-                    {/* Dedicated right-hand tabular column header */}
                     <text
                       x="634"
                       y="10"
                       textAnchor="end"
-                      className="fill-muted font-mono text-[9.5px] uppercase tracking-[0.08em]"
+                      className="fill-muted font-sans text-[10.5px]"
                     >
                       Granted (n)
                     </text>
@@ -350,7 +291,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                             y={y + 4}
                             textAnchor="end"
                             className={`font-sans text-[12px] ${
-                              row.isSC ? 'fill-slate font-semibold' : 'fill-ink'
+                              row.isSC ? 'fill-slate font-medium' : 'fill-ink'
                             }`}
                           >
                             {row.court}
@@ -369,32 +310,26 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                             x="634"
                             y={y + 4}
                             textAnchor="end"
-                            className="fill-ink font-mono text-[11px] font-medium tabular-nums"
+                            className="fill-ink font-sans text-[11.5px] font-medium tabular-nums"
                           >
                             {row.pct.toFixed(0)}%{' '}
-                            <tspan className="fill-muted text-[9.5px]">({row.detail})</tspan>
+                            <tspan className="fill-muted font-normal text-[10.5px]">({row.detail})</tspan>
                           </text>
                         </g>
                       );
                     })}
                   </svg>
                 </div>
-                <p className="mt-2 border-t border-rule pt-2 font-mono text-[11px] text-muted">
-                  Source: 136 decided UAPA Section 43D(5) bail orders across 9 courts (2019–2026). Shaded band marks the 55-point High Court spread.
-                </p>
               </div>
             )}
 
             {geoMode === 'demolitions' && (
               <div>
-                <p className="font-sans text-[15.5px] font-semibold text-ink">
-                  Outside COVID-19, High Courts rarely halt punitive demolitions
-                </p>
-                <p className="mt-0.5 font-sans text-[12.5px] text-muted">
-                  Share of non-COVID emergency petitions granted substantive constitutional relief (2019–2026, n = 108)
+                <p className="font-sans text-[15px] font-medium text-ink">
+                  Non-COVID emergency relief rate, 2019–2026 (108 rulings)
                 </p>
 
-                <div className="mt-6 space-y-5 border-t border-rule pt-5">
+                <div className="mt-5 space-y-5 border-t border-rule pt-5">
                   {[
                     { label: 'Supreme Court: Demolition Challenges', pct: 90.0, accent: '#274856', note: 'Intervened in 9 of 10 demolition petitions' },
                     { label: 'High Courts: Demolition Challenges', pct: 14.3, accent: '#B52E24', note: 'Intervened in barely 1 in 7 demolition challenges' },
@@ -407,7 +342,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                           {item.label}
                         </span>
                         <span
-                          className="font-mono text-[14px] font-medium tabular-nums"
+                          className="font-sans text-[14px] font-medium tabular-nums"
                           style={{ color: item.accent }}
                         >
                           {item.pct.toFixed(1)}%
@@ -422,26 +357,20 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                           style={{ backgroundColor: item.accent }}
                         />
                       </div>
-                      <p className="mt-1 font-sans text-[12px] text-muted">{item.note}</p>
+                      <p className="mt-1 font-sans text-[12.5px] text-muted">{item.note}</p>
                     </div>
                   ))}
                 </div>
-                <p className="mt-5 border-t border-rule pt-2 font-mono text-[11px] text-muted">
-                  Source: Monograph No. 08 (74 High Court and 34 Supreme Court emergency rulings, 2019–2026).
-                </p>
               </div>
             )}
 
             {geoMode === 'guidelines' && (
               <div>
-                <p className="font-sans text-[15.5px] font-semibold text-ink">
-                  High Courts repeat arrest guidelines on paper 91% of the time without sanctions
-                </p>
-                <p className="mt-0.5 font-sans text-[12.5px] text-muted">
-                  Remedies in 155 follow-on orders enforcing Arnesh Kumar, D.K. Basu, and policing safeguards (2014–2026)
+                <p className="font-sans text-[15px] font-medium text-ink">
+                  Follow-on enforcement of arrest guidelines, 2014–2026 (155 orders)
                 </p>
 
-                <div className="mt-6 space-y-5 border-t border-rule pt-5">
+                <div className="mt-5 space-y-5 border-t border-rule pt-5">
                   {[
                     { label: 'High Courts: Paper Reiteration Only', pct: 90.9, accent: '#B52E24', note: 'Courts recite existing rules without sanctioning offending officers' },
                     { label: 'All Courts Combined: Paper Reiteration Only', pct: 76.8, accent: '#141312', note: '119 of 155 follow-on enforcement orders' },
@@ -454,7 +383,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                           {item.label}
                         </span>
                         <span
-                          className="font-mono text-[14px] font-medium tabular-nums"
+                          className="font-sans text-[14px] font-medium tabular-nums"
                           style={{ color: item.accent }}
                         >
                           {item.pct.toFixed(1)}%
@@ -469,29 +398,21 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                           style={{ backgroundColor: item.accent }}
                         />
                       </div>
-                      <p className="mt-1 font-sans text-[12px] text-muted">{item.note}</p>
+                      <p className="mt-1 font-sans text-[12.5px] text-muted">{item.note}</p>
                     </div>
                   ))}
                 </div>
-                <p className="mt-5 border-t border-rule pt-2 font-mono text-[11px] text-muted">
-                  Source: Monograph No. 10 (155 follow-on enforcement orders, 2014–2026).
-                </p>
               </div>
             )}
           </div>
         </div>
       </div>
 
-      {/* ================================================================
-          VISUAL ESSAY III: The Puttaswamy Paradox (Monograph No. 13)
-         ================================================================ */}
-      <div className="mt-20 border-t-2 border-ink pt-6">
+      {/* Spread 3: The Puttaswamy Paradox */}
+      <div className="mt-20 border-t border-ink pt-7">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              Visual Essay III · Monograph No. 13
-            </p>
-            <h2 className="font-editorial mt-2 text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-[34px]">
+            <h2 className="font-editorial text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-[34px]">
               The <em>Puttaswamy</em> Paradox
             </h2>
             <p className="font-editorial mt-4 text-[17.5px] leading-[1.68] text-body">
@@ -501,7 +422,7 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
               href={joinUrl(baseUrl, 'studies/puttaswamy-paradox/')}
               className="mt-5 inline-block border-b border-ink pb-0.5 font-sans text-[13.5px] font-medium text-ink transition-colors hover:border-vermilion hover:text-vermilion"
             >
-              Read Monograph No. 13 →
+              Read Study 13 →
             </a>
           </div>
 
@@ -509,11 +430,8 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
             <div className="grid gap-8 sm:grid-cols-12">
               {/* Left 5 cols: Direct 17x Citation Slope */}
               <div className="sm:col-span-5 sm:border-r sm:border-rule sm:pr-6">
-                <p className="font-sans text-[14.5px] font-semibold text-ink">
-                  17x surge in citations
-                </p>
-                <p className="mt-0.5 font-sans text-[12px] text-muted">
-                  Share of rulings citing proportionality
+                <p className="font-sans text-[14.5px] font-medium text-ink">
+                  Rulings citing proportionality
                 </p>
 
                 <svg
@@ -541,23 +459,22 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                   <circle cx="52" cy="138" r="4" fill="#141312" />
                   <circle cx="184" cy="34" r="4.5" fill="#B52E24" />
 
-                  <text x="40" y="141" textAnchor="end" className="fill-ink font-mono text-[11px] font-medium tabular-nums">
+                  <text x="40" y="141" textAnchor="end" className="fill-ink font-sans text-[11.5px] font-medium tabular-nums">
                     1.0%
                   </text>
-                  <text x="184" y="21" textAnchor="middle" className="fill-vermilion font-mono text-[12px] font-semibold tabular-nums">
+                  <text x="184" y="21" textAnchor="middle" className="fill-vermilion font-sans text-[12px] font-semibold tabular-nums">
                     17.2%
                   </text>
 
-                  {/* 17x callout lifted cleanly above the red slope with #F6F3EC paper halo */}
                   <rect x="92" y="51" width="32" height="16" fill="#F6F3EC" />
-                  <text x="108" y="63" textAnchor="middle" className="fill-vermilion font-mono text-[11.5px] font-semibold">
+                  <text x="108" y="63" textAnchor="middle" className="fill-vermilion font-sans text-[11.5px] font-semibold">
                     17x
                   </text>
 
-                  <text x="52" y="162" textAnchor="middle" className="fill-muted font-mono text-[10px]">
+                  <text x="52" y="162" textAnchor="middle" className="fill-muted font-sans text-[10.5px]">
                     Pre-2017
                   </text>
-                  <text x="184" y="162" textAnchor="middle" className="fill-muted font-mono text-[10px]">
+                  <text x="184" y="162" textAnchor="middle" className="fill-muted font-sans text-[10.5px]">
                     Post-2017
                   </text>
                 </svg>
@@ -565,11 +482,8 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
 
               {/* Right 7 cols: Outcomes & Evidentiary Teeth */}
               <div className="sm:col-span-7">
-                <p className="font-sans text-[14.5px] font-semibold text-ink">
-                  Grand rhetoric vs. courtroom outcomes
-                </p>
-                <p className="mt-0.5 font-sans text-[12px] text-muted">
-                  Across 937 domain-coded constitutional records
+                <p className="font-sans text-[14.5px] font-medium text-ink">
+                  Citizen win rate and proof required (937 cases)
                 </p>
 
                 <div className="mt-5 space-y-4">
@@ -580,10 +494,10 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                     { label: 'Strict proof demanded in welfare', val: 5.0, display: '5.0% (1 in 20)', color: '#141312' },
                   ].map((b) => (
                     <div key={b.label}>
-                      <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                      <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
                         <span className="font-sans text-ink">{b.label}</span>
                         <span
-                          className="font-mono font-medium tabular-nums"
+                          className="font-sans font-medium tabular-nums"
                           style={{ color: b.color }}
                         >
                           {b.display}
@@ -604,10 +518,6 @@ export default function FeaturedVisuals({ baseUrl }: FeaturedVisualsProps) {
                 </div>
               </div>
             </div>
-
-            <p className="mt-5 border-t border-rule pt-2 font-mono text-[11px] text-muted">
-              Source: Monograph No. 13 (937 harmonized records across Papers 1, 2, 4, and 7).
-            </p>
           </div>
         </div>
       </div>

@@ -12,7 +12,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 const exploreHref = withBase('/explore/');
 const webgraphHref = withBase('/webgraph/webgraph.html');
 
-// Load real 76-year Supreme Court census series at build time for instant SSR Figure I
+// Load real 76-year Supreme Court census series at build time for instant SSR lead chart
 const timelinePath = path.resolve(process.cwd(), 'public/data/timeline_1950_2026.json');
 const timelineJson = JSON.parse(fs.readFileSync(timelinePath, 'utf-8'));
 const annualSeries: AnnualPoint[] = (timelineJson.annual_sc_1950_2026 || []).map((d: any) => ({
@@ -44,38 +44,26 @@ const cjiErasLite: CjiEraLite[] = (timelineJson.cji_eras || []).map((c: any) => 
 
   <StoryShelf client:visible stories={STORIES} baseUrl={baseUrl} />
 
-  <!-- Quiet Editorial Invitation to The Data Desk (directly on newsprint, zero dark rounded banner) -->
-  <section class="mx-auto max-w-[1280px] px-5 pt-20 sm:px-8 sm:pt-24">
-    <div class="border-t-2 border-ink pt-7">
-      <div class="grid items-baseline gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-            The Data Desk &amp; Citation Network
-          </p>
-          <h2 class="font-editorial mt-2 text-[28px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[34px]">
-            Inspect Every Court, Every Judge, and Every Case Yourself
-          </h2>
-          <p class="font-editorial mt-3 max-w-[58ch] text-[17.5px] leading-[1.65] text-body">
-            Compare High Courts side by side, examine 80 Supreme Court judges against 2,000 simulated random lotteries, search 2,363 verified constitutional rulings, or traverse the citation network of Indian constitutional law blogs.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-          <a
-            href={exploreHref}
-            class="inline-block border border-ink bg-ink px-5 py-2.5 font-sans text-[13.5px] font-medium text-paper transition-colors hover:border-vermilion hover:bg-vermilion"
-          >
-            Open The Data Desk →
-          </a>
-          <a
-            href={webgraphHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block border border-ink px-5 py-2.5 font-sans text-[13.5px] font-medium text-ink transition-colors hover:border-vermilion hover:text-vermilion"
-          >
-            ICLP Blog Graph ↗
-          </a>
-        </div>
+  <section class="mx-auto max-w-[1280px] px-5 pt-16 sm:px-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-ink pt-6">
+      <p class="font-editorial text-[20px] font-medium text-ink">
+        Want to inspect individual courts, judges, or cases?
+      </p>
+      <div class="flex flex-wrap items-center gap-6 font-sans text-[14px] font-medium">
+        <a
+          href={exploreHref}
+          class="border-b border-ink pb-0.5 text-ink transition-colors hover:border-vermilion hover:text-vermilion"
+        >
+          Open Data Desk →
+        </a>
+        <a
+          href={webgraphHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border-b border-transparent pb-0.5 text-body transition-colors hover:border-vermilion hover:text-vermilion"
+        >
+          Blog Graph ↗
+        </a>
       </div>
     </div>
   </section>

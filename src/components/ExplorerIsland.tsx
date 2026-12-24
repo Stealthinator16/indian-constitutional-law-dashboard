@@ -272,7 +272,6 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
 
   return (
     <div className="space-y-6">
-      {/* Sharp Bottom-Bordered Horizontal Ledger Tabs (ZERO pills) */}
       <div
         role="tablist"
         aria-label="Data Desk views"
@@ -287,7 +286,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(t.id)}
-              className={`relative pb-3 font-sans text-[13.5px] font-medium transition-colors ${
+              className={`relative pb-3 font-sans text-[14px] font-medium transition-colors ${
                 isActive ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >
@@ -310,33 +309,24 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
         </div>
       )}
 
-      {/* ================================================================
-          TAB 1: 1950-2026 Census
-         ================================================================ */}
+      {/* TAB 1: 1950-2026 Census */}
       {activeTab === 'timeline' && (
-        <div className="space-y-12">
-          <div className="border-t-2 border-ink pt-4">
+        <div className="space-y-12 pt-2">
+          <div>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                  Complete Supreme Court Archive (1950 to 2026)
-                </p>
-                <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
-                  Annual Constitution Bench Share Across 76 Years
-                </h2>
-                <p className="mt-0.5 font-sans text-[13px] text-muted">
-                  Hover or select any annual column to inspect total rulings, five-judge benches, and median waiting time.
-                </p>
-              </div>
+              <h2 className="font-sans text-[18px] font-medium text-ink">
+                Annual Constitution Bench share across 38,429 Supreme Court rulings (1950–2026)
+              </h2>
+
               {timelineData && timelineData.annual[selectedYearIdx] && (
-                <div className="border-l-2 border-vermilion pl-4 text-left sm:text-right sm:border-l-0 sm:border-r-2 sm:pl-0 sm:pr-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-                    Year {timelineData.annual[selectedYearIdx].year}
+                <div className="border-l-2 border-vermilion pl-3.5 text-left font-sans tabular-nums sm:border-l-0 sm:border-r-2 sm:pl-0 sm:pr-3.5 sm:text-right">
+                  <p className="text-[13px] text-muted">
+                    {timelineData.annual[selectedYearIdx].year}
                   </p>
-                  <p className="font-mono text-2xl font-medium tabular-nums text-vermilion">
+                  <p className="text-[22px] font-medium leading-tight text-vermilion">
                     {timelineData.annual[selectedYearIdx].cb_pct.toFixed(1)}%
                   </p>
-                  <p className="font-mono text-[11.5px] text-body">
+                  <p className="text-[12.5px] text-body">
                     {timelineData.annual[selectedYearIdx].cb_count} of{' '}
                     {timelineData.annual[selectedYearIdx].total} rulings
                     {timelineData.annual[selectedYearIdx].cb_median_delay != null
@@ -348,7 +338,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
             </div>
 
             {loading.timeline || !timelineData ? (
-              <div className="py-16 text-center font-mono text-xs text-muted">
+              <div className="py-16 text-center font-sans text-[13.5px] text-muted">
                 Loading 76-year Supreme Court series...
               </div>
             ) : (
@@ -380,7 +370,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                     );
                   })}
                 </div>
-                <div className="mt-2 flex justify-between font-mono text-[10.5px] tabular-nums text-muted">
+                <div className="mt-2 flex justify-between font-sans text-[11.5px] tabular-nums text-muted">
                   <span>1950</span>
                   <span>1965</span>
                   <span>1980</span>
@@ -389,24 +379,20 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                   <span>2026</span>
                 </div>
 
-                {/* Booktabs Table: Recent Chief Justices */}
                 <div className="mt-12">
-                  <h3 className="font-editorial text-[24px] font-medium text-ink">
-                    Recent Chief Justices at a Glance
+                  <h3 className="font-editorial text-[23px] font-medium text-ink">
+                    Recent Chief Justices
                   </h3>
-                  <p className="mt-1 font-sans text-[13px] text-muted">
-                    Five-judge Constitution Benches convened and judicial participation across the 12 most recent Chief Justices.
-                  </p>
                   <div className="mt-4 overflow-x-auto">
-                    <table className="w-full border-t-2 border-b-2 border-ink text-left font-sans text-[13.5px]">
-                      <thead className="border-b border-ink font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">
+                    <table className="w-full border-t border-b border-ink text-left font-sans text-[13.5px]">
+                      <thead className="border-b border-ink text-[12.5px] font-medium text-muted">
                         <tr>
                           <th className="py-2.5 pr-4 font-medium">Chief Justice</th>
                           <th className="px-4 py-2.5 font-medium">Tenure</th>
-                          <th className="px-4 py-2.5 text-right font-medium">Total Rulings</th>
-                          <th className="px-4 py-2.5 text-right font-medium">5+ Judge Benches</th>
+                          <th className="px-4 py-2.5 text-right font-medium">Total rulings</th>
+                          <th className="px-4 py-2.5 text-right font-medium">5+ judge benches</th>
                           <th className="px-4 py-2.5 text-right font-medium">Share</th>
-                          <th className="py-2.5 pl-4 text-right font-medium">Judges Included</th>
+                          <th className="py-2.5 pl-4 text-right font-medium">Judges included</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-rule">
@@ -416,19 +402,19 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           .map((c) => (
                             <tr key={`${c.cji}-${c.start}`} className="transition-colors hover:bg-wash/60">
                               <td className="py-2.5 pr-4 font-medium text-ink">{c.cji}</td>
-                              <td className="px-4 py-2.5 font-mono text-xs text-muted">
-                                {c.start.slice(0, 4)} to {Math.min(2026, Number(c.end.slice(0, 4)))}
+                              <td className="px-4 py-2.5 tabular-nums text-muted">
+                                {c.start.slice(0, 4)}–{Math.min(2026, Number(c.end.slice(0, 4)))}
                               </td>
-                              <td className="px-4 py-2.5 text-right font-mono tabular-nums text-body">
+                              <td className="px-4 py-2.5 text-right tabular-nums text-body">
                                 {c.total_judgments.toLocaleString()}
                               </td>
-                              <td className="px-4 py-2.5 text-right font-mono font-medium tabular-nums text-vermilion">
+                              <td className="px-4 py-2.5 text-right font-medium tabular-nums text-vermilion">
                                 {c.cb_count}
                               </td>
-                              <td className="px-4 py-2.5 text-right font-mono tabular-nums text-body">
+                              <td className="px-4 py-2.5 text-right tabular-nums text-body">
                                 {c.cb_pct.toFixed(1)}%
                               </td>
-                              <td className="py-2.5 pl-4 text-right font-mono tabular-nums text-body">
+                              <td className="py-2.5 pl-4 text-right tabular-nums text-body">
                                 {c.cb_participating_judges} / {c.active_judges}
                               </td>
                             </tr>
@@ -443,23 +429,13 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
         </div>
       )}
 
-      {/* ================================================================
-          TAB 2: High Courts
-         ================================================================ */}
+      {/* TAB 2: High Courts */}
       {activeTab === 'high-courts' && (
-        <div className="border-t-2 border-ink pt-4">
+        <div className="pt-2">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                Cross-Court Ledger
-              </p>
-              <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
-                How India&apos;s High Courts Compare to the Supreme Court
-              </h2>
-              <p className="mt-0.5 font-sans text-[13px] text-muted">
-                Select a constitutional measure to compare courts side by side.
-              </p>
-            </div>
+            <h2 className="font-sans text-[18px] font-medium text-ink">
+              High Courts compared to the Supreme Court
+            </h2>
 
             <div className="flex flex-wrap gap-5 border-b border-rule pb-1.5">
               {[
@@ -472,7 +448,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                   key={m.id}
                   type="button"
                   onClick={() => setHcMetric(m.id as typeof hcMetric)}
-                  className={`pb-1.5 font-sans text-[12.5px] font-medium transition-colors ${
+                  className={`pb-1.5 font-sans text-[13px] font-medium transition-colors ${
                     hcMetric === m.id
                       ? 'border-b-2 border-vermilion text-ink'
                       : 'text-muted hover:text-ink'
@@ -485,11 +461,11 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
           </div>
 
           {loading['high-courts'] || !courtsData ? (
-            <div className="py-16 text-center font-mono text-xs text-muted">
+            <div className="py-16 text-center font-sans text-[13.5px] text-muted">
               Loading High Court comparison matrix...
             </div>
           ) : (
-            <div className="mt-7 divide-y divide-rule border-t border-b border-ink">
+            <div className="mt-6 divide-y divide-rule border-t border-b border-ink">
               {(() => {
                 const rows = courtsData
                   .map((c) => {
@@ -544,11 +520,11 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         {r.name}
                       </span>
                       {r.level === 'SC' && (
-                        <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
-                          [Supreme Court]
+                        <span className="ml-2 font-sans text-[12px] text-slate">
+                          Supreme Court
                         </span>
                       )}
-                      <p className="font-sans text-[12px] text-muted">{r.detail}</p>
+                      <p className="font-sans text-[12.5px] text-muted">{r.detail}</p>
                     </div>
                     <div className="col-span-10 sm:col-span-5">
                       <div className="h-3 w-full bg-wash">
@@ -562,7 +538,10 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         />
                       </div>
                     </div>
-                    <div className="col-span-2 text-right font-mono text-[14px] font-medium tabular-nums" style={{ color: r.color }}>
+                    <div
+                      className="col-span-2 text-right font-sans text-[14px] font-medium tabular-nums"
+                      style={{ color: r.color }}
+                    >
                       {r.pct.toFixed(1)}%
                     </div>
                   </div>
@@ -573,23 +552,13 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
         </div>
       )}
 
-      {/* ================================================================
-          TAB 3: Supreme Court Judges (Booktabs Statistical Table)
-         ================================================================ */}
+      {/* TAB 3: Supreme Court Judges */}
       {activeTab === 'judges' && (
-        <div className="border-t-2 border-ink pt-4">
+        <div className="pt-2">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                80 Supreme Court Judges (2019 to 2026)
-              </p>
-              <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
-                Constitution Bench Seats: Actual vs. Tenure-Weighted Lottery
-              </h2>
-              <p className="mt-0.5 font-sans text-[13px] text-muted">
-                Simulated across 2,000 random tenure-weighted roster lotteries.
-              </p>
-            </div>
+            <h2 className="font-sans text-[18px] font-medium text-ink">
+              Constitution Bench seats vs. tenure-weighted lottery (80 judges, 2019–2026)
+            </h2>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <input
@@ -613,21 +582,21 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
           </div>
 
           {loading.judges || !judgesData ? (
-            <div className="py-16 text-center font-mono text-xs text-muted">
+            <div className="py-16 text-center font-sans text-[13.5px] text-muted">
               Loading 80 Supreme Court judge profiles...
             </div>
           ) : (
             <div className="mt-6 overflow-x-auto">
-              <table className="w-full border-t-2 border-b-2 border-ink text-left font-sans text-[13.5px]">
-                <thead className="border-b border-ink font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">
+              <table className="w-full border-t border-b border-ink text-left font-sans text-[13.5px]">
+                <thead className="border-b border-ink text-[12.5px] font-medium text-muted">
                   <tr>
                     <th className="py-2.5 pr-4 font-medium">Judge</th>
                     <th className="px-3 py-2.5 text-right font-medium">Rulings</th>
                     <th className="px-3 py-2.5 text-right font-medium">Actual CB</th>
                     <th className="px-3 py-2.5 text-right font-medium">Expected</th>
-                    <th className="px-3 py-2.5 font-medium">Actual vs. Expected</th>
+                    <th className="px-3 py-2.5 font-medium">Actual vs. expected</th>
                     <th className="px-3 py-2.5 text-right font-medium">Diff</th>
-                    <th className="py-2.5 pl-3 text-right font-medium">High-Stakes Votes</th>
+                    <th className="py-2.5 pl-3 text-right font-medium">High-stakes votes</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-rule">
@@ -643,21 +612,21 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                             {j.judge_id}
                           </span>
                           {j.is_cji && (
-                            <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.08em] text-vermilion">
-                              [CJI]
+                            <span className="ml-2 font-sans text-[12px] font-medium text-vermilion">
+                              CJI
                             </span>
                           )}
-                          <span className="ml-2 font-mono text-[11px] text-muted">
+                          <span className="ml-2 font-sans text-[12px] tabular-nums text-muted">
                             {j.active_years}y
                           </span>
                         </td>
-                        <td className="px-3 py-2.5 text-right font-mono tabular-nums text-body">
+                        <td className="px-3 py-2.5 text-right tabular-nums text-body">
                           {j.total_judgments}
                         </td>
-                        <td className="px-3 py-2.5 text-right font-mono font-medium tabular-nums text-ink">
+                        <td className="px-3 py-2.5 text-right font-medium tabular-nums text-ink">
                           {j.obs_cb_seats}
                         </td>
-                        <td className="px-3 py-2.5 text-right font-mono tabular-nums text-muted">
+                        <td className="px-3 py-2.5 text-right tabular-nums text-muted">
                           {j.exp_cb_seats.toFixed(1)}
                         </td>
                         <td className="w-40 px-3 py-2.5">
@@ -677,7 +646,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           </div>
                         </td>
                         <td
-                          className={`px-3 py-2.5 text-right font-mono font-medium tabular-nums ${
+                          className={`px-3 py-2.5 text-right font-medium tabular-nums ${
                             diff >= 3
                               ? 'text-vermilion'
                               : diff <= -3
@@ -687,7 +656,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         >
                           {diff >= 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1)}
                         </td>
-                        <td className="py-2.5 pl-3 text-right font-mono text-xs text-muted">
+                        <td className="py-2.5 pl-3 text-right text-[12.5px] tabular-nums text-muted">
                           {j.small_n_flag ? 'Small sample' : `${j.n_exec_periph} votes`}
                         </td>
                       </tr>
@@ -700,23 +669,13 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
         </div>
       )}
 
-      {/* ================================================================
-          TAB 4: Legal Scholarship
-         ================================================================ */}
+      {/* TAB 4: Legal Scholarship */}
       {activeTab === 'scholarship' && (
-        <div className="border-t-2 border-ink pt-4">
+        <div className="pt-2">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                159,092 Legal Articles Across 162 Venues
-              </p>
-              <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
-                Indian Legal Scholarship vs. US &amp; UK Benchmarks
-              </h2>
-              <p className="mt-0.5 font-sans text-[13px] text-muted">
-                Compare post-ChatGPT AI phrasing surges, outsider-audience framing, and blind originality scores.
-              </p>
-            </div>
+            <h2 className="font-sans text-[18px] font-medium text-ink">
+              Indian legal scholarship vs. US and UK benchmarks (159,092 articles)
+            </h2>
 
             <div className="flex flex-wrap gap-5 border-b border-rule pb-1.5">
               {[
@@ -728,7 +687,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                   key={m.id}
                   type="button"
                   onClick={() => setScholMetric(m.id as typeof scholMetric)}
-                  className={`pb-1.5 font-sans text-[12.5px] font-medium transition-colors ${
+                  className={`pb-1.5 font-sans text-[13px] font-medium transition-colors ${
                     scholMetric === m.id
                       ? 'border-b-2 border-vermilion text-ink'
                       : 'text-muted hover:text-ink'
@@ -741,11 +700,11 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
           </div>
 
           {loading.scholarship || !scholarshipData ? (
-            <div className="py-16 text-center font-mono text-xs text-muted">
+            <div className="py-16 text-center font-sans text-[13.5px] text-muted">
               Loading 159,092-document scholarship audit...
             </div>
           ) : (
-            <div className="mt-7 divide-y divide-rule border-t border-b border-ink">
+            <div className="mt-6 divide-y divide-rule border-t border-b border-ink">
               {scholMetric === 'ai' &&
                 [...scholarshipData.aiSlop]
                   .sort((a, b) => b.fixed_weight_llm_ratio - a.fixed_weight_llm_ratio)
@@ -773,7 +732,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           </div>
                         </div>
                         <span
-                          className="col-span-3 text-right font-mono text-[13.5px] font-medium tabular-nums sm:col-span-2"
+                          className="col-span-3 text-right font-sans text-[13.5px] font-medium tabular-nums sm:col-span-2"
                           style={{ color: ink }}
                         >
                           {r.fixed_weight_llm_ratio.toFixed(2)}x
@@ -798,7 +757,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           <span className="font-sans text-[13.5px] font-medium text-ink">
                             {r.label}
                           </span>
-                          <span className="ml-2 font-mono text-[11px] text-muted">
+                          <span className="ml-2 font-sans text-[12px] tabular-nums text-muted">
                             ({r.n_docs.toLocaleString()} docs)
                           </span>
                         </div>
@@ -814,7 +773,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           </div>
                         </div>
                         <span
-                          className="col-span-3 text-right font-mono text-[13.5px] font-medium tabular-nums sm:col-span-2"
+                          className="col-span-3 text-right font-sans text-[13.5px] font-medium tabular-nums sm:col-span-2"
                           style={{ color: ink }}
                         >
                           {r.micro_rate_pct.toFixed(1)}%
@@ -834,7 +793,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           <span className="font-sans text-[13.5px] font-medium text-ink">
                             {r.label}
                           </span>
-                          <span className="ml-2 font-mono text-[11px] text-muted">
+                          <span className="ml-2 font-sans text-[12px] tabular-nums text-muted">
                             ({r.recap_pct_mean.toFixed(0)}% recap)
                           </span>
                         </div>
@@ -850,7 +809,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           </div>
                         </div>
                         <span
-                          className="col-span-3 text-right font-mono text-[13.5px] font-medium tabular-nums sm:col-span-2"
+                          className="col-span-3 text-right font-sans text-[13.5px] font-medium tabular-nums sm:col-span-2"
                           style={{ color: ink }}
                         >
                           {r.originality_mean.toFixed(2)} / 5
@@ -863,23 +822,13 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
         </div>
       )}
 
-      {/* ================================================================
-          TAB 5: 2,363 Rulings (Archival Ledger)
-         ================================================================ */}
+      {/* TAB 5: 2,363 Rulings */}
       {activeTab === 'cases' && (
-        <div className="border-t-2 border-ink pt-4">
+        <div className="pt-2">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                Verified Constitutional Case Archive
-              </p>
-              <h2 className="font-sans mt-1 text-[19px] font-semibold text-ink sm:text-[21px]">
-                Search {casesData ? casesData.length.toLocaleString() : '2,363'} Coded Judgments
-              </h2>
-              <p className="mt-0.5 font-sans text-[13px] text-muted">
-                Search by case title, court, year, or excerpt and open the full judgment text.
-              </p>
-            </div>
+            <h2 className="font-sans text-[18px] font-medium text-ink">
+              Search {casesData ? casesData.length.toLocaleString() : '2,363'} coded judgments
+            </h2>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <input
@@ -898,10 +847,10 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                   setCaseStudyFilter(e.target.value);
                   setCasePage(1);
                 }}
-                aria-label="Filter by monograph"
+                aria-label="Filter by study"
                 className="border border-ink/35 bg-paper px-3 py-1.5 font-sans text-[13px] text-ink focus:border-vermilion focus:outline-none"
               >
-                <option value="all">All Monographs</option>
+                <option value="all">All Studies</option>
                 {Object.entries(STUDY_LABELS).map(([id, label]) => (
                   <option key={id} value={id}>
                     {label}
@@ -912,12 +861,12 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
           </div>
 
           {loading.cases || !casesData ? (
-            <div className="py-16 text-center font-mono text-xs text-muted">
+            <div className="py-16 text-center font-sans text-[13.5px] text-muted">
               Loading 2,363 verified constitutional judgments...
             </div>
           ) : (
             <>
-              <div className="mt-5 flex items-center justify-between border-b border-ink pb-2 font-mono text-[11.5px] text-muted">
+              <div className="mt-5 flex items-center justify-between border-b border-ink pb-2 font-sans text-[12.5px] tabular-nums text-muted">
                 <span>
                   Showing {pagedCases.length} of {filteredCases.length.toLocaleString()} matching records
                 </span>
@@ -938,12 +887,12 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                       className="flex flex-col justify-between gap-3 py-4 transition-colors hover:bg-wash/50 sm:flex-row sm:items-start"
                     >
                       <div className="max-w-3xl">
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px]">
-                          <span className="uppercase tracking-[0.06em] text-ink">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[12.5px]">
+                          <span className="font-medium text-ink">
                             {STUDY_LABELS[c.study_id] || c.study_id}
                           </span>
                           <span className="text-muted">·</span>
-                          <span className="text-muted">
+                          <span className="tabular-nums text-muted">
                             {c.court_name} {c.year ? `(${c.year})` : ''}
                           </span>
                           <span className="text-muted">·</span>
@@ -951,11 +900,11 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                             {formatOutcome(c.outcome)}
                           </span>
                         </div>
-                        <p className="font-editorial mt-1.5 text-[18px] font-medium leading-snug text-ink">
+                        <p className="font-editorial mt-1 text-[18px] font-medium leading-snug text-ink">
                           {c.title}
                         </p>
                         {c.quote && (
-                          <p className="font-editorial mt-1 line-clamp-2 text-[14.5px] italic leading-relaxed text-body">
+                          <p className="font-editorial mt-1 line-clamp-2 text-[14.5px] leading-relaxed text-body">
                             &ldquo;{c.quote}&rdquo;
                           </p>
                         )}
@@ -966,7 +915,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                           href={c.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="shrink-0 border border-ink px-3.5 py-1.5 font-mono text-[11.5px] text-ink transition-colors hover:border-vermilion hover:text-vermilion"
+                          className="shrink-0 border border-ink px-3.5 py-1.5 font-sans text-[12.5px] font-medium text-ink transition-colors hover:border-vermilion hover:text-vermilion"
                         >
                           Judgment ↗
                         </a>
@@ -977,7 +926,7 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
               </div>
 
               {totalPages > 1 && (
-                <div className="mt-6 flex items-center justify-center gap-4 font-mono text-xs">
+                <div className="mt-6 flex items-center justify-center gap-4 font-sans text-[13px]">
                   <button
                     type="button"
                     disabled={casePage <= 1}
