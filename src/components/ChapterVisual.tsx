@@ -93,16 +93,9 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                     </span>
                   </div>
                   <div className="h-3 w-full bg-wash">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${pct}%` }}
-                      transition={{
-                        duration: 0.75,
-                        delay: idx * 0.06,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="h-full"
-                      style={{ backgroundColor: ink }}
+                    <div
+                      className="h-full transition-all duration-300"
+                      style={{ width: `${pct}%`, backgroundColor: ink }}
                     />
                   </div>
                 </div>
@@ -149,17 +142,9 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                         </span>
                       </div>
                       <div className="h-3 w-full bg-wash">
-                        <motion.div
-                          key={`${view.tabLabel}-${bar.label}-bar`}
-                          initial={{ width: 0 }}
-                          animate={{ width: `${pct}%` }}
-                          transition={{
-                            duration: 0.65,
-                            delay: idx * 0.05,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className="h-full"
-                          style={{ backgroundColor: ink }}
+                        <div
+                          className="h-full transition-all duration-300"
+                          style={{ width: `${pct}%`, backgroundColor: ink }}
                         />
                       </div>
                     </div>
@@ -178,17 +163,10 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
             {story.visualData.splits.map((s, idx) => {
               const ink = idx === 0 ? '#B52E24' : idx === 1 ? '#274856' : '#9E9689';
               return (
-                <motion.div
+                <div
                   key={s.label}
-                  initial={{ width: 0 }}
-                  animate={{ width: `${s.percent}%` }}
-                  transition={{
-                    duration: 0.85,
-                    delay: idx * 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  style={{ backgroundColor: ink }}
-                  className="flex h-full items-center justify-center border-r border-paper last:border-r-0"
+                  style={{ width: `${s.percent}%`, backgroundColor: ink }}
+                  className="flex h-full items-center justify-center border-r border-paper transition-all duration-300 last:border-r-0"
                   title={`${s.label}: ${s.percent}%`}
                 >
                   {s.percent >= 14 && (
@@ -196,7 +174,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                       {s.percent}%
                     </span>
                   )}
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -300,12 +278,10 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                   <path d={areaPath} fill="url(#chapterNewsprintWash)" />
                   <path
                     d={linePath}
-                    pathLength={1}
                     fill="none"
                     stroke="#B52E24"
                     strokeWidth="2.4"
                     strokeLinejoin="round"
-                    className="svg-line-draw"
                   />
 
                   <line

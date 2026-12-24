@@ -528,13 +528,9 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                     </div>
                     <div className="col-span-10 sm:col-span-5">
                       <div className="h-3 w-full bg-wash">
-                        <motion.div
-                          key={`${hcMetric}-${r.name}`}
-                          initial={{ width: 0 }}
-                          animate={{ width: `${Math.min(100, r.pct)}%` }}
-                          transition={{ duration: 0.55, delay: idx * 0.03 }}
-                          className="h-full"
-                          style={{ backgroundColor: r.color }}
+                        <div
+                          className="h-full transition-all duration-300"
+                          style={{ width: `${Math.min(100, r.pct)}%`, backgroundColor: r.color }}
                         />
                       </div>
                     </div>
@@ -722,12 +718,12 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         </span>
                         <div className="col-span-9 sm:col-span-5">
                           <div className="h-3 w-full bg-wash">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${Math.min(100, (r.fixed_weight_llm_ratio / 6) * 100)}%` }}
-                              transition={{ duration: 0.55, delay: idx * 0.03 }}
-                              className="h-full"
-                              style={{ backgroundColor: ink }}
+                            <div
+                              className="h-full transition-all duration-300"
+                              style={{
+                                width: `${Math.min(100, (r.fixed_weight_llm_ratio / 6) * 100)}%`,
+                                backgroundColor: ink,
+                              }}
                             />
                           </div>
                         </div>
@@ -763,12 +759,12 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         </div>
                         <div className="col-span-9 sm:col-span-5">
                           <div className="h-3 w-full bg-wash">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${Math.min(100, (r.micro_rate_pct / 40) * 100)}%` }}
-                              transition={{ duration: 0.55, delay: idx * 0.03 }}
-                              className="h-full"
-                              style={{ backgroundColor: ink }}
+                            <div
+                              className="h-full transition-all duration-300"
+                              style={{
+                                width: `${Math.min(100, (r.micro_rate_pct / 40) * 100)}%`,
+                                backgroundColor: ink,
+                              }}
                             />
                           </div>
                         </div>
@@ -799,12 +795,12 @@ export default function ExplorerIsland({ baseUrl }: ExplorerIslandProps) {
                         </div>
                         <div className="col-span-9 sm:col-span-5">
                           <div className="h-3 w-full bg-wash">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${Math.min(100, (r.originality_mean / 5) * 100)}%` }}
-                              transition={{ duration: 0.55, delay: idx * 0.03 }}
-                              className="h-full"
-                              style={{ backgroundColor: ink }}
+                            <div
+                              className="h-full transition-all duration-300"
+                              style={{
+                                width: `${Math.min(100, (r.originality_mean / 5) * 100)}%`,
+                                backgroundColor: ink,
+                              }}
                             />
                           </div>
                         </div>

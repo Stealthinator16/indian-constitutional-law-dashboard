@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import type { StoryChapter } from '../data/stories';
 
 export interface AnnualPoint {
@@ -182,12 +181,10 @@ function AnnualConstitutionBenchChart({ annualSeries }: { annualSeries: AnnualPo
       <path d={areaPath} fill="url(#homeCbArea)" />
       <path
         d={linePath}
-        pathLength={1}
         fill="none"
         stroke="#B52E24"
         strokeWidth="2"
         strokeLinejoin="round"
-        className="svg-line-draw"
       />
 
       {pt1954 && (
@@ -319,12 +316,9 @@ function UapaCourtChart() {
             </span>
 
             <div className="relative h-2.5 w-full bg-wash">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${court.pct}%` }}
-                transition={{ duration: 0.6, delay: idx * 0.035, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full"
-                style={{ backgroundColor: barColor }}
+              <div
+                className="h-full transition-all duration-300"
+                style={{ width: `${court.pct}%`, backgroundColor: barColor }}
               />
             </div>
 
@@ -364,24 +358,20 @@ function ThresholdDoorwayChart() {
     <div className="space-y-6">
       <div>
         <div className="flex h-8 w-full bg-wash">
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: '52.6%' }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-full items-center justify-between border-r border-paper bg-vermilion px-3 font-sans text-[12px] font-medium tabular-nums text-paper"
+          <div
+            style={{ width: '52.6%' }}
+            className="flex h-full items-center justify-between border-r border-paper bg-vermilion px-3 font-sans text-[12px] font-medium tabular-nums text-paper transition-all duration-300"
           >
             <span className="truncate">Turned away at the doorway</span>
             <span className="ml-2 shrink-0">52.6%</span>
-          </motion.div>
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: '47.4%' }}
-            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-full items-center justify-between bg-slate px-3 font-sans text-[12px] font-medium tabular-nums text-paper"
+          </div>
+          <div
+            style={{ width: '47.4%' }}
+            className="flex h-full items-center justify-between bg-slate px-3 font-sans text-[12px] font-medium tabular-nums text-paper transition-all duration-300"
           >
             <span className="truncate">Decided on the merits</span>
             <span className="ml-2 shrink-0">47.4%</span>
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -406,12 +396,12 @@ function ThresholdDoorwayChart() {
                 {gate.label}
               </span>
               <div className="h-2 w-full bg-wash">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${gate.pct}%` }}
-                  transition={{ duration: 0.6, delay: 0.1 + idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full"
-                  style={{ backgroundColor: idx === 0 ? '#B52E24' : '#4F4A43' }}
+                <div
+                  className="h-full transition-all duration-300"
+                  style={{
+                    width: `${gate.pct}%`,
+                    backgroundColor: idx === 0 ? '#B52E24' : '#4F4A43',
+                  }}
                 />
               </div>
               <span className="text-right font-sans text-[12.5px] font-medium tabular-nums text-ink">
@@ -444,11 +434,9 @@ function PuttaswamyParadoxChart() {
           <line x1="28" y1="106" x2="232" y2="106" stroke="#D5CEC0" strokeWidth="1" />
           <path
             d="M 48 100 L 208 26"
-            pathLength={1}
             fill="none"
             stroke="#B52E24"
             strokeWidth={hoverSide === 'left' ? 2.8 : 2.2}
-            className="svg-line-draw"
           />
           <circle cx="48" cy="100" r="4" fill="#F6F3EC" stroke="#B52E24" strokeWidth="2" />
           <circle cx="208" cy="26" r="4.5" fill="#B52E24" />
@@ -508,12 +496,9 @@ function PuttaswamyParadoxChart() {
               </span>
             </div>
             <div className="h-2.5 w-full bg-wash">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${(item.pct / 50) * 100}%` }}
-                transition={{ duration: 0.6, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full"
-                style={{ backgroundColor: item.color }}
+              <div
+                className="h-full transition-all duration-300"
+                style={{ width: `${(item.pct / 50) * 100}%`, backgroundColor: item.color }}
               />
             </div>
           </div>

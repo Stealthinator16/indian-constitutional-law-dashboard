@@ -45,21 +45,6 @@
   @view-transition {
     navigation: auto;
   }
-
-  .svg-line-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    animation: drawLine 0.65s ease-out both;
-  }
-
-  @keyframes drawLine {
-    from {
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
 }
 
 /* Minimal 2px vermilion reading hairline at top of viewport */
