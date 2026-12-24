@@ -93,7 +93,7 @@ export default function PaperCatalogue({ stories, baseUrl }: PaperCatalogueProps
           <button
             type="button"
             onClick={() => setView('topic')}
-            className={`cursor-pointer pb-1 transition-colors ${
+            className={`cursor-pointer pb-1 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-vermilion ${
               view === 'topic'
                 ? 'border-b-2 border-vermilion font-medium text-ink'
                 : 'border-b-2 border-transparent text-muted hover:text-ink'
@@ -104,7 +104,7 @@ export default function PaperCatalogue({ stories, baseUrl }: PaperCatalogueProps
           <button
             type="button"
             onClick={() => setView('order')}
-            className={`cursor-pointer pb-1 transition-colors ${
+            className={`cursor-pointer pb-1 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-vermilion ${
               view === 'order'
                 ? 'border-b-2 border-vermilion font-medium text-ink'
                 : 'border-b-2 border-transparent text-muted hover:text-ink'

@@ -57,26 +57,30 @@ const homeUrl = withBase('/');
       </p>
 
       <!-- Direct Paper & Data Links Bar -->
-      <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[13.5px]">
+      <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[13.5px]">
         <a
           href={pdfUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="border border-ink bg-ink px-4 py-1.5 font-medium text-paper transition-colors hover:border-vermilion hover:bg-vermilion"
+          class="border-b border-vermilion pb-0.5 font-medium text-vermilion transition-colors hover:border-ink hover:text-ink"
         >
-          Download Full Paper (PDF) ↗
+          Full Paper (PDF) ↗
         </a>
 
         {story.csvDownloads.map((dl) => (
-          <a
-            href={withBase(dl.path)}
-            download
-            class="text-muted transition-colors hover:text-vermilion hover:underline"
-          >
-            {dl.label} (CSV) ↓
-          </a>
+          <>
+            <span class="text-muted" aria-hidden="true">·</span>
+            <a
+              href={withBase(dl.path)}
+              download
+              class="text-muted transition-colors hover:text-vermilion hover:underline"
+            >
+              {dl.label} (CSV) ↓
+            </a>
+          </>
         ))}
 
+        <span class="text-muted" aria-hidden="true">·</span>
         <a
           href={explorerUrl}
           class="text-muted transition-colors hover:text-vermilion hover:underline"

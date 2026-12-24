@@ -90,8 +90,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                   <div className="h-3 w-full bg-wash">
                     <motion.div
                       initial={{ width: 0 }}
-                      whileInView={{ width: `${pct}%` }}
-                      viewport={{ once: true, amount: 0.3 }}
+                      animate={{ width: `${pct}%` }}
                       transition={{
                         duration: 0.75,
                         delay: idx * 0.06,
@@ -177,8 +176,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                 <motion.div
                   key={s.label}
                   initial={{ width: 0 }}
-                  whileInView={{ width: `${s.percent}%` }}
-                  viewport={{ once: true, amount: 0.4 }}
+                  animate={{ width: `${s.percent}%` }}
                   transition={{
                     duration: 0.85,
                     delay: idx * 0.1,
@@ -298,8 +296,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                     d={areaPath}
                     fill="url(#chapterNewsprintWash)"
                     initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.5, ease: 'easeOut' }}
                   />
                   <motion.path
@@ -309,8 +306,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                     strokeWidth="2.4"
                     strokeLinejoin="round"
                     initial={{ pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
+                    animate={{ pathLength: 1 }}
                     transition={{ duration: 0.5, ease: 'easeOut' }}
                   />
 
