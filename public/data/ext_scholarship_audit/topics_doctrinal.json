@@ -1,0 +1,4079 @@
+{
+  "component_id": "ext_scholarship_audit",
+  "experiment": "New Experiments: 18-Topic NMF Blind-Spot Mapping & 2013-2026 Doctrinal Abandonment",
+  "topic_blindspots": {
+    "metadata": {
+      "n_components": 18,
+      "random_state": 42,
+      "max_docs_per_tier": 1500,
+      "total_sampled_docs": 8890,
+      "tier_sample_counts": {
+        "us_control": 1500,
+        "india_flagship": 1390,
+        "india_fast_track": 1500,
+        "high_signal_blog": 1500,
+        "india_nlu_blog": 1500,
+        "uk_comparative_blog": 1500
+      },
+      "tfidf_vocab_size": 12000,
+      "nmf_reconstruction_err": 88.3675,
+      "filter": "is_volume_bundle = FALSE AND needs_ocr = FALSE AND char_count >= 500"
+    },
+    "topics": [
+      {
+        "topic_id": 0,
+        "label": "Institutional Governance & Regulatory Accountability",
+        "top_12_keywords": [
+          "systems",
+          "governance",
+          "frameworks",
+          "institutional",
+          "accountability",
+          "mechanisms",
+          "ethical",
+          "critical",
+          "regulatory",
+          "data",
+          "transparency",
+          "processes"
+        ],
+        "soft_share_pct": {
+          "us_control": 3.28,
+          "india_flagship": 5.71,
+          "india_fast_track": 8.49,
+          "high_signal_blog": 2.08,
+          "india_nlu_blog": 3.71,
+          "uk_comparative_blog": 3.84,
+          "india_pooled_4tier_mean": 5.0
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 0.27,
+          "india_flagship": 1.73,
+          "india_fast_track": 4.6,
+          "high_signal_blog": 0.13,
+          "india_nlu_blog": 0.47,
+          "uk_comparative_blog": 0.53,
+          "india_pooled_4tier_mean": 1.73
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 1.52,
+          "india_flagship_over_us": 1.74,
+          "india_fast_track_over_us": 2.59,
+          "high_signal_blog_over_us": 0.63,
+          "india_nlu_blog_over_us": 1.13,
+          "uk_over_us": 1.17
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 1.72,
+          "india_flagship_minus_us": 2.43,
+          "india_fast_track_minus_us": 5.21
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 1,
+        "label": "Corporate, Securities & Capital Markets (SEBI)",
+        "top_12_keywords": [
+          "sebi",
+          "securities",
+          "investors",
+          "company",
+          "companies",
+          "shareholders",
+          "regulations",
+          "shares",
+          "corporate",
+          "exchange",
+          "stock",
+          "investor"
+        ],
+        "soft_share_pct": {
+          "us_control": 2.1,
+          "india_flagship": 2.44,
+          "india_fast_track": 3.07,
+          "high_signal_blog": 11.99,
+          "india_nlu_blog": 4.08,
+          "uk_comparative_blog": 0.99,
+          "india_pooled_4tier_mean": 5.39
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 1.8,
+          "india_flagship": 2.23,
+          "india_fast_track": 3.53,
+          "high_signal_blog": 15.13,
+          "india_nlu_blog": 4.47,
+          "uk_comparative_blog": 0.07,
+          "india_pooled_4tier_mean": 6.34
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 2.57,
+          "india_flagship_over_us": 1.16,
+          "india_fast_track_over_us": 1.46,
+          "high_signal_blog_over_us": 5.71,
+          "india_nlu_blog_over_us": 1.94,
+          "uk_over_us": 0.47
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 3.29,
+          "india_flagship_minus_us": 0.34,
+          "india_fast_track_minus_us": 0.97
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 2,
+        "label": "Appellate Procedure, Writs & Litigation Practice",
+        "top_12_keywords": [
+          "filed",
+          "petition",
+          "proceedings",
+          "appeal",
+          "procedure",
+          "application",
+          "hearing",
+          "dated",
+          "respondent",
+          "date",
+          "appellant",
+          "passed"
+        ],
+        "soft_share_pct": {
+          "us_control": 2.93,
+          "india_flagship": 5.56,
+          "india_fast_track": 5.96,
+          "high_signal_blog": 16.06,
+          "india_nlu_blog": 8.04,
+          "uk_comparative_blog": 4.32,
+          "india_pooled_4tier_mean": 8.9
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 0.07,
+          "india_flagship": 2.88,
+          "india_fast_track": 3.07,
+          "high_signal_blog": 16.6,
+          "india_nlu_blog": 5.27,
+          "uk_comparative_blog": 0.93,
+          "india_pooled_4tier_mean": 6.96
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 3.04,
+          "india_flagship_over_us": 1.9,
+          "india_fast_track_over_us": 2.03,
+          "high_signal_blog_over_us": 5.48,
+          "india_nlu_blog_over_us": 2.74,
+          "uk_over_us": 1.47
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 5.97,
+          "india_flagship_minus_us": 2.63,
+          "india_fast_track_minus_us": 3.03
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 3,
+        "label": "Criminal Law, Policing & Sentencing",
+        "top_12_keywords": [
+          "criminal",
+          "crime",
+          "accused",
+          "punishment",
+          "police",
+          "crimes",
+          "offence",
+          "offences",
+          "trial",
+          "imprisonment",
+          "victim",
+          "death"
+        ],
+        "soft_share_pct": {
+          "us_control": 6.02,
+          "india_flagship": 4.17,
+          "india_fast_track": 9.71,
+          "high_signal_blog": 4.71,
+          "india_nlu_blog": 8.81,
+          "uk_comparative_blog": 5.2,
+          "india_pooled_4tier_mean": 6.85
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 3.2,
+          "india_flagship": 5.4,
+          "india_fast_track": 12.4,
+          "high_signal_blog": 4.6,
+          "india_nlu_blog": 11.07,
+          "uk_comparative_blog": 4.6,
+          "india_pooled_4tier_mean": 8.37
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 1.14,
+          "india_flagship_over_us": 0.69,
+          "india_fast_track_over_us": 1.61,
+          "high_signal_blog_over_us": 0.78,
+          "india_nlu_blog_over_us": 1.46,
+          "uk_over_us": 0.86
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 0.83,
+          "india_flagship_minus_us": -1.85,
+          "india_fast_track_minus_us": 3.69
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 4,
+        "label": "Taxation, Public Finance & Revenue Law",
+        "top_12_keywords": [
+          "tax",
+          "income",
+          "income tax",
+          "taxation",
+          "finance",
+          "taxes",
+          "financial",
+          "revenue",
+          "capital",
+          "rate",
+          "bank",
+          "money"
+        ],
+        "soft_share_pct": {
+          "us_control": 4.35,
+          "india_flagship": 6.19,
+          "india_fast_track": 4.81,
+          "high_signal_blog": 9.42,
+          "india_nlu_blog": 4.86,
+          "uk_comparative_blog": 1.78,
+          "india_pooled_4tier_mean": 6.32
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 2.8,
+          "india_flagship": 5.83,
+          "india_fast_track": 4.0,
+          "high_signal_blog": 10.6,
+          "india_nlu_blog": 4.0,
+          "uk_comparative_blog": 0.47,
+          "india_pooled_4tier_mean": 6.11
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 1.45,
+          "india_flagship_over_us": 1.42,
+          "india_fast_track_over_us": 1.11,
+          "high_signal_blog_over_us": 2.17,
+          "india_nlu_blog_over_us": 1.12,
+          "uk_over_us": 0.41
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 1.97,
+          "india_flagship_minus_us": 1.84,
+          "india_fast_track_minus_us": 0.46
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 5,
+        "label": "Federal Courts, Civil Rights & Statutory Litigation",
+        "top_12_keywords": [
+          "congress",
+          "doctrine",
+          "plaintiffs",
+          "litigation",
+          "district",
+          "racial",
+          "iii",
+          "race",
+          "defendant",
+          "john",
+          "defendants",
+          "theory"
+        ],
+        "soft_share_pct": {
+          "us_control": 36.49,
+          "india_flagship": 3.23,
+          "india_fast_track": 1.37,
+          "high_signal_blog": 1.38,
+          "india_nlu_blog": 1.48,
+          "uk_comparative_blog": 4.19,
+          "india_pooled_4tier_mean": 1.86
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 64.6,
+          "india_flagship": 0.36,
+          "india_fast_track": 0.33,
+          "high_signal_blog": 0.27,
+          "india_nlu_blog": 0.07,
+          "uk_comparative_blog": 1.67,
+          "india_pooled_4tier_mean": 0.26
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 0.05,
+          "india_flagship_over_us": 0.09,
+          "india_fast_track_over_us": 0.04,
+          "high_signal_blog_over_us": 0.04,
+          "india_nlu_blog_over_us": 0.04,
+          "uk_over_us": 0.11
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": -34.63,
+          "india_flagship_minus_us": -33.26,
+          "india_fast_track_minus_us": -35.12
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 6,
+        "label": "Intellectual Property, Patents & TRIPS",
+        "top_12_keywords": [
+          "intellectual property",
+          "patent",
+          "intellectual",
+          "patents",
+          "property",
+          "infringement",
+          "trademark",
+          "trips",
+          "ipr",
+          "invention",
+          "inventions",
+          "innovation"
+        ],
+        "soft_share_pct": {
+          "us_control": 2.47,
+          "india_flagship": 13.96,
+          "india_fast_track": 5.05,
+          "high_signal_blog": 1.69,
+          "india_nlu_blog": 3.28,
+          "uk_comparative_blog": 0.81,
+          "india_pooled_4tier_mean": 6.0
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 2.2,
+          "india_flagship": 24.89,
+          "india_fast_track": 5.73,
+          "high_signal_blog": 1.33,
+          "india_nlu_blog": 4.0,
+          "uk_comparative_blog": 0.27,
+          "india_pooled_4tier_mean": 8.99
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 2.43,
+          "india_flagship_over_us": 5.65,
+          "india_fast_track_over_us": 2.04,
+          "high_signal_blog_over_us": 0.68,
+          "india_nlu_blog_over_us": 1.33,
+          "uk_over_us": 0.33
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 3.53,
+          "india_flagship_minus_us": 11.49,
+          "india_fast_track_minus_us": 2.58
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 7,
+        "label": "Commercial Arbitration & ADR",
+        "top_12_keywords": [
+          "arbitration",
+          "arbitral",
+          "award",
+          "dispute",
+          "arbitrator",
+          "disputes",
+          "conciliation",
+          "tribunal",
+          "arbitration conciliation",
+          "dispute resolution",
+          "awards",
+          "arbitral tribunal"
+        ],
+        "soft_share_pct": {
+          "us_control": 1.42,
+          "india_flagship": 2.76,
+          "india_fast_track": 3.28,
+          "high_signal_blog": 5.27,
+          "india_nlu_blog": 4.56,
+          "uk_comparative_blog": 1.55,
+          "india_pooled_4tier_mean": 3.97
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 0.27,
+          "india_flagship": 2.66,
+          "india_fast_track": 3.27,
+          "high_signal_blog": 5.87,
+          "india_nlu_blog": 4.93,
+          "uk_comparative_blog": 0.4,
+          "india_pooled_4tier_mean": 4.18
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 2.8,
+          "india_flagship_over_us": 1.94,
+          "india_fast_track_over_us": 2.31,
+          "high_signal_blog_over_us": 3.71,
+          "india_nlu_blog_over_us": 3.21,
+          "uk_over_us": 1.09
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 2.55,
+          "india_flagship_minus_us": 1.34,
+          "india_fast_track_minus_us": 1.86
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 8,
+        "label": "Environmental, Climate & Human Rights Treaties",
+        "top_12_keywords": [
+          "environmental",
+          "climate",
+          "human",
+          "environment",
+          "convention",
+          "water",
+          "pollution",
+          "land",
+          "resources",
+          "sustainable",
+          "emissions",
+          "treaty"
+        ],
+        "soft_share_pct": {
+          "us_control": 3.73,
+          "india_flagship": 5.86,
+          "india_fast_track": 6.13,
+          "high_signal_blog": 1.64,
+          "india_nlu_blog": 5.08,
+          "uk_comparative_blog": 8.79,
+          "india_pooled_4tier_mean": 4.68
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 2.4,
+          "india_flagship": 5.54,
+          "india_fast_track": 6.67,
+          "high_signal_blog": 1.13,
+          "india_nlu_blog": 6.0,
+          "uk_comparative_blog": 8.53,
+          "india_pooled_4tier_mean": 4.83
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 1.25,
+          "india_flagship_over_us": 1.57,
+          "india_fast_track_over_us": 1.64,
+          "high_signal_blog_over_us": 0.44,
+          "india_nlu_blog_over_us": 1.36,
+          "uk_over_us": 2.36
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 0.95,
+          "india_flagship_minus_us": 2.13,
+          "india_fast_track_minus_us": 2.4
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 9,
+        "label": "Fast-Track Editorial-Board Boilerplate (Artifact)",
+        "top_12_keywords": [
+          "rinu",
+          "nitesh",
+          "saraswat",
+          "jagannath",
+          "dehradun",
+          "amity",
+          "completed",
+          "forensic",
+          "institute",
+          "energy",
+          "hons",
+          "apex"
+        ],
+        "soft_share_pct": {
+          "us_control": 0.26,
+          "india_flagship": 0.83,
+          "india_fast_track": 5.23,
+          "high_signal_blog": 0.62,
+          "india_nlu_blog": 0.75,
+          "uk_comparative_blog": 0.48,
+          "india_pooled_4tier_mean": 1.86
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 0.0,
+          "india_flagship": 0.0,
+          "india_fast_track": 7.2,
+          "high_signal_blog": 0.0,
+          "india_nlu_blog": 0.0,
+          "uk_comparative_blog": 0.0,
+          "india_pooled_4tier_mean": 1.8
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 7.15,
+          "india_flagship_over_us": 3.19,
+          "india_fast_track_over_us": 20.12,
+          "high_signal_blog_over_us": 2.38,
+          "india_nlu_blog_over_us": 2.88,
+          "uk_over_us": 1.85
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 1.6,
+          "india_flagship_minus_us": 0.57,
+          "india_fast_track_minus_us": 4.97
+        },
+        "is_artifact": true
+      },
+      {
+        "topic_id": 10,
+        "label": "Insolvency, Bankruptcy & Restructuring (IBC/NCLT)",
+        "top_12_keywords": [
+          "insolvency",
+          "ibc",
+          "creditors",
+          "debtor",
+          "bankruptcy",
+          "corporate debtor",
+          "cirp",
+          "nclt",
+          "insolvency bankruptcy",
+          "resolution",
+          "insolvency resolution",
+          "resolution plan"
+        ],
+        "soft_share_pct": {
+          "us_control": 0.77,
+          "india_flagship": 1.87,
+          "india_fast_track": 1.5,
+          "high_signal_blog": 5.83,
+          "india_nlu_blog": 3.66,
+          "uk_comparative_blog": 0.63,
+          "india_pooled_4tier_mean": 3.21
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 0.2,
+          "india_flagship": 1.58,
+          "india_fast_track": 1.13,
+          "high_signal_blog": 6.0,
+          "india_nlu_blog": 3.6,
+          "uk_comparative_blog": 0.0,
+          "india_pooled_4tier_mean": 3.08
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 4.17,
+          "india_flagship_over_us": 2.43,
+          "india_fast_track_over_us": 1.95,
+          "high_signal_blog_over_us": 7.57,
+          "india_nlu_blog_over_us": 4.75,
+          "uk_over_us": 0.82
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 2.44,
+          "india_flagship_minus_us": 1.1,
+          "india_fast_track_minus_us": 0.73
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 11,
+        "label": "Data Protection, Privacy & Digital Technology",
+        "top_12_keywords": [
+          "privacy",
+          "data",
+          "digital",
+          "information",
+          "data protection",
+          "personal data",
+          "internet",
+          "technology",
+          "users",
+          "online",
+          "platforms",
+          "information technology"
+        ],
+        "soft_share_pct": {
+          "us_control": 3.71,
+          "india_flagship": 4.47,
+          "india_fast_track": 8.26,
+          "high_signal_blog": 6.45,
+          "india_nlu_blog": 8.22,
+          "uk_comparative_blog": 3.86,
+          "india_pooled_4tier_mean": 6.85
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 2.93,
+          "india_flagship": 3.81,
+          "india_fast_track": 10.93,
+          "high_signal_blog": 7.6,
+          "india_nlu_blog": 10.4,
+          "uk_comparative_blog": 4.13,
+          "india_pooled_4tier_mean": 8.19
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 1.85,
+          "india_flagship_over_us": 1.2,
+          "india_fast_track_over_us": 2.23,
+          "high_signal_blog_over_us": 1.74,
+          "india_nlu_blog_over_us": 2.22,
+          "uk_over_us": 1.04
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 3.14,
+          "india_flagship_minus_us": 0.76,
+          "india_fast_track_minus_us": 4.55
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 12,
+        "label": "Legal Education, Profession & General Commentary",
+        "top_12_keywords": [
+          "say",
+          "school",
+          "just",
+          "things",
+          "know",
+          "want",
+          "course",
+          "thought",
+          "great",
+          "really",
+          "thinking",
+          "don"
+        ],
+        "soft_share_pct": {
+          "us_control": 11.97,
+          "india_flagship": 10.25,
+          "india_fast_track": 6.18,
+          "high_signal_blog": 8.53,
+          "india_nlu_blog": 7.22,
+          "uk_comparative_blog": 10.9,
+          "india_pooled_4tier_mean": 8.04
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 10.73,
+          "india_flagship": 10.22,
+          "india_fast_track": 3.87,
+          "high_signal_blog": 9.0,
+          "india_nlu_blog": 6.93,
+          "uk_comparative_blog": 9.33,
+          "india_pooled_4tier_mean": 7.5
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 0.67,
+          "india_flagship_over_us": 0.86,
+          "india_fast_track_over_us": 0.52,
+          "high_signal_blog_over_us": 0.71,
+          "india_nlu_blog_over_us": 0.6,
+          "uk_over_us": 0.91
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": -3.93,
+          "india_flagship_minus_us": -1.72,
+          "india_fast_track_minus_us": -5.79
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 13,
+        "label": "Gender, Family Law & Sexual Offences",
+        "top_12_keywords": [
+          "women",
+          "marriage",
+          "gender",
+          "sexual",
+          "sex",
+          "woman",
+          "child",
+          "children",
+          "family",
+          "discrimination",
+          "men",
+          "female"
+        ],
+        "soft_share_pct": {
+          "us_control": 3.58,
+          "india_flagship": 4.74,
+          "india_fast_track": 7.82,
+          "high_signal_blog": 2.63,
+          "india_nlu_blog": 5.4,
+          "uk_comparative_blog": 6.02,
+          "india_pooled_4tier_mean": 5.15
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 1.73,
+          "india_flagship": 6.12,
+          "india_fast_track": 10.8,
+          "high_signal_blog": 2.47,
+          "india_nlu_blog": 6.67,
+          "uk_comparative_blog": 6.8,
+          "india_pooled_4tier_mean": 6.52
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 1.44,
+          "india_flagship_over_us": 1.32,
+          "india_fast_track_over_us": 2.18,
+          "high_signal_blog_over_us": 0.73,
+          "india_nlu_blog_over_us": 1.51,
+          "uk_over_us": 1.68
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 1.57,
+          "india_flagship_minus_us": 1.16,
+          "india_fast_track_minus_us": 4.24
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 14,
+        "label": "Competition / Antitrust & Consumer Markets (CCI)",
+        "top_12_keywords": [
+          "competition",
+          "cci",
+          "market",
+          "competitive",
+          "anti competitive",
+          "markets",
+          "consumer",
+          "consumers",
+          "price",
+          "antitrust",
+          "prices",
+          "anti"
+        ],
+        "soft_share_pct": {
+          "us_control": 3.23,
+          "india_flagship": 6.55,
+          "india_fast_track": 3.49,
+          "high_signal_blog": 4.75,
+          "india_nlu_blog": 8.36,
+          "uk_comparative_blog": 1.85,
+          "india_pooled_4tier_mean": 5.79
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 2.13,
+          "india_flagship": 5.61,
+          "india_fast_track": 3.27,
+          "high_signal_blog": 3.93,
+          "india_nlu_blog": 9.73,
+          "uk_comparative_blog": 0.6,
+          "india_pooled_4tier_mean": 5.63
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 1.79,
+          "india_flagship_over_us": 2.03,
+          "india_fast_track_over_us": 1.08,
+          "high_signal_blog_over_us": 1.47,
+          "india_nlu_blog_over_us": 2.59,
+          "uk_over_us": 0.57
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 2.56,
+          "india_flagship_minus_us": 3.32,
+          "india_fast_track_minus_us": 0.26
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 15,
+        "label": "Constitutional Structure, Elections & Comparative Politics",
+        "top_12_keywords": [
+          "constitutional",
+          "president",
+          "political",
+          "parliament",
+          "european",
+          "election",
+          "elections",
+          "constitution",
+          "democratic",
+          "democracy",
+          "minister",
+          "parliamentary"
+        ],
+        "soft_share_pct": {
+          "us_control": 4.92,
+          "india_flagship": 3.45,
+          "india_fast_track": 2.73,
+          "high_signal_blog": 5.41,
+          "india_nlu_blog": 4.82,
+          "uk_comparative_blog": 32.7,
+          "india_pooled_4tier_mean": 4.1
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 1.6,
+          "india_flagship": 2.3,
+          "india_fast_track": 2.2,
+          "high_signal_blog": 4.6,
+          "india_nlu_blog": 4.2,
+          "uk_comparative_blog": 53.47,
+          "india_pooled_4tier_mean": 3.33
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 0.83,
+          "india_flagship_over_us": 0.7,
+          "india_fast_track_over_us": 0.55,
+          "high_signal_blog_over_us": 1.1,
+          "india_nlu_blog_over_us": 0.98,
+          "uk_over_us": 6.65
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": -0.82,
+          "india_flagship_minus_us": -1.47,
+          "india_fast_track_minus_us": -2.19
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 16,
+        "label": "Fundamental Rights, Free Speech & Religious Freedom",
+        "top_12_keywords": [
+          "constitution",
+          "constitutional",
+          "freedom",
+          "religious",
+          "religion",
+          "speech",
+          "expression",
+          "liberty",
+          "equality",
+          "doctrine",
+          "amendment",
+          "morality"
+        ],
+        "soft_share_pct": {
+          "us_control": 4.67,
+          "india_flagship": 10.31,
+          "india_fast_track": 9.07,
+          "high_signal_blog": 7.48,
+          "india_nlu_blog": 11.47,
+          "uk_comparative_blog": 7.81,
+          "india_pooled_4tier_mean": 9.58
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 0.67,
+          "india_flagship": 10.43,
+          "india_fast_track": 8.4,
+          "high_signal_blog": 7.13,
+          "india_nlu_blog": 11.87,
+          "uk_comparative_blog": 4.6,
+          "india_pooled_4tier_mean": 9.46
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 2.05,
+          "india_flagship_over_us": 2.21,
+          "india_fast_track_over_us": 1.94,
+          "high_signal_blog_over_us": 1.6,
+          "india_nlu_blog_over_us": 2.46,
+          "uk_over_us": 1.67
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 4.91,
+          "india_flagship_minus_us": 5.64,
+          "india_fast_track_minus_us": 4.4
+        },
+        "is_artifact": false
+      },
+      {
+        "topic_id": 17,
+        "label": "Labor, Employment & Industrial Relations",
+        "top_12_keywords": [
+          "workers",
+          "labour",
+          "employment",
+          "employer",
+          "employees",
+          "wages",
+          "worker",
+          "employers",
+          "wage",
+          "health",
+          "employee",
+          "working"
+        ],
+        "soft_share_pct": {
+          "us_control": 4.12,
+          "india_flagship": 7.65,
+          "india_fast_track": 7.85,
+          "high_signal_blog": 4.07,
+          "india_nlu_blog": 6.19,
+          "uk_comparative_blog": 4.28,
+          "india_pooled_4tier_mean": 6.44
+        },
+        "dominant_doc_share_pct": {
+          "us_control": 2.4,
+          "india_flagship": 8.42,
+          "india_fast_track": 8.6,
+          "high_signal_blog": 3.6,
+          "india_nlu_blog": 6.33,
+          "uk_comparative_blog": 3.6,
+          "india_pooled_4tier_mean": 6.74
+        },
+        "india_vs_us_ratio_soft": {
+          "india_pooled_over_us": 1.56,
+          "india_flagship_over_us": 1.86,
+          "india_fast_track_over_us": 1.91,
+          "high_signal_blog_over_us": 0.99,
+          "india_nlu_blog_over_us": 1.5,
+          "uk_over_us": 1.04
+        },
+        "india_minus_us_pp_soft": {
+          "india_pooled_minus_us": 2.32,
+          "india_flagship_minus_us": 3.53,
+          "india_fast_track_minus_us": 3.73
+        },
+        "is_artifact": false
+      }
+    ],
+    "top_india_over_indexed": [
+      {
+        "topic_id": 10,
+        "label": "Insolvency, Bankruptcy & Restructuring (IBC/NCLT)",
+        "india_pooled_pct": 3.21,
+        "india_flagship_pct": 1.87,
+        "india_fast_track_pct": 1.5,
+        "us_control_pct": 0.77,
+        "ratio": 4.17
+      },
+      {
+        "topic_id": 2,
+        "label": "Appellate Procedure, Writs & Litigation Practice",
+        "india_pooled_pct": 8.9,
+        "india_flagship_pct": 5.56,
+        "india_fast_track_pct": 5.96,
+        "us_control_pct": 2.93,
+        "ratio": 3.04
+      },
+      {
+        "topic_id": 7,
+        "label": "Commercial Arbitration & ADR",
+        "india_pooled_pct": 3.97,
+        "india_flagship_pct": 2.76,
+        "india_fast_track_pct": 3.28,
+        "us_control_pct": 1.42,
+        "ratio": 2.8
+      },
+      {
+        "topic_id": 1,
+        "label": "Corporate, Securities & Capital Markets (SEBI)",
+        "india_pooled_pct": 5.39,
+        "india_flagship_pct": 2.44,
+        "india_fast_track_pct": 3.07,
+        "us_control_pct": 2.1,
+        "ratio": 2.57
+      },
+      {
+        "topic_id": 6,
+        "label": "Intellectual Property, Patents & TRIPS",
+        "india_pooled_pct": 6.0,
+        "india_flagship_pct": 13.96,
+        "india_fast_track_pct": 5.05,
+        "us_control_pct": 2.47,
+        "ratio": 2.43
+      },
+      {
+        "topic_id": 16,
+        "label": "Fundamental Rights, Free Speech & Religious Freedom",
+        "india_pooled_pct": 9.58,
+        "india_flagship_pct": 10.31,
+        "india_fast_track_pct": 9.07,
+        "us_control_pct": 4.67,
+        "ratio": 2.05
+      }
+    ],
+    "top_india_blindspots_under_indexed": [
+      {
+        "topic_id": 5,
+        "label": "Federal Courts, Civil Rights & Statutory Litigation",
+        "india_pooled_pct": 1.86,
+        "india_flagship_pct": 3.23,
+        "india_fast_track_pct": 1.37,
+        "us_control_pct": 36.49,
+        "ratio": 0.05
+      },
+      {
+        "topic_id": 12,
+        "label": "Legal Education, Profession & General Commentary",
+        "india_pooled_pct": 8.04,
+        "india_flagship_pct": 10.25,
+        "india_fast_track_pct": 6.18,
+        "us_control_pct": 11.97,
+        "ratio": 0.67
+      },
+      {
+        "topic_id": 15,
+        "label": "Constitutional Structure, Elections & Comparative Politics",
+        "india_pooled_pct": 4.1,
+        "india_flagship_pct": 3.45,
+        "india_fast_track_pct": 2.73,
+        "us_control_pct": 4.92,
+        "ratio": 0.83
+      },
+      {
+        "topic_id": 3,
+        "label": "Criminal Law, Policing & Sentencing",
+        "india_pooled_pct": 6.85,
+        "india_flagship_pct": 4.17,
+        "india_fast_track_pct": 9.71,
+        "us_control_pct": 6.02,
+        "ratio": 1.14
+      },
+      {
+        "topic_id": 8,
+        "label": "Environmental, Climate & Human Rights Treaties",
+        "india_pooled_pct": 4.68,
+        "india_flagship_pct": 5.86,
+        "india_fast_track_pct": 6.13,
+        "us_control_pct": 3.73,
+        "ratio": 1.25
+      },
+      {
+        "topic_id": 13,
+        "label": "Gender, Family Law & Sexual Offences",
+        "india_pooled_pct": 5.15,
+        "india_flagship_pct": 4.74,
+        "india_fast_track_pct": 7.82,
+        "us_control_pct": 3.58,
+        "ratio": 1.44
+      }
+    ]
+  },
+  "doctrinal_abandonment": {
+    "metadata": {
+      "filter": "pub_date_reliable = TRUE AND needs_ocr = FALSE AND char_count >= 500 AND year BETWEEN 2013 AND 2026",
+      "internal_doctrinal_lexicon": [
+        "doctrine",
+        "precedent",
+        "ratio decidendi",
+        "overruled",
+        "distinguished",
+        "harmonious construction",
+        "basic structure",
+        "proportionality",
+        "ultra vires",
+        "statutory interpretation",
+        "textualism"
+      ],
+      "external_realism_lexicon": [
+        "judicial evasion",
+        "executive court",
+        "collegium",
+        "master of the roster",
+        "sealed cover",
+        "institutional deference",
+        "democratic backsliding",
+        "majoritarian",
+        "judicial independence",
+        "capture",
+        "pendency"
+      ]
+    },
+    "venues": {
+      "iclp": {
+        "total_docs_2013_2026": 1257,
+        "yearly": {
+          "2013": {
+            "docs": 62,
+            "words": 86320,
+            "internal_hits": 259,
+            "external_hits": 30,
+            "internal_per_10k": 30.005,
+            "external_per_10k": 3.475,
+            "internal_share_pct": 89.62,
+            "external_share_pct": 10.38,
+            "external_to_internal_ratio": 0.116,
+            "docs_with_internal_pct": 62.9,
+            "docs_with_external_pct": 12.9
+          },
+          "2014": {
+            "docs": 66,
+            "words": 96483,
+            "internal_hits": 103,
+            "external_hits": 5,
+            "internal_per_10k": 10.675,
+            "external_per_10k": 0.518,
+            "internal_share_pct": 95.37,
+            "external_share_pct": 4.63,
+            "external_to_internal_ratio": 0.049,
+            "docs_with_internal_pct": 57.58,
+            "docs_with_external_pct": 4.55
+          },
+          "2015": {
+            "docs": 105,
+            "words": 171513,
+            "internal_hits": 265,
+            "external_hits": 137,
+            "internal_per_10k": 15.451,
+            "external_per_10k": 7.988,
+            "internal_share_pct": 65.92,
+            "external_share_pct": 34.08,
+            "external_to_internal_ratio": 0.517,
+            "docs_with_internal_pct": 60.0,
+            "docs_with_external_pct": 23.81
+          },
+          "2016": {
+            "docs": 66,
+            "words": 97943,
+            "internal_hits": 125,
+            "external_hits": 0,
+            "internal_per_10k": 12.763,
+            "external_per_10k": 0.0,
+            "internal_share_pct": 100.0,
+            "external_share_pct": 0.0,
+            "external_to_internal_ratio": 0.0,
+            "docs_with_internal_pct": 56.06,
+            "docs_with_external_pct": 0.0
+          },
+          "2017": {
+            "docs": 76,
+            "words": 155770,
+            "internal_hits": 207,
+            "external_hits": 36,
+            "internal_per_10k": 13.289,
+            "external_per_10k": 2.311,
+            "internal_share_pct": 85.19,
+            "external_share_pct": 14.81,
+            "external_to_internal_ratio": 0.174,
+            "docs_with_internal_pct": 60.53,
+            "docs_with_external_pct": 18.42
+          },
+          "2018": {
+            "docs": 79,
+            "words": 173584,
+            "internal_hits": 193,
+            "external_hits": 25,
+            "internal_per_10k": 11.119,
+            "external_per_10k": 1.44,
+            "internal_share_pct": 88.53,
+            "external_share_pct": 11.47,
+            "external_to_internal_ratio": 0.13,
+            "docs_with_internal_pct": 55.7,
+            "docs_with_external_pct": 15.19
+          },
+          "2019": {
+            "docs": 104,
+            "words": 206193,
+            "internal_hits": 325,
+            "external_hits": 121,
+            "internal_per_10k": 15.762,
+            "external_per_10k": 5.868,
+            "internal_share_pct": 72.87,
+            "external_share_pct": 27.13,
+            "external_to_internal_ratio": 0.372,
+            "docs_with_internal_pct": 54.81,
+            "docs_with_external_pct": 25.96
+          },
+          "2020": {
+            "docs": 133,
+            "words": 254842,
+            "internal_hits": 316,
+            "external_hits": 30,
+            "internal_per_10k": 12.4,
+            "external_per_10k": 1.177,
+            "internal_share_pct": 91.33,
+            "external_share_pct": 8.67,
+            "external_to_internal_ratio": 0.095,
+            "docs_with_internal_pct": 60.9,
+            "docs_with_external_pct": 12.78
+          },
+          "2021": {
+            "docs": 82,
+            "words": 160923,
+            "internal_hits": 262,
+            "external_hits": 33,
+            "internal_per_10k": 16.281,
+            "external_per_10k": 2.051,
+            "internal_share_pct": 88.81,
+            "external_share_pct": 11.19,
+            "external_to_internal_ratio": 0.126,
+            "docs_with_internal_pct": 59.76,
+            "docs_with_external_pct": 14.63
+          },
+          "2022": {
+            "docs": 96,
+            "words": 198546,
+            "internal_hits": 557,
+            "external_hits": 49,
+            "internal_per_10k": 28.054,
+            "external_per_10k": 2.468,
+            "internal_share_pct": 91.91,
+            "external_share_pct": 8.09,
+            "external_to_internal_ratio": 0.088,
+            "docs_with_internal_pct": 62.5,
+            "docs_with_external_pct": 15.62
+          },
+          "2023": {
+            "docs": 150,
+            "words": 292097,
+            "internal_hits": 542,
+            "external_hits": 137,
+            "internal_per_10k": 18.555,
+            "external_per_10k": 4.69,
+            "internal_share_pct": 79.82,
+            "external_share_pct": 20.18,
+            "external_to_internal_ratio": 0.253,
+            "docs_with_internal_pct": 60.67,
+            "docs_with_external_pct": 22.67
+          },
+          "2024": {
+            "docs": 97,
+            "words": 195965,
+            "internal_hits": 325,
+            "external_hits": 107,
+            "internal_per_10k": 16.585,
+            "external_per_10k": 5.46,
+            "internal_share_pct": 75.23,
+            "external_share_pct": 24.77,
+            "external_to_internal_ratio": 0.329,
+            "docs_with_internal_pct": 69.07,
+            "docs_with_external_pct": 17.53
+          },
+          "2025": {
+            "docs": 68,
+            "words": 128365,
+            "internal_hits": 151,
+            "external_hits": 69,
+            "internal_per_10k": 11.763,
+            "external_per_10k": 5.375,
+            "internal_share_pct": 68.64,
+            "external_share_pct": 31.36,
+            "external_to_internal_ratio": 0.457,
+            "docs_with_internal_pct": 72.06,
+            "docs_with_external_pct": 13.24
+          },
+          "2026": {
+            "docs": 73,
+            "words": 138220,
+            "internal_hits": 282,
+            "external_hits": 32,
+            "internal_per_10k": 20.402,
+            "external_per_10k": 2.315,
+            "internal_share_pct": 89.81,
+            "external_share_pct": 10.19,
+            "external_to_internal_ratio": 0.113,
+            "docs_with_internal_pct": 72.6,
+            "docs_with_external_pct": 23.29
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.2571,
+            "p_value": 0.3748119038799704,
+            "n": 14
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.2659,
+            "p_value": 0.3581134003647862,
+            "n": 14
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.2264,
+            "p_value": 0.4364347945560527,
+            "n": 14
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.0618,
+            "p_value": 0.028391116528216555,
+            "n": 1257
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.0484,
+            "p_value": 0.08639949828171996,
+            "n": 1257
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0319,
+            "p_value": 0.35335603367644924,
+            "n": 850
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 781613,
+            "internal_terms_per_10k": {
+              "doctrine": 4.056,
+              "precedent": 1.842,
+              "ratio decidendi": 0.102,
+              "overruled": 0.64,
+              "distinguished": 0.435,
+              "harmonious construction": 0.09,
+              "basic structure": 3.736,
+              "proportionality": 2.994,
+              "ultra vires": 0.563,
+              "statutory interpretation": 0.115,
+              "textualism": 0.166
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.179,
+              "executive court": 0.0,
+              "collegium": 0.832,
+              "master of the roster": 0.192,
+              "sealed cover": 0.128,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.64,
+              "judicial independence": 0.832,
+              "capture": 0.128,
+              "pendency": 0.051
+            }
+          },
+          "2019_2021": {
+            "words": 621958,
+            "internal_terms_per_10k": {
+              "doctrine": 3.602,
+              "precedent": 2.187,
+              "ratio decidendi": 0.016,
+              "overruled": 0.515,
+              "distinguished": 0.305,
+              "harmonious construction": 0.08,
+              "basic structure": 3.28,
+              "proportionality": 4.036,
+              "ultra vires": 0.37,
+              "statutory interpretation": 0.129,
+              "textualism": 0.0
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.37,
+              "executive court": 0.209,
+              "collegium": 0.096,
+              "master of the roster": 0.273,
+              "sealed cover": 1.206,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.032,
+              "majoritarian": 0.305,
+              "judicial independence": 0.161,
+              "capture": 0.145,
+              "pendency": 0.161
+            }
+          },
+          "2022_2026": {
+            "words": 953193,
+            "internal_terms_per_10k": {
+              "doctrine": 5.665,
+              "precedent": 2.465,
+              "ratio decidendi": 0.042,
+              "overruled": 0.336,
+              "distinguished": 0.273,
+              "harmonious construction": 0.073,
+              "basic structure": 2.864,
+              "proportionality": 7.081,
+              "ultra vires": 0.514,
+              "statutory interpretation": 0.136,
+              "textualism": 0.031
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.514,
+              "executive court": 0.283,
+              "collegium": 1.343,
+              "master of the roster": 0.671,
+              "sealed cover": 0.43,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.021,
+              "majoritarian": 0.199,
+              "judicial independence": 0.304,
+              "capture": 0.168,
+              "pendency": 0.199
+            }
+          }
+        }
+      },
+      "laot": {
+        "total_docs_2013_2026": 1017,
+        "yearly": {
+          "2013": {
+            "docs": 70,
+            "words": 56305,
+            "internal_hits": 37,
+            "external_hits": 42,
+            "internal_per_10k": 6.571,
+            "external_per_10k": 7.459,
+            "internal_share_pct": 46.84,
+            "external_share_pct": 53.16,
+            "external_to_internal_ratio": 1.135,
+            "docs_with_internal_pct": 17.14,
+            "docs_with_external_pct": 7.14
+          },
+          "2014": {
+            "docs": 60,
+            "words": 48084,
+            "internal_hits": 24,
+            "external_hits": 18,
+            "internal_per_10k": 4.991,
+            "external_per_10k": 3.743,
+            "internal_share_pct": 57.14,
+            "external_share_pct": 42.86,
+            "external_to_internal_ratio": 0.75,
+            "docs_with_internal_pct": 18.33,
+            "docs_with_external_pct": 13.33
+          },
+          "2015": {
+            "docs": 57,
+            "words": 46271,
+            "internal_hits": 48,
+            "external_hits": 36,
+            "internal_per_10k": 10.374,
+            "external_per_10k": 7.78,
+            "internal_share_pct": 57.14,
+            "external_share_pct": 42.86,
+            "external_to_internal_ratio": 0.75,
+            "docs_with_internal_pct": 26.32,
+            "docs_with_external_pct": 14.04
+          },
+          "2016": {
+            "docs": 67,
+            "words": 66209,
+            "internal_hits": 106,
+            "external_hits": 16,
+            "internal_per_10k": 16.01,
+            "external_per_10k": 2.417,
+            "internal_share_pct": 86.89,
+            "external_share_pct": 13.11,
+            "external_to_internal_ratio": 0.151,
+            "docs_with_internal_pct": 34.33,
+            "docs_with_external_pct": 7.46
+          },
+          "2017": {
+            "docs": 51,
+            "words": 52483,
+            "internal_hits": 28,
+            "external_hits": 21,
+            "internal_per_10k": 5.335,
+            "external_per_10k": 4.001,
+            "internal_share_pct": 57.14,
+            "external_share_pct": 42.86,
+            "external_to_internal_ratio": 0.75,
+            "docs_with_internal_pct": 31.37,
+            "docs_with_external_pct": 13.73
+          },
+          "2018": {
+            "docs": 53,
+            "words": 77972,
+            "internal_hits": 46,
+            "external_hits": 41,
+            "internal_per_10k": 5.9,
+            "external_per_10k": 5.258,
+            "internal_share_pct": 52.87,
+            "external_share_pct": 47.13,
+            "external_to_internal_ratio": 0.891,
+            "docs_with_internal_pct": 33.96,
+            "docs_with_external_pct": 22.64
+          },
+          "2019": {
+            "docs": 23,
+            "words": 26321,
+            "internal_hits": 61,
+            "external_hits": 8,
+            "internal_per_10k": 23.175,
+            "external_per_10k": 3.039,
+            "internal_share_pct": 88.41,
+            "external_share_pct": 11.59,
+            "external_to_internal_ratio": 0.131,
+            "docs_with_internal_pct": 34.78,
+            "docs_with_external_pct": 21.74
+          },
+          "2020": {
+            "docs": 111,
+            "words": 146745,
+            "internal_hits": 129,
+            "external_hits": 33,
+            "internal_per_10k": 8.791,
+            "external_per_10k": 2.249,
+            "internal_share_pct": 79.63,
+            "external_share_pct": 20.37,
+            "external_to_internal_ratio": 0.256,
+            "docs_with_internal_pct": 27.93,
+            "docs_with_external_pct": 17.12
+          },
+          "2021": {
+            "docs": 127,
+            "words": 191128,
+            "internal_hits": 112,
+            "external_hits": 26,
+            "internal_per_10k": 5.86,
+            "external_per_10k": 1.36,
+            "internal_share_pct": 81.16,
+            "external_share_pct": 18.84,
+            "external_to_internal_ratio": 0.232,
+            "docs_with_internal_pct": 32.28,
+            "docs_with_external_pct": 11.81
+          },
+          "2022": {
+            "docs": 80,
+            "words": 147002,
+            "internal_hits": 204,
+            "external_hits": 14,
+            "internal_per_10k": 13.877,
+            "external_per_10k": 0.952,
+            "internal_share_pct": 93.58,
+            "external_share_pct": 6.42,
+            "external_to_internal_ratio": 0.069,
+            "docs_with_internal_pct": 37.5,
+            "docs_with_external_pct": 12.5
+          },
+          "2023": {
+            "docs": 54,
+            "words": 81276,
+            "internal_hits": 59,
+            "external_hits": 19,
+            "internal_per_10k": 7.259,
+            "external_per_10k": 2.338,
+            "internal_share_pct": 75.64,
+            "external_share_pct": 24.36,
+            "external_to_internal_ratio": 0.322,
+            "docs_with_internal_pct": 31.48,
+            "docs_with_external_pct": 18.52
+          },
+          "2024": {
+            "docs": 95,
+            "words": 166317,
+            "internal_hits": 165,
+            "external_hits": 19,
+            "internal_per_10k": 9.921,
+            "external_per_10k": 1.142,
+            "internal_share_pct": 89.67,
+            "external_share_pct": 10.33,
+            "external_to_internal_ratio": 0.115,
+            "docs_with_internal_pct": 42.11,
+            "docs_with_external_pct": 14.74
+          },
+          "2025": {
+            "docs": 92,
+            "words": 168254,
+            "internal_hits": 187,
+            "external_hits": 52,
+            "internal_per_10k": 11.114,
+            "external_per_10k": 3.091,
+            "internal_share_pct": 78.24,
+            "external_share_pct": 21.76,
+            "external_to_internal_ratio": 0.278,
+            "docs_with_internal_pct": 40.22,
+            "docs_with_external_pct": 26.09
+          },
+          "2026": {
+            "docs": 77,
+            "words": 134353,
+            "internal_hits": 107,
+            "external_hits": 20,
+            "internal_per_10k": 7.964,
+            "external_per_10k": 1.489,
+            "internal_share_pct": 84.25,
+            "external_share_pct": 15.75,
+            "external_to_internal_ratio": 0.187,
+            "docs_with_internal_pct": 46.75,
+            "docs_with_external_pct": 18.18
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.2615,
+            "p_value": 0.3664111370667423,
+            "n": 14
+          },
+          "external_per_10k_vs_year": {
+            "rho": -0.7099,
+            "p_value": 0.004450741418764228,
+            "n": 14
+          },
+          "external_share_pct_vs_year": {
+            "rho": -0.5806,
+            "p_value": 0.0294865778110566,
+            "n": 14
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.1296,
+            "p_value": 3.368706510043108e-05,
+            "n": 1017
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.0657,
+            "p_value": 0.03622619268115938,
+            "n": 1017
+          },
+          "external_share_pct_vs_year": {
+            "rho": -0.0161,
+            "p_value": 0.7398921846417206,
+            "n": 430
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 347324,
+            "internal_terms_per_10k": {
+              "doctrine": 3.311,
+              "precedent": 1.382,
+              "ratio decidendi": 0.029,
+              "overruled": 0.115,
+              "distinguished": 0.345,
+              "harmonious construction": 0.058,
+              "basic structure": 2.303,
+              "proportionality": 0.403,
+              "ultra vires": 0.259,
+              "statutory interpretation": 0.115,
+              "textualism": 0.0
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 3.369,
+              "master of the roster": 0.086,
+              "sealed cover": 0.0,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.518,
+              "judicial independence": 0.489,
+              "capture": 0.288,
+              "pendency": 0.259
+            }
+          },
+          "2019_2021": {
+            "words": 364194,
+            "internal_terms_per_10k": {
+              "doctrine": 2.306,
+              "precedent": 1.043,
+              "ratio decidendi": 0.0,
+              "overruled": 0.082,
+              "distinguished": 0.275,
+              "harmonious construction": 0.027,
+              "basic structure": 2.911,
+              "proportionality": 1.263,
+              "ultra vires": 0.165,
+              "statutory interpretation": 0.11,
+              "textualism": 0.11
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.384,
+              "master of the roster": 0.082,
+              "sealed cover": 0.027,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.027,
+              "majoritarian": 0.467,
+              "judicial independence": 0.357,
+              "capture": 0.412,
+              "pendency": 0.082
+            }
+          },
+          "2022_2026": {
+            "words": 697202,
+            "internal_terms_per_10k": {
+              "doctrine": 3.873,
+              "precedent": 1.147,
+              "ratio decidendi": 0.029,
+              "overruled": 0.186,
+              "distinguished": 0.373,
+              "harmonious construction": 0.1,
+              "basic structure": 1.692,
+              "proportionality": 2.625,
+              "ultra vires": 0.129,
+              "statutory interpretation": 0.158,
+              "textualism": 0.043
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.029,
+              "executive court": 0.0,
+              "collegium": 0.186,
+              "master of the roster": 0.115,
+              "sealed cover": 0.014,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.029,
+              "majoritarian": 0.674,
+              "judicial independence": 0.229,
+              "capture": 0.416,
+              "pendency": 0.086
+            }
+          }
+        }
+      },
+      "scobserver": {
+        "total_docs_2013_2026": 1674,
+        "yearly": {
+          "2016": {
+            "docs": 4,
+            "words": 1591,
+            "internal_hits": 0,
+            "external_hits": 0,
+            "internal_per_10k": 0.0,
+            "external_per_10k": 0.0,
+            "internal_share_pct": null,
+            "external_share_pct": null,
+            "external_to_internal_ratio": null,
+            "docs_with_internal_pct": 0.0,
+            "docs_with_external_pct": 0.0
+          },
+          "2017": {
+            "docs": 69,
+            "words": 41654,
+            "internal_hits": 22,
+            "external_hits": 1,
+            "internal_per_10k": 5.282,
+            "external_per_10k": 0.24,
+            "internal_share_pct": 95.65,
+            "external_share_pct": 4.35,
+            "external_to_internal_ratio": 0.045,
+            "docs_with_internal_pct": 26.09,
+            "docs_with_external_pct": 1.45
+          },
+          "2018": {
+            "docs": 133,
+            "words": 96412,
+            "internal_hits": 92,
+            "external_hits": 25,
+            "internal_per_10k": 9.542,
+            "external_per_10k": 2.593,
+            "internal_share_pct": 78.63,
+            "external_share_pct": 21.37,
+            "external_to_internal_ratio": 0.272,
+            "docs_with_internal_pct": 37.59,
+            "docs_with_external_pct": 6.77
+          },
+          "2019": {
+            "docs": 182,
+            "words": 157240,
+            "internal_hits": 73,
+            "external_hits": 83,
+            "internal_per_10k": 4.643,
+            "external_per_10k": 5.279,
+            "internal_share_pct": 46.79,
+            "external_share_pct": 53.21,
+            "external_to_internal_ratio": 1.137,
+            "docs_with_internal_pct": 16.48,
+            "docs_with_external_pct": 13.74
+          },
+          "2020": {
+            "docs": 45,
+            "words": 30738,
+            "internal_hits": 25,
+            "external_hits": 0,
+            "internal_per_10k": 8.133,
+            "external_per_10k": 0.0,
+            "internal_share_pct": 100.0,
+            "external_share_pct": 0.0,
+            "external_to_internal_ratio": 0.0,
+            "docs_with_internal_pct": 26.67,
+            "docs_with_external_pct": 0.0
+          },
+          "2021": {
+            "docs": 113,
+            "words": 82974,
+            "internal_hits": 68,
+            "external_hits": 14,
+            "internal_per_10k": 8.195,
+            "external_per_10k": 1.687,
+            "internal_share_pct": 82.93,
+            "external_share_pct": 17.07,
+            "external_to_internal_ratio": 0.206,
+            "docs_with_internal_pct": 22.12,
+            "docs_with_external_pct": 7.08
+          },
+          "2022": {
+            "docs": 181,
+            "words": 101979,
+            "internal_hits": 44,
+            "external_hits": 7,
+            "internal_per_10k": 4.315,
+            "external_per_10k": 0.686,
+            "internal_share_pct": 86.27,
+            "external_share_pct": 13.73,
+            "external_to_internal_ratio": 0.159,
+            "docs_with_internal_pct": 12.15,
+            "docs_with_external_pct": 2.76
+          },
+          "2023": {
+            "docs": 144,
+            "words": 108004,
+            "internal_hits": 104,
+            "external_hits": 3,
+            "internal_per_10k": 9.629,
+            "external_per_10k": 0.278,
+            "internal_share_pct": 97.2,
+            "external_share_pct": 2.8,
+            "external_to_internal_ratio": 0.029,
+            "docs_with_internal_pct": 20.83,
+            "docs_with_external_pct": 2.08
+          },
+          "2024": {
+            "docs": 102,
+            "words": 99883,
+            "internal_hits": 108,
+            "external_hits": 11,
+            "internal_per_10k": 10.813,
+            "external_per_10k": 1.101,
+            "internal_share_pct": 90.76,
+            "external_share_pct": 9.24,
+            "external_to_internal_ratio": 0.102,
+            "docs_with_internal_pct": 35.29,
+            "docs_with_external_pct": 5.88
+          },
+          "2025": {
+            "docs": 346,
+            "words": 2049641,
+            "internal_hits": 797,
+            "external_hits": 197,
+            "internal_per_10k": 3.888,
+            "external_per_10k": 0.961,
+            "internal_share_pct": 80.18,
+            "external_share_pct": 19.82,
+            "external_to_internal_ratio": 0.247,
+            "docs_with_internal_pct": 42.49,
+            "docs_with_external_pct": 26.59
+          },
+          "2026": {
+            "docs": 355,
+            "words": 2402361,
+            "internal_hits": 916,
+            "external_hits": 226,
+            "internal_per_10k": 3.813,
+            "external_per_10k": 0.941,
+            "internal_share_pct": 80.21,
+            "external_share_pct": 19.79,
+            "external_to_internal_ratio": 0.247,
+            "docs_with_internal_pct": 53.24,
+            "docs_with_external_pct": 28.73
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": -0.2606,
+            "p_value": 0.46708905438634013,
+            "n": 10
+          },
+          "external_per_10k_vs_year": {
+            "rho": -0.0424,
+            "p_value": 0.9073638178128159,
+            "n": 10
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0061,
+            "p_value": 0.9867429111949892,
+            "n": 10
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.1556,
+            "p_value": 1.5669017878557456e-10,
+            "n": 1674
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.2315,
+            "p_value": 8.259935430265961e-22,
+            "n": 1674
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.1571,
+            "p_value": 3.452403872279437e-05,
+            "n": 689
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 139657,
+            "internal_terms_per_10k": {
+              "doctrine": 1.79,
+              "precedent": 0.788,
+              "ratio decidendi": 0.0,
+              "overruled": 0.716,
+              "distinguished": 0.644,
+              "harmonious construction": 0.0,
+              "basic structure": 1.002,
+              "proportionality": 2.864,
+              "ultra vires": 0.215,
+              "statutory interpretation": 0.143,
+              "textualism": 0.0
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 1.002,
+              "master of the roster": 0.072,
+              "sealed cover": 0.143,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.143,
+              "judicial independence": 0.143,
+              "capture": 0.215,
+              "pendency": 0.143
+            }
+          },
+          "2019_2021": {
+            "words": 270952,
+            "internal_terms_per_10k": {
+              "doctrine": 0.812,
+              "precedent": 2.104,
+              "ratio decidendi": 0.074,
+              "overruled": 0.111,
+              "distinguished": 0.332,
+              "harmonious construction": 0.037,
+              "basic structure": 1.919,
+              "proportionality": 0.443,
+              "ultra vires": 0.185,
+              "statutory interpretation": 0.111,
+              "textualism": 0.0
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 1.735,
+              "master of the roster": 0.037,
+              "sealed cover": 0.738,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.0,
+              "judicial independence": 0.812,
+              "capture": 0.037,
+              "pendency": 0.221
+            }
+          },
+          "2022_2026": {
+            "words": 4761868,
+            "internal_terms_per_10k": {
+              "doctrine": 1.632,
+              "precedent": 0.62,
+              "ratio decidendi": 0.109,
+              "overruled": 0.197,
+              "distinguished": 0.342,
+              "harmonious construction": 0.078,
+              "basic structure": 0.244,
+              "proportionality": 0.473,
+              "ultra vires": 0.298,
+              "statutory interpretation": 0.143,
+              "textualism": 0.0
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.036,
+              "master of the roster": 0.008,
+              "sealed cover": 0.092,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.017,
+              "judicial independence": 0.027,
+              "capture": 0.061,
+              "pendency": 0.691
+            }
+          }
+        }
+      },
+      "india_nlu_blog": {
+        "total_docs_2013_2026": 5816,
+        "yearly": {
+          "2013": {
+            "docs": 47,
+            "words": 61901,
+            "internal_hits": 15,
+            "external_hits": 26,
+            "internal_per_10k": 2.423,
+            "external_per_10k": 4.2,
+            "internal_share_pct": 36.59,
+            "external_share_pct": 63.41,
+            "external_to_internal_ratio": 1.733,
+            "docs_with_internal_pct": 17.02,
+            "docs_with_external_pct": 6.38
+          },
+          "2014": {
+            "docs": 46,
+            "words": 62050,
+            "internal_hits": 38,
+            "external_hits": 6,
+            "internal_per_10k": 6.124,
+            "external_per_10k": 0.967,
+            "internal_share_pct": 86.36,
+            "external_share_pct": 13.64,
+            "external_to_internal_ratio": 0.158,
+            "docs_with_internal_pct": 39.13,
+            "docs_with_external_pct": 6.52
+          },
+          "2015": {
+            "docs": 67,
+            "words": 104762,
+            "internal_hits": 53,
+            "external_hits": 31,
+            "internal_per_10k": 5.059,
+            "external_per_10k": 2.959,
+            "internal_share_pct": 63.1,
+            "external_share_pct": 36.9,
+            "external_to_internal_ratio": 0.585,
+            "docs_with_internal_pct": 20.9,
+            "docs_with_external_pct": 10.45
+          },
+          "2016": {
+            "docs": 75,
+            "words": 103225,
+            "internal_hits": 66,
+            "external_hits": 17,
+            "internal_per_10k": 6.394,
+            "external_per_10k": 1.647,
+            "internal_share_pct": 79.52,
+            "external_share_pct": 20.48,
+            "external_to_internal_ratio": 0.258,
+            "docs_with_internal_pct": 24.0,
+            "docs_with_external_pct": 6.67
+          },
+          "2017": {
+            "docs": 164,
+            "words": 205562,
+            "internal_hits": 47,
+            "external_hits": 6,
+            "internal_per_10k": 2.286,
+            "external_per_10k": 0.292,
+            "internal_share_pct": 88.68,
+            "external_share_pct": 11.32,
+            "external_to_internal_ratio": 0.128,
+            "docs_with_internal_pct": 14.63,
+            "docs_with_external_pct": 3.66
+          },
+          "2018": {
+            "docs": 339,
+            "words": 534888,
+            "internal_hits": 276,
+            "external_hits": 44,
+            "internal_per_10k": 5.16,
+            "external_per_10k": 0.823,
+            "internal_share_pct": 86.25,
+            "external_share_pct": 13.75,
+            "external_to_internal_ratio": 0.159,
+            "docs_with_internal_pct": 26.25,
+            "docs_with_external_pct": 7.96
+          },
+          "2019": {
+            "docs": 460,
+            "words": 766582,
+            "internal_hits": 381,
+            "external_hits": 155,
+            "internal_per_10k": 4.97,
+            "external_per_10k": 2.022,
+            "internal_share_pct": 71.08,
+            "external_share_pct": 28.92,
+            "external_to_internal_ratio": 0.407,
+            "docs_with_internal_pct": 31.3,
+            "docs_with_external_pct": 9.78
+          },
+          "2020": {
+            "docs": 1267,
+            "words": 2253143,
+            "internal_hits": 1304,
+            "external_hits": 227,
+            "internal_per_10k": 5.787,
+            "external_per_10k": 1.007,
+            "internal_share_pct": 85.17,
+            "external_share_pct": 14.83,
+            "external_to_internal_ratio": 0.174,
+            "docs_with_internal_pct": 33.7,
+            "docs_with_external_pct": 7.02
+          },
+          "2021": {
+            "docs": 719,
+            "words": 1350099,
+            "internal_hits": 730,
+            "external_hits": 236,
+            "internal_per_10k": 5.407,
+            "external_per_10k": 1.748,
+            "internal_share_pct": 75.57,
+            "external_share_pct": 24.43,
+            "external_to_internal_ratio": 0.323,
+            "docs_with_internal_pct": 33.24,
+            "docs_with_external_pct": 9.74
+          },
+          "2022": {
+            "docs": 489,
+            "words": 940927,
+            "internal_hits": 728,
+            "external_hits": 67,
+            "internal_per_10k": 7.737,
+            "external_per_10k": 0.712,
+            "internal_share_pct": 91.57,
+            "external_share_pct": 8.43,
+            "external_to_internal_ratio": 0.092,
+            "docs_with_internal_pct": 36.2,
+            "docs_with_external_pct": 6.95
+          },
+          "2023": {
+            "docs": 497,
+            "words": 996397,
+            "internal_hits": 496,
+            "external_hits": 168,
+            "internal_per_10k": 4.978,
+            "external_per_10k": 1.686,
+            "internal_share_pct": 74.7,
+            "external_share_pct": 25.3,
+            "external_to_internal_ratio": 0.339,
+            "docs_with_internal_pct": 31.39,
+            "docs_with_external_pct": 11.67
+          },
+          "2024": {
+            "docs": 515,
+            "words": 1044559,
+            "internal_hits": 614,
+            "external_hits": 107,
+            "internal_per_10k": 5.878,
+            "external_per_10k": 1.024,
+            "internal_share_pct": 85.16,
+            "external_share_pct": 14.84,
+            "external_to_internal_ratio": 0.174,
+            "docs_with_internal_pct": 34.56,
+            "docs_with_external_pct": 10.1
+          },
+          "2025": {
+            "docs": 605,
+            "words": 1444799,
+            "internal_hits": 930,
+            "external_hits": 219,
+            "internal_per_10k": 6.437,
+            "external_per_10k": 1.516,
+            "internal_share_pct": 80.94,
+            "external_share_pct": 19.06,
+            "external_to_internal_ratio": 0.235,
+            "docs_with_internal_pct": 44.46,
+            "docs_with_external_pct": 15.04
+          },
+          "2026": {
+            "docs": 526,
+            "words": 1220874,
+            "internal_hits": 942,
+            "external_hits": 202,
+            "internal_per_10k": 7.716,
+            "external_per_10k": 1.655,
+            "internal_share_pct": 82.34,
+            "external_share_pct": 17.66,
+            "external_to_internal_ratio": 0.214,
+            "docs_with_internal_pct": 48.48,
+            "docs_with_external_pct": 16.73
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.4945,
+            "p_value": 0.07224967403413254,
+            "n": 14
+          },
+          "external_per_10k_vs_year": {
+            "rho": -0.1297,
+            "p_value": 0.6586192763211781,
+            "n": 14
+          },
+          "external_share_pct_vs_year": {
+            "rho": -0.1736,
+            "p_value": 0.5527669411422413,
+            "n": 14
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.1127,
+            "p_value": 6.530885102047754e-18,
+            "n": 5816
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.0855,
+            "p_value": 6.444230500574463e-11,
+            "n": 5816
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0494,
+            "p_value": 0.016164909356581093,
+            "n": 2367
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 1072388,
+            "internal_terms_per_10k": {
+              "doctrine": 1.996,
+              "precedent": 0.662,
+              "ratio decidendi": 0.047,
+              "overruled": 0.186,
+              "distinguished": 0.27,
+              "harmonious construction": 0.037,
+              "basic structure": 0.643,
+              "proportionality": 0.559,
+              "ultra vires": 0.214,
+              "statutory interpretation": 0.0,
+              "textualism": 0.0
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.55,
+              "master of the roster": 0.037,
+              "sealed cover": 0.0,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.168,
+              "judicial independence": 0.103,
+              "capture": 0.168,
+              "pendency": 0.186
+            }
+          },
+          "2019_2021": {
+            "words": 4369824,
+            "internal_terms_per_10k": {
+              "doctrine": 2.584,
+              "precedent": 0.812,
+              "ratio decidendi": 0.018,
+              "overruled": 0.19,
+              "distinguished": 0.149,
+              "harmonious construction": 0.062,
+              "basic structure": 0.419,
+              "proportionality": 1.041,
+              "ultra vires": 0.162,
+              "statutory interpretation": 0.087,
+              "textualism": 0.002
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.021,
+              "executive court": 0.0,
+              "collegium": 0.531,
+              "master of the roster": 0.018,
+              "sealed cover": 0.03,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.005,
+              "majoritarian": 0.22,
+              "judicial independence": 0.14,
+              "capture": 0.188,
+              "pendency": 0.263
+            }
+          },
+          "2022_2026": {
+            "words": 5647556,
+            "internal_terms_per_10k": {
+              "doctrine": 3.062,
+              "precedent": 1.045,
+              "ratio decidendi": 0.041,
+              "overruled": 0.151,
+              "distinguished": 0.289,
+              "harmonious construction": 0.066,
+              "basic structure": 0.397,
+              "proportionality": 1.252,
+              "ultra vires": 0.108,
+              "statutory interpretation": 0.085,
+              "textualism": 0.076
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.002,
+              "executive court": 0.002,
+              "collegium": 0.455,
+              "master of the roster": 0.016,
+              "sealed cover": 0.005,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.009,
+              "majoritarian": 0.159,
+              "judicial independence": 0.129,
+              "capture": 0.377,
+              "pendency": 0.197
+            }
+          }
+        }
+      },
+      "india_flagship": {
+        "total_docs_2013_2026": 713,
+        "yearly": {
+          "2017": {
+            "docs": 1,
+            "words": 104055,
+            "internal_hits": 27,
+            "external_hits": 11,
+            "internal_per_10k": 2.595,
+            "external_per_10k": 1.057,
+            "internal_share_pct": 71.05,
+            "external_share_pct": 28.95,
+            "external_to_internal_ratio": 0.407,
+            "docs_with_internal_pct": 100.0,
+            "docs_with_external_pct": 100.0
+          },
+          "2018": {
+            "docs": 12,
+            "words": 260079,
+            "internal_hits": 57,
+            "external_hits": 6,
+            "internal_per_10k": 2.192,
+            "external_per_10k": 0.231,
+            "internal_share_pct": 90.48,
+            "external_share_pct": 9.52,
+            "external_to_internal_ratio": 0.105,
+            "docs_with_internal_pct": 50.0,
+            "docs_with_external_pct": 33.33
+          },
+          "2019": {
+            "docs": 24,
+            "words": 250553,
+            "internal_hits": 23,
+            "external_hits": 7,
+            "internal_per_10k": 0.918,
+            "external_per_10k": 0.279,
+            "internal_share_pct": 76.67,
+            "external_share_pct": 23.33,
+            "external_to_internal_ratio": 0.304,
+            "docs_with_internal_pct": 37.5,
+            "docs_with_external_pct": 16.67
+          },
+          "2020": {
+            "docs": 48,
+            "words": 328758,
+            "internal_hits": 86,
+            "external_hits": 63,
+            "internal_per_10k": 2.616,
+            "external_per_10k": 1.916,
+            "internal_share_pct": 57.72,
+            "external_share_pct": 42.28,
+            "external_to_internal_ratio": 0.733,
+            "docs_with_internal_pct": 37.5,
+            "docs_with_external_pct": 16.67
+          },
+          "2021": {
+            "docs": 68,
+            "words": 482534,
+            "internal_hits": 162,
+            "external_hits": 21,
+            "internal_per_10k": 3.357,
+            "external_per_10k": 0.435,
+            "internal_share_pct": 88.52,
+            "external_share_pct": 11.48,
+            "external_to_internal_ratio": 0.13,
+            "docs_with_internal_pct": 36.76,
+            "docs_with_external_pct": 13.24
+          },
+          "2022": {
+            "docs": 56,
+            "words": 395743,
+            "internal_hits": 79,
+            "external_hits": 19,
+            "internal_per_10k": 1.996,
+            "external_per_10k": 0.48,
+            "internal_share_pct": 80.61,
+            "external_share_pct": 19.39,
+            "external_to_internal_ratio": 0.241,
+            "docs_with_internal_pct": 33.93,
+            "docs_with_external_pct": 14.29
+          },
+          "2023": {
+            "docs": 114,
+            "words": 1485200,
+            "internal_hits": 794,
+            "external_hits": 220,
+            "internal_per_10k": 5.346,
+            "external_per_10k": 1.481,
+            "internal_share_pct": 78.3,
+            "external_share_pct": 21.7,
+            "external_to_internal_ratio": 0.277,
+            "docs_with_internal_pct": 54.39,
+            "docs_with_external_pct": 24.56
+          },
+          "2024": {
+            "docs": 110,
+            "words": 930954,
+            "internal_hits": 379,
+            "external_hits": 75,
+            "internal_per_10k": 4.071,
+            "external_per_10k": 0.806,
+            "internal_share_pct": 83.48,
+            "external_share_pct": 16.52,
+            "external_to_internal_ratio": 0.198,
+            "docs_with_internal_pct": 48.18,
+            "docs_with_external_pct": 16.36
+          },
+          "2025": {
+            "docs": 132,
+            "words": 1347270,
+            "internal_hits": 452,
+            "external_hits": 407,
+            "internal_per_10k": 3.355,
+            "external_per_10k": 3.021,
+            "internal_share_pct": 52.62,
+            "external_share_pct": 47.38,
+            "external_to_internal_ratio": 0.9,
+            "docs_with_internal_pct": 52.27,
+            "docs_with_external_pct": 28.03
+          },
+          "2026": {
+            "docs": 148,
+            "words": 1823062,
+            "internal_hits": 799,
+            "external_hits": 329,
+            "internal_per_10k": 4.383,
+            "external_per_10k": 1.805,
+            "internal_share_pct": 70.83,
+            "external_share_pct": 29.17,
+            "external_to_internal_ratio": 0.412,
+            "docs_with_internal_pct": 66.89,
+            "docs_with_external_pct": 35.81
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.6833,
+            "p_value": 0.04244227208707231,
+            "n": 9
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.7,
+            "p_value": 0.03576957497026173,
+            "n": 9
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.4333,
+            "p_value": 0.24395243588005172,
+            "n": 9
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.1928,
+            "p_value": 2.1425934988712557e-07,
+            "n": 713
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.1508,
+            "p_value": 5.297963165829008e-05,
+            "n": 713
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0721,
+            "p_value": 0.1424103284007993,
+            "n": 415
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 364134,
+            "internal_terms_per_10k": {
+              "doctrine": 0.824,
+              "precedent": 0.165,
+              "ratio decidendi": 0.11,
+              "overruled": 0.11,
+              "distinguished": 0.357,
+              "harmonious construction": 0.0,
+              "basic structure": 0.165,
+              "proportionality": 0.467,
+              "ultra vires": 0.027,
+              "statutory interpretation": 0.055,
+              "textualism": 0.027
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.0,
+              "master of the roster": 0.0,
+              "sealed cover": 0.0,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.055,
+              "judicial independence": 0.055,
+              "capture": 0.247,
+              "pendency": 0.11
+            }
+          },
+          "2019_2021": {
+            "words": 1061845,
+            "internal_terms_per_10k": {
+              "doctrine": 1.601,
+              "precedent": 0.405,
+              "ratio decidendi": 0.0,
+              "overruled": 0.0,
+              "distinguished": 0.122,
+              "harmonious construction": 0.085,
+              "basic structure": 0.038,
+              "proportionality": 0.057,
+              "ultra vires": 0.047,
+              "statutory interpretation": 0.198,
+              "textualism": 0.0
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.499,
+              "master of the roster": 0.0,
+              "sealed cover": 0.0,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.0,
+              "judicial independence": 0.075,
+              "capture": 0.132,
+              "pendency": 0.151
+            }
+          },
+          "2022_2026": {
+            "words": 5982229,
+            "internal_terms_per_10k": {
+              "doctrine": 2.11,
+              "precedent": 0.453,
+              "ratio decidendi": 0.022,
+              "overruled": 0.062,
+              "distinguished": 0.338,
+              "harmonious construction": 0.003,
+              "basic structure": 0.313,
+              "proportionality": 0.756,
+              "ultra vires": 0.064,
+              "statutory interpretation": 0.064,
+              "textualism": 0.002
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.291,
+              "master of the roster": 0.055,
+              "sealed cover": 0.0,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.013,
+              "majoritarian": 0.037,
+              "judicial independence": 0.53,
+              "capture": 0.381,
+              "pendency": 0.448
+            }
+          }
+        }
+      },
+      "indian_const_blogs_pooled": {
+        "total_docs_2013_2026": 3948,
+        "yearly": {
+          "2013": {
+            "docs": 132,
+            "words": 142625,
+            "internal_hits": 296,
+            "external_hits": 72,
+            "internal_per_10k": 20.754,
+            "external_per_10k": 5.048,
+            "internal_share_pct": 80.43,
+            "external_share_pct": 19.57,
+            "external_to_internal_ratio": 0.243,
+            "docs_with_internal_pct": 38.64,
+            "docs_with_external_pct": 9.85
+          },
+          "2014": {
+            "docs": 126,
+            "words": 144567,
+            "internal_hits": 127,
+            "external_hits": 23,
+            "internal_per_10k": 8.785,
+            "external_per_10k": 1.591,
+            "internal_share_pct": 84.67,
+            "external_share_pct": 15.33,
+            "external_to_internal_ratio": 0.181,
+            "docs_with_internal_pct": 38.89,
+            "docs_with_external_pct": 8.73
+          },
+          "2015": {
+            "docs": 162,
+            "words": 217784,
+            "internal_hits": 313,
+            "external_hits": 173,
+            "internal_per_10k": 14.372,
+            "external_per_10k": 7.944,
+            "internal_share_pct": 64.4,
+            "external_share_pct": 35.6,
+            "external_to_internal_ratio": 0.553,
+            "docs_with_internal_pct": 48.15,
+            "docs_with_external_pct": 20.37
+          },
+          "2016": {
+            "docs": 137,
+            "words": 165743,
+            "internal_hits": 231,
+            "external_hits": 16,
+            "internal_per_10k": 13.937,
+            "external_per_10k": 0.965,
+            "internal_share_pct": 93.52,
+            "external_share_pct": 6.48,
+            "external_to_internal_ratio": 0.069,
+            "docs_with_internal_pct": 43.8,
+            "docs_with_external_pct": 3.65
+          },
+          "2017": {
+            "docs": 196,
+            "words": 249907,
+            "internal_hits": 257,
+            "external_hits": 58,
+            "internal_per_10k": 10.284,
+            "external_per_10k": 2.321,
+            "internal_share_pct": 81.59,
+            "external_share_pct": 18.41,
+            "external_to_internal_ratio": 0.226,
+            "docs_with_internal_pct": 40.82,
+            "docs_with_external_pct": 11.22
+          },
+          "2018": {
+            "docs": 265,
+            "words": 347968,
+            "internal_hits": 331,
+            "external_hits": 91,
+            "internal_per_10k": 9.512,
+            "external_per_10k": 2.615,
+            "internal_share_pct": 78.44,
+            "external_share_pct": 21.56,
+            "external_to_internal_ratio": 0.275,
+            "docs_with_internal_pct": 42.26,
+            "docs_with_external_pct": 12.45
+          },
+          "2019": {
+            "docs": 309,
+            "words": 389754,
+            "internal_hits": 459,
+            "external_hits": 212,
+            "internal_per_10k": 11.777,
+            "external_per_10k": 5.439,
+            "internal_share_pct": 68.41,
+            "external_share_pct": 31.59,
+            "external_to_internal_ratio": 0.462,
+            "docs_with_internal_pct": 30.74,
+            "docs_with_external_pct": 18.45
+          },
+          "2020": {
+            "docs": 289,
+            "words": 432325,
+            "internal_hits": 470,
+            "external_hits": 63,
+            "internal_per_10k": 10.871,
+            "external_per_10k": 1.457,
+            "internal_share_pct": 88.18,
+            "external_share_pct": 11.82,
+            "external_to_internal_ratio": 0.134,
+            "docs_with_internal_pct": 42.91,
+            "docs_with_external_pct": 12.46
+          },
+          "2021": {
+            "docs": 322,
+            "words": 435025,
+            "internal_hits": 442,
+            "external_hits": 73,
+            "internal_per_10k": 10.16,
+            "external_per_10k": 1.678,
+            "internal_share_pct": 85.83,
+            "external_share_pct": 14.17,
+            "external_to_internal_ratio": 0.165,
+            "docs_with_internal_pct": 35.71,
+            "docs_with_external_pct": 10.87
+          },
+          "2022": {
+            "docs": 357,
+            "words": 447527,
+            "internal_hits": 805,
+            "external_hits": 70,
+            "internal_per_10k": 17.988,
+            "external_per_10k": 1.564,
+            "internal_share_pct": 92.0,
+            "external_share_pct": 8.0,
+            "external_to_internal_ratio": 0.087,
+            "docs_with_internal_pct": 31.37,
+            "docs_with_external_pct": 8.4
+          },
+          "2023": {
+            "docs": 348,
+            "words": 481377,
+            "internal_hits": 705,
+            "external_hits": 159,
+            "internal_per_10k": 14.645,
+            "external_per_10k": 3.303,
+            "internal_share_pct": 81.6,
+            "external_share_pct": 18.4,
+            "external_to_internal_ratio": 0.226,
+            "docs_with_internal_pct": 39.66,
+            "docs_with_external_pct": 13.51
+          },
+          "2024": {
+            "docs": 294,
+            "words": 462165,
+            "internal_hits": 598,
+            "external_hits": 137,
+            "internal_per_10k": 12.939,
+            "external_per_10k": 2.964,
+            "internal_share_pct": 81.36,
+            "external_share_pct": 18.64,
+            "external_to_internal_ratio": 0.229,
+            "docs_with_internal_pct": 48.64,
+            "docs_with_external_pct": 12.59
+          },
+          "2025": {
+            "docs": 506,
+            "words": 2346260,
+            "internal_hits": 1135,
+            "external_hits": 318,
+            "internal_per_10k": 4.837,
+            "external_per_10k": 1.355,
+            "internal_share_pct": 78.11,
+            "external_share_pct": 21.89,
+            "external_to_internal_ratio": 0.28,
+            "docs_with_internal_pct": 46.05,
+            "docs_with_external_pct": 24.7
+          },
+          "2026": {
+            "docs": 505,
+            "words": 2674934,
+            "internal_hits": 1305,
+            "external_hits": 278,
+            "internal_per_10k": 4.879,
+            "external_per_10k": 1.039,
+            "internal_share_pct": 82.44,
+            "external_share_pct": 17.56,
+            "external_to_internal_ratio": 0.213,
+            "docs_with_internal_pct": 55.05,
+            "docs_with_external_pct": 26.34
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": -0.3187,
+            "p_value": 0.26678496081136144,
+            "n": 14
+          },
+          "external_per_10k_vs_year": {
+            "rho": -0.3495,
+            "p_value": 0.22068999774644735,
+            "n": 14
+          },
+          "external_share_pct_vs_year": {
+            "rho": -0.0857,
+            "p_value": 0.7707850311186758,
+            "n": 14
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.0203,
+            "p_value": 0.2027335794980262,
+            "n": 3948
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.1004,
+            "p_value": 2.5390095953079975e-10,
+            "n": 3948
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.1025,
+            "p_value": 5.12613605100253e-06,
+            "n": 1969
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 1268594,
+            "internal_terms_per_10k": {
+              "doctrine": 3.602,
+              "precedent": 1.6,
+              "ratio decidendi": 0.071,
+              "overruled": 0.504,
+              "distinguished": 0.434,
+              "harmonious construction": 0.071,
+              "basic structure": 3.043,
+              "proportionality": 2.27,
+              "ultra vires": 0.441,
+              "statutory interpretation": 0.118,
+              "textualism": 0.102
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.11,
+              "executive court": 0.0,
+              "collegium": 1.545,
+              "master of the roster": 0.15,
+              "sealed cover": 0.095,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.552,
+              "judicial independence": 0.662,
+              "capture": 0.181,
+              "pendency": 0.118
+            }
+          },
+          "2019_2021": {
+            "words": 1257104,
+            "internal_terms_per_10k": {
+              "doctrine": 2.625,
+              "precedent": 1.838,
+              "ratio decidendi": 0.024,
+              "overruled": 0.302,
+              "distinguished": 0.302,
+              "harmonious construction": 0.056,
+              "basic structure": 2.88,
+              "proportionality": 2.458,
+              "ultra vires": 0.27,
+              "statutory interpretation": 0.119,
+              "textualism": 0.032
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.183,
+              "executive court": 0.103,
+              "collegium": 0.533,
+              "master of the roster": 0.167,
+              "sealed cover": 0.764,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.024,
+              "majoritarian": 0.286,
+              "judicial independence": 0.358,
+              "capture": 0.199,
+              "pendency": 0.151
+            }
+          },
+          "2022_2026": {
+            "words": 6412263,
+            "internal_terms_per_10k": {
+              "doctrine": 2.475,
+              "precedent": 0.951,
+              "ratio decidendi": 0.09,
+              "overruled": 0.217,
+              "distinguished": 0.335,
+              "harmonious construction": 0.08,
+              "basic structure": 0.791,
+              "proportionality": 1.689,
+              "ultra vires": 0.312,
+              "statutory interpretation": 0.143,
+              "textualism": 0.009
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.08,
+              "executive court": 0.042,
+              "collegium": 0.246,
+              "master of the roster": 0.119,
+              "sealed cover": 0.134,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.006,
+              "majoritarian": 0.115,
+              "judicial independence": 0.09,
+              "capture": 0.115,
+              "pendency": 0.552
+            }
+          }
+        }
+      },
+      "indian_const_commentary_pooled": {
+        "total_docs_2013_2026": 9764,
+        "yearly": {
+          "2013": {
+            "docs": 179,
+            "words": 204526,
+            "internal_hits": 311,
+            "external_hits": 98,
+            "internal_per_10k": 15.206,
+            "external_per_10k": 4.792,
+            "internal_share_pct": 76.04,
+            "external_share_pct": 23.96,
+            "external_to_internal_ratio": 0.315,
+            "docs_with_internal_pct": 32.96,
+            "docs_with_external_pct": 8.94
+          },
+          "2014": {
+            "docs": 172,
+            "words": 206617,
+            "internal_hits": 165,
+            "external_hits": 29,
+            "internal_per_10k": 7.986,
+            "external_per_10k": 1.404,
+            "internal_share_pct": 85.05,
+            "external_share_pct": 14.95,
+            "external_to_internal_ratio": 0.176,
+            "docs_with_internal_pct": 38.95,
+            "docs_with_external_pct": 8.14
+          },
+          "2015": {
+            "docs": 229,
+            "words": 322546,
+            "internal_hits": 366,
+            "external_hits": 204,
+            "internal_per_10k": 11.347,
+            "external_per_10k": 6.325,
+            "internal_share_pct": 64.21,
+            "external_share_pct": 35.79,
+            "external_to_internal_ratio": 0.557,
+            "docs_with_internal_pct": 40.17,
+            "docs_with_external_pct": 17.47
+          },
+          "2016": {
+            "docs": 212,
+            "words": 268968,
+            "internal_hits": 297,
+            "external_hits": 33,
+            "internal_per_10k": 11.042,
+            "external_per_10k": 1.227,
+            "internal_share_pct": 90.0,
+            "external_share_pct": 10.0,
+            "external_to_internal_ratio": 0.111,
+            "docs_with_internal_pct": 36.79,
+            "docs_with_external_pct": 4.72
+          },
+          "2017": {
+            "docs": 360,
+            "words": 455469,
+            "internal_hits": 304,
+            "external_hits": 64,
+            "internal_per_10k": 6.674,
+            "external_per_10k": 1.405,
+            "internal_share_pct": 82.61,
+            "external_share_pct": 17.39,
+            "external_to_internal_ratio": 0.211,
+            "docs_with_internal_pct": 28.89,
+            "docs_with_external_pct": 7.78
+          },
+          "2018": {
+            "docs": 604,
+            "words": 882856,
+            "internal_hits": 607,
+            "external_hits": 135,
+            "internal_per_10k": 6.875,
+            "external_per_10k": 1.529,
+            "internal_share_pct": 81.81,
+            "external_share_pct": 18.19,
+            "external_to_internal_ratio": 0.222,
+            "docs_with_internal_pct": 33.28,
+            "docs_with_external_pct": 9.93
+          },
+          "2019": {
+            "docs": 769,
+            "words": 1156336,
+            "internal_hits": 840,
+            "external_hits": 367,
+            "internal_per_10k": 7.264,
+            "external_per_10k": 3.174,
+            "internal_share_pct": 69.59,
+            "external_share_pct": 30.41,
+            "external_to_internal_ratio": 0.437,
+            "docs_with_internal_pct": 31.08,
+            "docs_with_external_pct": 13.26
+          },
+          "2020": {
+            "docs": 1556,
+            "words": 2685468,
+            "internal_hits": 1774,
+            "external_hits": 290,
+            "internal_per_10k": 6.606,
+            "external_per_10k": 1.08,
+            "internal_share_pct": 85.95,
+            "external_share_pct": 14.05,
+            "external_to_internal_ratio": 0.163,
+            "docs_with_internal_pct": 35.41,
+            "docs_with_external_pct": 8.03
+          },
+          "2021": {
+            "docs": 1041,
+            "words": 1785124,
+            "internal_hits": 1172,
+            "external_hits": 309,
+            "internal_per_10k": 6.565,
+            "external_per_10k": 1.731,
+            "internal_share_pct": 79.14,
+            "external_share_pct": 20.86,
+            "external_to_internal_ratio": 0.264,
+            "docs_with_internal_pct": 34.01,
+            "docs_with_external_pct": 10.09
+          },
+          "2022": {
+            "docs": 846,
+            "words": 1388454,
+            "internal_hits": 1533,
+            "external_hits": 137,
+            "internal_per_10k": 11.041,
+            "external_per_10k": 0.987,
+            "internal_share_pct": 91.8,
+            "external_share_pct": 8.2,
+            "external_to_internal_ratio": 0.089,
+            "docs_with_internal_pct": 34.16,
+            "docs_with_external_pct": 7.57
+          },
+          "2023": {
+            "docs": 845,
+            "words": 1477774,
+            "internal_hits": 1201,
+            "external_hits": 327,
+            "internal_per_10k": 8.127,
+            "external_per_10k": 2.213,
+            "internal_share_pct": 78.6,
+            "external_share_pct": 21.4,
+            "external_to_internal_ratio": 0.272,
+            "docs_with_internal_pct": 34.79,
+            "docs_with_external_pct": 12.43
+          },
+          "2024": {
+            "docs": 809,
+            "words": 1506724,
+            "internal_hits": 1212,
+            "external_hits": 244,
+            "internal_per_10k": 8.044,
+            "external_per_10k": 1.619,
+            "internal_share_pct": 83.24,
+            "external_share_pct": 16.76,
+            "external_to_internal_ratio": 0.201,
+            "docs_with_internal_pct": 39.68,
+            "docs_with_external_pct": 11.0
+          },
+          "2025": {
+            "docs": 1111,
+            "words": 3791059,
+            "internal_hits": 2065,
+            "external_hits": 537,
+            "internal_per_10k": 5.447,
+            "external_per_10k": 1.416,
+            "internal_share_pct": 79.36,
+            "external_share_pct": 20.64,
+            "external_to_internal_ratio": 0.26,
+            "docs_with_internal_pct": 45.18,
+            "docs_with_external_pct": 19.44
+          },
+          "2026": {
+            "docs": 1031,
+            "words": 3895808,
+            "internal_hits": 2247,
+            "external_hits": 480,
+            "internal_per_10k": 5.768,
+            "external_per_10k": 1.232,
+            "internal_share_pct": 82.4,
+            "external_share_pct": 17.6,
+            "external_to_internal_ratio": 0.214,
+            "docs_with_internal_pct": 51.7,
+            "docs_with_external_pct": 21.44
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": -0.5824,
+            "p_value": 0.028854655357671767,
+            "n": 14
+          },
+          "external_per_10k_vs_year": {
+            "rho": -0.2484,
+            "p_value": 0.3919195389384575,
+            "n": 14
+          },
+          "external_share_pct_vs_year": {
+            "rho": -0.1253,
+            "p_value": 0.6695823965448445,
+            "n": 14
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.0693,
+            "p_value": 7.107998099103774e-12,
+            "n": 9764
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.09,
+            "p_value": 5.212979105314489e-19,
+            "n": 9764
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0718,
+            "p_value": 2.196434470413329e-06,
+            "n": 4336
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 2340982,
+            "internal_terms_per_10k": {
+              "doctrine": 2.866,
+              "precedent": 1.17,
+              "ratio decidendi": 0.06,
+              "overruled": 0.359,
+              "distinguished": 0.359,
+              "harmonious construction": 0.056,
+              "basic structure": 1.944,
+              "proportionality": 1.487,
+              "ultra vires": 0.337,
+              "statutory interpretation": 0.064,
+              "textualism": 0.056
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.06,
+              "executive court": 0.0,
+              "collegium": 1.089,
+              "master of the roster": 0.098,
+              "sealed cover": 0.051,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.376,
+              "judicial independence": 0.406,
+              "capture": 0.175,
+              "pendency": 0.15
+            }
+          },
+          "2019_2021": {
+            "words": 5626928,
+            "internal_terms_per_10k": {
+              "doctrine": 2.593,
+              "precedent": 1.041,
+              "ratio decidendi": 0.02,
+              "overruled": 0.215,
+              "distinguished": 0.183,
+              "harmonious construction": 0.06,
+              "basic structure": 0.969,
+              "proportionality": 1.358,
+              "ultra vires": 0.187,
+              "statutory interpretation": 0.094,
+              "textualism": 0.009
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.057,
+              "executive court": 0.023,
+              "collegium": 0.531,
+              "master of the roster": 0.052,
+              "sealed cover": 0.194,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.009,
+              "majoritarian": 0.235,
+              "judicial independence": 0.188,
+              "capture": 0.19,
+              "pendency": 0.238
+            }
+          },
+          "2022_2026": {
+            "words": 12059819,
+            "internal_terms_per_10k": {
+              "doctrine": 2.75,
+              "precedent": 0.995,
+              "ratio decidendi": 0.067,
+              "overruled": 0.186,
+              "distinguished": 0.313,
+              "harmonious construction": 0.073,
+              "basic structure": 0.606,
+              "proportionality": 1.484,
+              "ultra vires": 0.216,
+              "statutory interpretation": 0.116,
+              "textualism": 0.041
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.043,
+              "executive court": 0.023,
+              "collegium": 0.344,
+              "master of the roster": 0.07,
+              "sealed cover": 0.074,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.007,
+              "majoritarian": 0.136,
+              "judicial independence": 0.109,
+              "capture": 0.238,
+              "pendency": 0.386
+            }
+          }
+        }
+      },
+      "high_signal_blog": {
+        "total_docs_2013_2026": 14040,
+        "yearly": {
+          "2013": {
+            "docs": 623,
+            "words": 549261,
+            "internal_hits": 348,
+            "external_hits": 84,
+            "internal_per_10k": 6.336,
+            "external_per_10k": 1.529,
+            "internal_share_pct": 80.56,
+            "external_share_pct": 19.44,
+            "external_to_internal_ratio": 0.241,
+            "docs_with_internal_pct": 12.2,
+            "docs_with_external_pct": 3.85
+          },
+          "2014": {
+            "docs": 650,
+            "words": 611041,
+            "internal_hits": 183,
+            "external_hits": 43,
+            "internal_per_10k": 2.995,
+            "external_per_10k": 0.704,
+            "internal_share_pct": 80.97,
+            "external_share_pct": 19.03,
+            "external_to_internal_ratio": 0.235,
+            "docs_with_internal_pct": 12.62,
+            "docs_with_external_pct": 4.46
+          },
+          "2015": {
+            "docs": 512,
+            "words": 616714,
+            "internal_hits": 377,
+            "external_hits": 193,
+            "internal_per_10k": 6.113,
+            "external_per_10k": 3.129,
+            "internal_share_pct": 66.14,
+            "external_share_pct": 33.86,
+            "external_to_internal_ratio": 0.512,
+            "docs_with_internal_pct": 22.07,
+            "docs_with_external_pct": 9.18
+          },
+          "2016": {
+            "docs": 616,
+            "words": 731188,
+            "internal_hits": 362,
+            "external_hits": 68,
+            "internal_per_10k": 4.951,
+            "external_per_10k": 0.93,
+            "internal_share_pct": 84.19,
+            "external_share_pct": 15.81,
+            "external_to_internal_ratio": 0.188,
+            "docs_with_internal_pct": 17.37,
+            "docs_with_external_pct": 4.55
+          },
+          "2017": {
+            "docs": 689,
+            "words": 905255,
+            "internal_hits": 455,
+            "external_hits": 118,
+            "internal_per_10k": 5.026,
+            "external_per_10k": 1.304,
+            "internal_share_pct": 79.41,
+            "external_share_pct": 20.59,
+            "external_to_internal_ratio": 0.259,
+            "docs_with_internal_pct": 23.51,
+            "docs_with_external_pct": 7.55
+          },
+          "2018": {
+            "docs": 803,
+            "words": 1101028,
+            "internal_hits": 588,
+            "external_hits": 132,
+            "internal_per_10k": 5.34,
+            "external_per_10k": 1.199,
+            "internal_share_pct": 81.67,
+            "external_share_pct": 18.33,
+            "external_to_internal_ratio": 0.224,
+            "docs_with_internal_pct": 27.9,
+            "docs_with_external_pct": 7.6
+          },
+          "2019": {
+            "docs": 945,
+            "words": 1131912,
+            "internal_hits": 623,
+            "external_hits": 240,
+            "internal_per_10k": 5.504,
+            "external_per_10k": 2.12,
+            "internal_share_pct": 72.19,
+            "external_share_pct": 27.81,
+            "external_to_internal_ratio": 0.385,
+            "docs_with_internal_pct": 17.46,
+            "docs_with_external_pct": 8.47
+          },
+          "2020": {
+            "docs": 1297,
+            "words": 2203806,
+            "internal_hits": 1160,
+            "external_hits": 166,
+            "internal_per_10k": 5.264,
+            "external_per_10k": 0.753,
+            "internal_share_pct": 87.48,
+            "external_share_pct": 12.52,
+            "external_to_internal_ratio": 0.143,
+            "docs_with_internal_pct": 27.06,
+            "docs_with_external_pct": 8.1
+          },
+          "2021": {
+            "docs": 1261,
+            "words": 2167158,
+            "internal_hits": 1171,
+            "external_hits": 233,
+            "internal_per_10k": 5.403,
+            "external_per_10k": 1.075,
+            "internal_share_pct": 83.4,
+            "external_share_pct": 16.6,
+            "external_to_internal_ratio": 0.199,
+            "docs_with_internal_pct": 28.95,
+            "docs_with_external_pct": 8.64
+          },
+          "2022": {
+            "docs": 1182,
+            "words": 2056225,
+            "internal_hits": 1642,
+            "external_hits": 366,
+            "internal_per_10k": 7.986,
+            "external_per_10k": 1.78,
+            "internal_share_pct": 81.77,
+            "external_share_pct": 18.23,
+            "external_to_internal_ratio": 0.223,
+            "docs_with_internal_pct": 27.33,
+            "docs_with_external_pct": 8.8
+          },
+          "2023": {
+            "docs": 1143,
+            "words": 2385907,
+            "internal_hits": 1703,
+            "external_hits": 389,
+            "internal_per_10k": 7.138,
+            "external_per_10k": 1.63,
+            "internal_share_pct": 81.41,
+            "external_share_pct": 18.59,
+            "external_to_internal_ratio": 0.228,
+            "docs_with_internal_pct": 32.55,
+            "docs_with_external_pct": 13.47
+          },
+          "2024": {
+            "docs": 1110,
+            "words": 2248160,
+            "internal_hits": 1335,
+            "external_hits": 381,
+            "internal_per_10k": 5.938,
+            "external_per_10k": 1.695,
+            "internal_share_pct": 77.8,
+            "external_share_pct": 22.2,
+            "external_to_internal_ratio": 0.285,
+            "docs_with_internal_pct": 34.32,
+            "docs_with_external_pct": 11.62
+          },
+          "2025": {
+            "docs": 1602,
+            "words": 4774153,
+            "internal_hits": 2265,
+            "external_hits": 592,
+            "internal_per_10k": 4.744,
+            "external_per_10k": 1.24,
+            "internal_share_pct": 79.28,
+            "external_share_pct": 20.72,
+            "external_to_internal_ratio": 0.261,
+            "docs_with_internal_pct": 37.58,
+            "docs_with_external_pct": 15.92
+          },
+          "2026": {
+            "docs": 1607,
+            "words": 4918703,
+            "internal_hits": 2439,
+            "external_hits": 725,
+            "internal_per_10k": 4.959,
+            "external_per_10k": 1.474,
+            "internal_share_pct": 77.09,
+            "external_share_pct": 22.91,
+            "external_to_internal_ratio": 0.297,
+            "docs_with_internal_pct": 40.51,
+            "docs_with_external_pct": 19.23
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.0286,
+            "p_value": 0.9227613765698747,
+            "n": 14
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.1648,
+            "p_value": 0.5733464050131384,
+            "n": 14
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0945,
+            "p_value": 0.7479382611415479,
+            "n": 14
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.1526,
+            "p_value": 6.163597063955733e-74,
+            "n": 14040
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.1291,
+            "p_value": 3.165631250956335e-53,
+            "n": 14040
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0697,
+            "p_value": 1.3323999808995427e-06,
+            "n": 4801
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 4514487,
+            "internal_terms_per_10k": {
+              "doctrine": 1.737,
+              "precedent": 0.78,
+              "ratio decidendi": 0.024,
+              "overruled": 0.228,
+              "distinguished": 0.275,
+              "harmonious construction": 0.035,
+              "basic structure": 0.906,
+              "proportionality": 0.793,
+              "ultra vires": 0.23,
+              "statutory interpretation": 0.086,
+              "textualism": 0.029
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.031,
+              "executive court": 0.0,
+              "collegium": 0.505,
+              "master of the roster": 0.042,
+              "sealed cover": 0.027,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.0,
+              "majoritarian": 0.166,
+              "judicial independence": 0.206,
+              "capture": 0.217,
+              "pendency": 0.219
+            }
+          },
+          "2019_2021": {
+            "words": 5502876,
+            "internal_terms_per_10k": {
+              "doctrine": 1.781,
+              "precedent": 0.994,
+              "ratio decidendi": 0.082,
+              "overruled": 0.293,
+              "distinguished": 0.265,
+              "harmonious construction": 0.033,
+              "basic structure": 0.776,
+              "proportionality": 0.787,
+              "ultra vires": 0.251,
+              "statutory interpretation": 0.1,
+              "textualism": 0.007
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.042,
+              "executive court": 0.029,
+              "collegium": 0.171,
+              "master of the roster": 0.038,
+              "sealed cover": 0.185,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.005,
+              "majoritarian": 0.075,
+              "judicial independence": 0.111,
+              "capture": 0.131,
+              "pendency": 0.374
+            }
+          },
+          "2022_2026": {
+            "words": 16383148,
+            "internal_terms_per_10k": {
+              "doctrine": 2.424,
+              "precedent": 0.878,
+              "ratio decidendi": 0.057,
+              "overruled": 0.235,
+              "distinguished": 0.335,
+              "harmonious construction": 0.052,
+              "basic structure": 0.408,
+              "proportionality": 0.92,
+              "ultra vires": 0.28,
+              "statutory interpretation": 0.132,
+              "textualism": 0.007
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.031,
+              "executive court": 0.016,
+              "collegium": 0.35,
+              "master of the roster": 0.056,
+              "sealed cover": 0.096,
+              "institutional deference": 0.001,
+              "democratic backsliding": 0.002,
+              "majoritarian": 0.056,
+              "judicial independence": 0.085,
+              "capture": 0.14,
+              "pendency": 0.664
+            }
+          }
+        }
+      },
+      "uk_comparative_blog": {
+        "total_docs_2013_2026": 17046,
+        "yearly": {
+          "2013": {
+            "docs": 736,
+            "words": 905316,
+            "internal_hits": 454,
+            "external_hits": 83,
+            "internal_per_10k": 5.015,
+            "external_per_10k": 0.917,
+            "internal_share_pct": 84.54,
+            "external_share_pct": 15.46,
+            "external_to_internal_ratio": 0.183,
+            "docs_with_internal_pct": 20.24,
+            "docs_with_external_pct": 6.25
+          },
+          "2014": {
+            "docs": 916,
+            "words": 1198061,
+            "internal_hits": 457,
+            "external_hits": 156,
+            "internal_per_10k": 3.814,
+            "external_per_10k": 1.302,
+            "internal_share_pct": 74.55,
+            "external_share_pct": 25.45,
+            "external_to_internal_ratio": 0.341,
+            "docs_with_internal_pct": 19.54,
+            "docs_with_external_pct": 7.21
+          },
+          "2015": {
+            "docs": 898,
+            "words": 1105160,
+            "internal_hits": 573,
+            "external_hits": 105,
+            "internal_per_10k": 5.185,
+            "external_per_10k": 0.95,
+            "internal_share_pct": 84.51,
+            "external_share_pct": 15.49,
+            "external_to_internal_ratio": 0.183,
+            "docs_with_internal_pct": 22.05,
+            "docs_with_external_pct": 6.01
+          },
+          "2016": {
+            "docs": 896,
+            "words": 1300504,
+            "internal_hits": 539,
+            "external_hits": 177,
+            "internal_per_10k": 4.145,
+            "external_per_10k": 1.361,
+            "internal_share_pct": 75.28,
+            "external_share_pct": 24.72,
+            "external_to_internal_ratio": 0.328,
+            "docs_with_internal_pct": 24.78,
+            "docs_with_external_pct": 8.93
+          },
+          "2017": {
+            "docs": 1122,
+            "words": 1679813,
+            "internal_hits": 726,
+            "external_hits": 444,
+            "internal_per_10k": 4.322,
+            "external_per_10k": 2.643,
+            "internal_share_pct": 62.05,
+            "external_share_pct": 37.95,
+            "external_to_internal_ratio": 0.612,
+            "docs_with_internal_pct": 27.09,
+            "docs_with_external_pct": 13.55
+          },
+          "2018": {
+            "docs": 1120,
+            "words": 1557470,
+            "internal_hits": 623,
+            "external_hits": 400,
+            "internal_per_10k": 4.0,
+            "external_per_10k": 2.568,
+            "internal_share_pct": 60.9,
+            "external_share_pct": 39.1,
+            "external_to_internal_ratio": 0.642,
+            "docs_with_internal_pct": 24.38,
+            "docs_with_external_pct": 12.95
+          },
+          "2019": {
+            "docs": 1130,
+            "words": 1681555,
+            "internal_hits": 624,
+            "external_hits": 380,
+            "internal_per_10k": 3.711,
+            "external_per_10k": 2.26,
+            "internal_share_pct": 62.15,
+            "external_share_pct": 37.85,
+            "external_to_internal_ratio": 0.609,
+            "docs_with_internal_pct": 24.69,
+            "docs_with_external_pct": 13.19
+          },
+          "2020": {
+            "docs": 1624,
+            "words": 2737477,
+            "internal_hits": 1185,
+            "external_hits": 389,
+            "internal_per_10k": 4.329,
+            "external_per_10k": 1.421,
+            "internal_share_pct": 75.29,
+            "external_share_pct": 24.71,
+            "external_to_internal_ratio": 0.328,
+            "docs_with_internal_pct": 26.29,
+            "docs_with_external_pct": 11.64
+          },
+          "2021": {
+            "docs": 1432,
+            "words": 2405949,
+            "internal_hits": 1132,
+            "external_hits": 394,
+            "internal_per_10k": 4.705,
+            "external_per_10k": 1.638,
+            "internal_share_pct": 74.18,
+            "external_share_pct": 25.82,
+            "external_to_internal_ratio": 0.348,
+            "docs_with_internal_pct": 26.26,
+            "docs_with_external_pct": 13.06
+          },
+          "2022": {
+            "docs": 1474,
+            "words": 2571564,
+            "internal_hits": 722,
+            "external_hits": 306,
+            "internal_per_10k": 2.808,
+            "external_per_10k": 1.19,
+            "internal_share_pct": 70.23,
+            "external_share_pct": 29.77,
+            "external_to_internal_ratio": 0.424,
+            "docs_with_internal_pct": 22.39,
+            "docs_with_external_pct": 11.53
+          },
+          "2023": {
+            "docs": 1211,
+            "words": 2157916,
+            "internal_hits": 830,
+            "external_hits": 339,
+            "internal_per_10k": 3.846,
+            "external_per_10k": 1.571,
+            "internal_share_pct": 71.0,
+            "external_share_pct": 29.0,
+            "external_to_internal_ratio": 0.408,
+            "docs_with_internal_pct": 23.37,
+            "docs_with_external_pct": 12.96
+          },
+          "2024": {
+            "docs": 1470,
+            "words": 2729673,
+            "internal_hits": 862,
+            "external_hits": 313,
+            "internal_per_10k": 3.158,
+            "external_per_10k": 1.147,
+            "internal_share_pct": 73.36,
+            "external_share_pct": 26.64,
+            "external_to_internal_ratio": 0.363,
+            "docs_with_internal_pct": 24.76,
+            "docs_with_external_pct": 10.0
+          },
+          "2025": {
+            "docs": 1461,
+            "words": 2706379,
+            "internal_hits": 1130,
+            "external_hits": 498,
+            "internal_per_10k": 4.175,
+            "external_per_10k": 1.84,
+            "internal_share_pct": 69.41,
+            "external_share_pct": 30.59,
+            "external_to_internal_ratio": 0.441,
+            "docs_with_internal_pct": 28.88,
+            "docs_with_external_pct": 16.77
+          },
+          "2026": {
+            "docs": 1556,
+            "words": 2938668,
+            "internal_hits": 1298,
+            "external_hits": 635,
+            "internal_per_10k": 4.417,
+            "external_per_10k": 2.161,
+            "internal_share_pct": 67.15,
+            "external_share_pct": 32.85,
+            "external_to_internal_ratio": 0.489,
+            "docs_with_internal_pct": 29.31,
+            "docs_with_external_pct": 17.93
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": -0.2615,
+            "p_value": 0.3664111370667423,
+            "n": 14
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.3099,
+            "p_value": 0.2809332808692584,
+            "n": 14
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.4505,
+            "p_value": 0.10593278527264065,
+            "n": 14
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.0312,
+            "p_value": 4.702899476179479e-05,
+            "n": 17046
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.074,
+            "p_value": 4.121425682198879e-22,
+            "n": 17046
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0762,
+            "p_value": 1.1584084790932003e-08,
+            "n": 5600
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 7746324,
+            "internal_terms_per_10k": {
+              "doctrine": 1.776,
+              "precedent": 0.664,
+              "ratio decidendi": 0.003,
+              "overruled": 0.084,
+              "distinguished": 0.275,
+              "harmonious construction": 0.0,
+              "basic structure": 0.217,
+              "proportionality": 1.033,
+              "ultra vires": 0.188,
+              "statutory interpretation": 0.105,
+              "textualism": 0.009
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.094,
+              "master of the roster": 0.003,
+              "sealed cover": 0.001,
+              "institutional deference": 0.003,
+              "democratic backsliding": 0.054,
+              "majoritarian": 0.352,
+              "judicial independence": 0.691,
+              "capture": 0.562,
+              "pendency": 0.003
+            }
+          },
+          "2019_2021": {
+            "words": 6824981,
+            "internal_terms_per_10k": {
+              "doctrine": 1.177,
+              "precedent": 0.527,
+              "ratio decidendi": 0.009,
+              "overruled": 0.05,
+              "distinguished": 0.193,
+              "harmonious construction": 0.0,
+              "basic structure": 0.277,
+              "proportionality": 1.411,
+              "ultra vires": 0.574,
+              "statutory interpretation": 0.078,
+              "textualism": 0.013
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.003,
+              "collegium": 0.013,
+              "master of the roster": 0.0,
+              "sealed cover": 0.003,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.135,
+              "majoritarian": 0.196,
+              "judicial independence": 0.988,
+              "capture": 0.365,
+              "pendency": 0.001
+            }
+          },
+          "2022_2026": {
+            "words": 13104200,
+            "internal_terms_per_10k": {
+              "doctrine": 1.347,
+              "precedent": 0.601,
+              "ratio decidendi": 0.012,
+              "overruled": 0.065,
+              "distinguished": 0.172,
+              "harmonious construction": 0.001,
+              "basic structure": 0.189,
+              "proportionality": 1.06,
+              "ultra vires": 0.151,
+              "statutory interpretation": 0.082,
+              "textualism": 0.015
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.001,
+              "collegium": 0.034,
+              "master of the roster": 0.001,
+              "sealed cover": 0.001,
+              "institutional deference": 0.001,
+              "democratic backsliding": 0.251,
+              "majoritarian": 0.164,
+              "judicial independence": 0.636,
+              "capture": 0.502,
+              "pendency": 0.005
+            }
+          }
+        }
+      },
+      "us_control_blog": {
+        "total_docs_2013_2026": 24866,
+        "yearly": {
+          "2013": {
+            "docs": 960,
+            "words": 1057071,
+            "internal_hits": 422,
+            "external_hits": 173,
+            "internal_per_10k": 3.992,
+            "external_per_10k": 1.637,
+            "internal_share_pct": 70.92,
+            "external_share_pct": 29.08,
+            "external_to_internal_ratio": 0.41,
+            "docs_with_internal_pct": 22.29,
+            "docs_with_external_pct": 7.81
+          },
+          "2014": {
+            "docs": 1668,
+            "words": 2033505,
+            "internal_hits": 866,
+            "external_hits": 177,
+            "internal_per_10k": 4.259,
+            "external_per_10k": 0.87,
+            "internal_share_pct": 83.03,
+            "external_share_pct": 16.97,
+            "external_to_internal_ratio": 0.204,
+            "docs_with_internal_pct": 22.06,
+            "docs_with_external_pct": 7.25
+          },
+          "2015": {
+            "docs": 1649,
+            "words": 1908401,
+            "internal_hits": 1056,
+            "external_hits": 144,
+            "internal_per_10k": 5.533,
+            "external_per_10k": 0.755,
+            "internal_share_pct": 88.0,
+            "external_share_pct": 12.0,
+            "external_to_internal_ratio": 0.136,
+            "docs_with_internal_pct": 23.53,
+            "docs_with_external_pct": 5.82
+          },
+          "2016": {
+            "docs": 1703,
+            "words": 2196839,
+            "internal_hits": 1265,
+            "external_hits": 159,
+            "internal_per_10k": 5.758,
+            "external_per_10k": 0.724,
+            "internal_share_pct": 88.83,
+            "external_share_pct": 11.17,
+            "external_to_internal_ratio": 0.126,
+            "docs_with_internal_pct": 25.13,
+            "docs_with_external_pct": 5.99
+          },
+          "2017": {
+            "docs": 2103,
+            "words": 3063680,
+            "internal_hits": 1002,
+            "external_hits": 206,
+            "internal_per_10k": 3.271,
+            "external_per_10k": 0.672,
+            "internal_share_pct": 82.95,
+            "external_share_pct": 17.05,
+            "external_to_internal_ratio": 0.206,
+            "docs_with_internal_pct": 20.97,
+            "docs_with_external_pct": 5.99
+          },
+          "2018": {
+            "docs": 1855,
+            "words": 3022769,
+            "internal_hits": 1319,
+            "external_hits": 171,
+            "internal_per_10k": 4.364,
+            "external_per_10k": 0.566,
+            "internal_share_pct": 88.52,
+            "external_share_pct": 11.48,
+            "external_to_internal_ratio": 0.13,
+            "docs_with_internal_pct": 25.5,
+            "docs_with_external_pct": 6.47
+          },
+          "2019": {
+            "docs": 1862,
+            "words": 3094959,
+            "internal_hits": 1555,
+            "external_hits": 195,
+            "internal_per_10k": 5.024,
+            "external_per_10k": 0.63,
+            "internal_share_pct": 88.86,
+            "external_share_pct": 11.14,
+            "external_to_internal_ratio": 0.125,
+            "docs_with_internal_pct": 28.84,
+            "docs_with_external_pct": 7.41
+          },
+          "2020": {
+            "docs": 2333,
+            "words": 4059429,
+            "internal_hits": 1618,
+            "external_hits": 214,
+            "internal_per_10k": 3.986,
+            "external_per_10k": 0.527,
+            "internal_share_pct": 88.32,
+            "external_share_pct": 11.68,
+            "external_to_internal_ratio": 0.132,
+            "docs_with_internal_pct": 27.35,
+            "docs_with_external_pct": 6.94
+          },
+          "2021": {
+            "docs": 1860,
+            "words": 3500779,
+            "internal_hits": 1147,
+            "external_hits": 231,
+            "internal_per_10k": 3.276,
+            "external_per_10k": 0.66,
+            "internal_share_pct": 83.24,
+            "external_share_pct": 16.76,
+            "external_to_internal_ratio": 0.201,
+            "docs_with_internal_pct": 25.0,
+            "docs_with_external_pct": 8.28
+          },
+          "2022": {
+            "docs": 1791,
+            "words": 3200858,
+            "internal_hits": 1412,
+            "external_hits": 265,
+            "internal_per_10k": 4.411,
+            "external_per_10k": 0.828,
+            "internal_share_pct": 84.2,
+            "external_share_pct": 15.8,
+            "external_to_internal_ratio": 0.188,
+            "docs_with_internal_pct": 28.36,
+            "docs_with_external_pct": 10.33
+          },
+          "2023": {
+            "docs": 1718,
+            "words": 2943746,
+            "internal_hits": 1691,
+            "external_hits": 257,
+            "internal_per_10k": 5.744,
+            "external_per_10k": 0.873,
+            "internal_share_pct": 86.81,
+            "external_share_pct": 13.19,
+            "external_to_internal_ratio": 0.152,
+            "docs_with_internal_pct": 27.3,
+            "docs_with_external_pct": 8.09
+          },
+          "2024": {
+            "docs": 1777,
+            "words": 3247261,
+            "internal_hits": 1552,
+            "external_hits": 195,
+            "internal_per_10k": 4.779,
+            "external_per_10k": 0.601,
+            "internal_share_pct": 88.84,
+            "external_share_pct": 11.16,
+            "external_to_internal_ratio": 0.126,
+            "docs_with_internal_pct": 29.15,
+            "docs_with_external_pct": 8.22
+          },
+          "2025": {
+            "docs": 1768,
+            "words": 3190613,
+            "internal_hits": 1694,
+            "external_hits": 232,
+            "internal_per_10k": 5.309,
+            "external_per_10k": 0.727,
+            "internal_share_pct": 87.95,
+            "external_share_pct": 12.05,
+            "external_to_internal_ratio": 0.137,
+            "docs_with_internal_pct": 32.01,
+            "docs_with_external_pct": 8.88
+          },
+          "2026": {
+            "docs": 1819,
+            "words": 3759355,
+            "internal_hits": 1723,
+            "external_hits": 538,
+            "internal_per_10k": 4.583,
+            "external_per_10k": 1.431,
+            "internal_share_pct": 76.21,
+            "external_share_pct": 23.79,
+            "external_to_internal_ratio": 0.312,
+            "docs_with_internal_pct": 31.39,
+            "docs_with_external_pct": 15.5
+          }
+        },
+        "spearman_year_level_min5docs": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.2088,
+            "p_value": 0.473778837309814,
+            "n": 14
+          },
+          "external_per_10k_vs_year": {
+            "rho": -0.0857,
+            "p_value": 0.7707850311186758,
+            "n": 14
+          },
+          "external_share_pct_vs_year": {
+            "rho": -0.1121,
+            "p_value": 0.7028331631967695,
+            "n": 14
+          }
+        },
+        "spearman_doc_level": {
+          "internal_per_10k_vs_year": {
+            "rho": 0.0529,
+            "p_value": 6.612452455979024e-17,
+            "n": 24866
+          },
+          "external_per_10k_vs_year": {
+            "rho": 0.0597,
+            "p_value": 4.463683837026992e-21,
+            "n": 24866
+          },
+          "external_share_pct_vs_year": {
+            "rho": 0.0517,
+            "p_value": 3.87795536691501e-06,
+            "n": 7983
+          }
+        },
+        "era_term_rates_per_10k": {
+          "2013_2018": {
+            "words": 13282265,
+            "internal_terms_per_10k": {
+              "doctrine": 1.958,
+              "precedent": 1.028,
+              "ratio decidendi": 0.002,
+              "overruled": 0.113,
+              "distinguished": 0.21,
+              "harmonious construction": 0.0,
+              "basic structure": 0.017,
+              "proportionality": 0.665,
+              "ultra vires": 0.038,
+              "statutory interpretation": 0.285,
+              "textualism": 0.149
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.0,
+              "master of the roster": 0.0,
+              "sealed cover": 0.0,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.01,
+              "majoritarian": 0.047,
+              "judicial independence": 0.043,
+              "capture": 0.647,
+              "pendency": 0.029
+            }
+          },
+          "2019_2021": {
+            "words": 10655167,
+            "internal_terms_per_10k": {
+              "doctrine": 1.789,
+              "precedent": 1.054,
+              "ratio decidendi": 0.0,
+              "overruled": 0.132,
+              "distinguished": 0.233,
+              "harmonious construction": 0.0,
+              "basic structure": 0.016,
+              "proportionality": 0.427,
+              "ultra vires": 0.026,
+              "statutory interpretation": 0.214,
+              "textualism": 0.163
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.0,
+              "executive court": 0.0,
+              "collegium": 0.0,
+              "master of the roster": 0.0,
+              "sealed cover": 0.0,
+              "institutional deference": 0.001,
+              "democratic backsliding": 0.041,
+              "majoritarian": 0.063,
+              "judicial independence": 0.062,
+              "capture": 0.416,
+              "pendency": 0.018
+            }
+          },
+          "2022_2026": {
+            "words": 16341833,
+            "internal_terms_per_10k": {
+              "doctrine": 2.388,
+              "precedent": 1.119,
+              "ratio decidendi": 0.007,
+              "overruled": 0.143,
+              "distinguished": 0.283,
+              "harmonious construction": 0.0,
+              "basic structure": 0.011,
+              "proportionality": 0.475,
+              "ultra vires": 0.095,
+              "statutory interpretation": 0.283,
+              "textualism": 0.135
+            },
+            "external_terms_per_10k": {
+              "judicial evasion": 0.001,
+              "executive court": 0.001,
+              "collegium": 0.004,
+              "master of the roster": 0.001,
+              "sealed cover": 0.001,
+              "institutional deference": 0.0,
+              "democratic backsliding": 0.116,
+              "majoritarian": 0.08,
+              "judicial independence": 0.09,
+              "capture": 0.596,
+              "pendency": 0.021
+            }
+          }
+        }
+      }
+    }
+  }
+}

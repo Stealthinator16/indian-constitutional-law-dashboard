@@ -1,0 +1,117 @@
+{
+  "component_id": "ext_scholarship_audit",
+  "source_document": "scholarship_audit/CROSS_CHECK_AUDIT.md",
+  "audit_date": "2026-12-24",
+  "auditors": [
+    {
+      "agent": "data-auditor-2",
+      "scope": "Data Integrity & Confounder Audit (DuckDB/Parquet, volume PDFs, CMS dates, Exp #6)"
+    },
+    {
+      "agent": "method-auditor",
+      "scope": "Methods, Regex Precision (n=215 manual codings) & Confounder Audit"
+    },
+    {
+      "agent": "llm-judge-auditor",
+      "scope": "LLM-as-a-Judge Statistical Robustness & Double-Blind Neon Re-Grading (n=21)"
+    }
+  ],
+  "p0_hygiene_summary": {
+    "pre_p0_docs": 159431,
+    "post_p0_docs": 159092,
+    "rows_purged": 339,
+    "purged_breakdown": {
+      "same_repo_cms_clones": 290,
+      "rgnul_rssr_admin_circulars": 29,
+      "gnlu_doi_datasheets_prelims": 8,
+      "nlud_library_catalogs_brochures": 6,
+      "mislinked_external_mega_pdfs": 6
+    },
+    "caesar_cmap_flagged_needs_ocr": 40,
+    "volume_bundles_flagged": 297,
+    "unreliable_pub_dates_flagged": 10106,
+    "parquet_duckdb_1to1_synced": true
+  },
+  "pillars": [
+    {
+      "pillar_id": "exp1_western_gaze",
+      "number": 1,
+      "title": "Exp #1: Western Gaze Index (Domestic Qualification Rate)",
+      "rating": "ROCK-SOLID",
+      "status": "Verified & Upgraded Post-P0 (UK_PATTERNS added)",
+      "headline_post_p0": "Single-article 2020-26: us_control 6.59% / us_control_blog 4.69% / uk_comparative_blog 3.88% vs india_flagship 24.07% (3.65x, MWU p=3.2e-11), india_fast_track 29.23% (4.44x, p=5.0e-122), high_signal_blog 17.40% (3.71x), india_nlu_blog 19.44% (4.14x).",
+      "statistical_proof": "96.0% manual precision (n=50); survives adversarial Bluebook U.S. Const. bound (8.76%-8.90%, still 2.2x-3.3x gap).",
+      "action": "PUBLISH_HEADLINE"
+    },
+    {
+      "pillar_id": "exp2_4_llm_judge",
+      "number": 2,
+      "title": "Exp #2 & #4: LLM-as-a-Judge Quality Battery (Upgraded v2: 9 Tiers, 2 Models, N=270)",
+      "rating": "ROCK-SOLID",
+      "sub_ratings": {
+        "originality_score": "ROCK-SOLID",
+        "descriptive_recap_pct": "ROCK-SOLID",
+        "explainer_tax": "SOLID WITH CAVEAT",
+        "foreign_audience_framing": "NEEDS FIX / OVERSTATED"
+      },
+      "status": "Upgraded to 9-tier 2-model ensemble (DeepSeek V4.1 Flash + Gemini 3.1 Flash Lite, 540/540)",
+      "headline_post_p0": "All 4 Indian journal/portal tiers score significantly below us_control (3.58 Orig, 49.5% Recap) after Holm correction (p_Holm <= 0.004). Major new v2 finding: high_signal_blog (2.60 Orig) and india_nlu_blog (2.58 Orig) achieve parity with same-genre us_control_blog (2.83) and uk_comparative_blog (2.78).",
+      "statistical_proof": "Inter-model IRR (N=270): Orig rho=0.870/QWK=0.818; Recap rho=0.913; Explainer Tax rho=0.796/QWK=0.776; Foreign Aud QWK=0.501 (demoted).",
+      "action": "PUBLISH_HEADLINE_WITH_SUBMETRIC_CAVEATS"
+    },
+    {
+      "pillar_id": "exp5_ai_slop",
+      "number": 3,
+      "title": "Exp #5: Post-ChatGPT 'AI Slop' Shift",
+      "rating": "ROCK-SOLID",
+      "status": "Verified via Balanced-Panel Within-Repo DiD (2021-22 -> 2024-25)",
+      "headline_post_p0": "Confirmed NOT composition shift. Fixed-weight within-repo DiD: india_fast_track 5.59x LLM / 3.60x boilerplate (p=5.0e-284), india_firm_blog 3.40x, india_flagship 3.32x, india_nlu_blog 2.70x, high_signal_blog 2.43x, while us_control stayed flat (1.02x, p=0.055 ns; boilerplate 0.77x) and us_control_blog 1.18x (ns).",
+      "statistical_proof": "All 5 india_fast_track balanced repos individually p <= 1.7e-5 (burnishedlaw 10.85x, ijlsi 5.83x, ijirl 5.59x). 2026 excluded from headline due to CMS archive-date stamping.",
+      "action": "PUBLISH_HEADLINE"
+    },
+    {
+      "pillar_id": "exp9_empirical_mirror",
+      "number": 4,
+      "title": "Exp #9: Empirical Methods Deficit & One-Way Mirror (+ Phase-2 Footnote Audit)",
+      "rating": "SOLID WITH CAVEAT",
+      "status": "Stronger after P0 fixes (strict stat_core>=3 + SCOTUS bug fixed + 91,152 footnotes extracted)",
+      "headline_post_p0": "Single-article strict stat_core >= 3: us_control 3.48% vs india_flagship 2.01% (0.17% [1/579] in generalist NLU reviews vs 8.88% gnlu_gjle_pdf) vs india_fast_track 0.44% (7.9x gap). Non-US apex courts: us_control 3.32% vs india_flagship 19.35% (9.64% non-US). Phase-2 footnotes (950 PDFs, 91,152 fns) confirm ~19x directional judicial asymmetry (32.3% flagship arts cite foreign courts vs 1.67% US arts citing India).",
+      "statistical_proof": "Manual precision audit (n=60) caught noisy broad EMPIRICAL_RE; tightened to stat_core>=3 and verified on 91,152 extracted footnotes.",
+      "action": "PUBLISH_HEADLINE_POST_FIX"
+    },
+    {
+      "pillar_id": "exp6_recycled_papers",
+      "number": 5,
+      "title": "Exp #6: Recycled / Near-Duplicate Papers",
+      "rating": "NEEDS FIX / OVERSTATED",
+      "status": "RETRACTED (100% same-repo CMS clone artifact in flagship; 98.7% in fast-track)",
+      "headline_post_p0": "india_flagship's 12.90% was 0/111 cross-repo pairs (204/204 same-repo WordPress/Wix duplicate uploads); india_fast_track's 3.15% was 308 same-repo vs 4 cross-repo pairs across 17,922 docs (0.04%).",
+      "statistical_proof": "Exact cross-repo vs same-repo decomposition; 290 same-repo CMS clones purged in P0 hygiene.",
+      "action": "RETRACT"
+    },
+    {
+      "pillar_id": "exp7a_agency_ratio",
+      "number": 6,
+      "title": "Exp #7A: Passive:Claim Agency Ratio & Corpus Keyness",
+      "rating": "NEEDS FIX / OVERSTATED",
+      "status": "NARROWED (register bias in Indian third-person phrasing)",
+      "headline_post_p0": "Adding Indian third-person claim verbs ('the author submits/argues', 'it is submitted that') drops india_flagship 2.56x -> 1.59x (Broad 3P) / 0.89x (Full Doctrinal, matching us_control 0.83x). Genuine court-recap skew survives in india_firm_blog, india_explainer_portal, high_signal_blog, and india_fast_track (8.25x Broad 3P).",
+      "statistical_proof": "4-tier register sensitivity ladder (Orig -> Strict 3P -> Broad 3P -> Full Doctrinal 3P).",
+      "action": "NARROW_SCOPE"
+    },
+    {
+      "pillar_id": "exp8_glossing_ganges",
+      "number": 7,
+      "title": "Exp #8: Self-Exoticization (Glossing Asymmetry & 'Ganges'/'Ganga')",
+      "rating": "NEEDS FIX / OVERSTATED",
+      "sub_ratings": {
+        "glossing_asymmetry_multipliers": "NEEDS FIX / OVERSTATED (DROP MULTIPLIERS)",
+        "ganges_exonym_share": "SOLID WITH CAVEAT (60% true exonym precision)"
+      },
+      "status": "Quantitative multipliers DROPPED; curated qualitative examples & Ganges caveat retained",
+      "headline_post_p0": "Manual precision (n=75): Indian glosses 42.0% (12.0% in india_firm_blog due to crore/lakh drafting & PESA Act) vs Latin glosses 80.0%-95.0%, plus missing gloss2 capture bug. Precision-adjusted asymmetry collapses/reverses (india_firm_blog 6.28x -> 0.75x-0.89x; pooled India 1.50x -> 0.60x-0.71x). Ganges hits are 60% true river/idiom exonyms.",
+      "statistical_proof": "Wilson 95% CIs on n=50 Indian glosses, n=25 Latin glosses, n=30 Ganges hits.",
+      "action": "DROP_MULTIPLIERS_KEEP_QUALITATIVE"
+    }
+  ]
+}

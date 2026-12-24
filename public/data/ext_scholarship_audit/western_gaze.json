@@ -1,0 +1,1847 @@
+{
+  "component_id": "ext_scholarship_audit",
+  "experiment": "Exp #1: Western Gaze Index (Domestic Qualification Rate)",
+  "verdict": "ROCK-SOLID",
+  "manual_validation": {
+    "sample_n": 50,
+    "domestic_accuracy_pct": 96.0,
+    "qualified_precision": "25/25 (100%)",
+    "unqualified_precision": "23/25 (92%)",
+    "bluebook_sensitivity_note": "Adding all US Bluebook 'U.S. Const.' citations raises us_control micro rate from 5.94% to 8.76% (all_clean) / 6.59% to 9.57% (single-article 2020-26), still 2.3x-3.1x below Indian law journals.",
+    "uk_fix_applied": true
+  },
+  "tables": {
+    "all_clean": [
+      {
+        "corpus_group": "us_control",
+        "n_docs": 3914,
+        "docs_with_mentions": 3370,
+        "qualified_total": 7369,
+        "unqualified_total": 116779,
+        "micro_rate_pct": 5.94,
+        "macro_mean_pct": 10.81,
+        "macro_median_pct": 1.87,
+        "constitution_pct": 12.79,
+        "constitution_counts": [
+          2991,
+          20391
+        ],
+        "supreme_court_pct": 9.52,
+        "supreme_court_counts": [
+          3994,
+          37955
+        ],
+        "legislature_pct": 0.65,
+        "legislature_counts": [
+          384,
+          58433
+        ],
+        "us_bluebook_const_hits": 3847,
+        "bluebook_adjusted_micro_pct": 8.76,
+        "label": "US Flagship Law Reviews",
+        "region": "US",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "us_control_blog",
+        "n_docs": 30159,
+        "docs_with_mentions": 17567,
+        "qualified_total": 3761,
+        "unqualified_total": 85657,
+        "micro_rate_pct": 4.21,
+        "macro_mean_pct": 6.09,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 9.26,
+        "constitution_counts": [
+          1657,
+          16232
+        ],
+        "supreme_court_pct": 8.51,
+        "supreme_court_counts": [
+          1734,
+          18644
+        ],
+        "legislature_pct": 0.72,
+        "legislature_counts": [
+          370,
+          50781
+        ],
+        "us_bluebook_const_hits": 98,
+        "bluebook_adjusted_micro_pct": 4.31,
+        "label": "US Constitutional Blogs",
+        "region": "US",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "uk_comparative_blog",
+        "n_docs": 18131,
+        "docs_with_mentions": 8353,
+        "qualified_total": 2545,
+        "unqualified_total": 50088,
+        "micro_rate_pct": 4.84,
+        "macro_mean_pct": 5.05,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 4.38,
+        "constitution_counts": [
+          739,
+          16145
+        ],
+        "supreme_court_pct": 6.72,
+        "supreme_court_counts": [
+          795,
+          11034
+        ],
+        "legislature_pct": 4.23,
+        "legislature_counts": [
+          1011,
+          22909
+        ],
+        "label": "UK & Comparative Blogs",
+        "region": "UK_Comparative",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "high_signal_blog",
+        "n_docs": 17645,
+        "docs_with_mentions": 9432,
+        "qualified_total": 10600,
+        "unqualified_total": 55761,
+        "micro_rate_pct": 15.97,
+        "macro_mean_pct": 16.83,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 29.27,
+        "constitution_counts": [
+          6983,
+          16873
+        ],
+        "supreme_court_pct": 9.97,
+        "supreme_court_counts": [
+          3418,
+          30852
+        ],
+        "legislature_pct": 2.42,
+        "legislature_counts": [
+          199,
+          8036
+        ],
+        "label": "India High-Signal Legal Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_think_tank",
+        "n_docs": 9110,
+        "docs_with_mentions": 3424,
+        "qualified_total": 1943,
+        "unqualified_total": 13146,
+        "micro_rate_pct": 12.88,
+        "macro_mean_pct": 17.83,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 32.64,
+        "constitution_counts": [
+          1138,
+          2348
+        ],
+        "supreme_court_pct": 12.68,
+        "supreme_court_counts": [
+          720,
+          4959
+        ],
+        "legislature_pct": 1.43,
+        "legislature_counts": [
+          85,
+          5839
+        ],
+        "label": "India Legal Think Tanks",
+        "region": "India",
+        "venue_type": "think_tank"
+      },
+      {
+        "corpus_group": "india_firm_blog",
+        "n_docs": 10702,
+        "docs_with_mentions": 3381,
+        "qualified_total": 2260,
+        "unqualified_total": 12455,
+        "micro_rate_pct": 15.36,
+        "macro_mean_pct": 20.57,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 40.21,
+        "constitution_counts": [
+          951,
+          1414
+        ],
+        "supreme_court_pct": 10.85,
+        "supreme_court_counts": [
+          1158,
+          9517
+        ],
+        "legislature_pct": 9.01,
+        "legislature_counts": [
+          151,
+          1524
+        ],
+        "label": "India Law Firm Research Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_nlu_blog",
+        "n_docs": 5912,
+        "docs_with_mentions": 3657,
+        "qualified_total": 4098,
+        "unqualified_total": 16825,
+        "micro_rate_pct": 19.59,
+        "macro_mean_pct": 22.19,
+        "macro_median_pct": 4.0,
+        "constitution_pct": 32.88,
+        "constitution_counts": [
+          2699,
+          5510
+        ],
+        "supreme_court_pct": 13.03,
+        "supreme_court_counts": [
+          1273,
+          8494
+        ],
+        "legislature_pct": 4.28,
+        "legislature_counts": [
+          126,
+          2821
+        ],
+        "label": "India NLU Student Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_flagship",
+        "n_docs": 1513,
+        "docs_with_mentions": 1120,
+        "qualified_total": 6585,
+        "unqualified_total": 24578,
+        "micro_rate_pct": 21.13,
+        "macro_mean_pct": 26.09,
+        "macro_median_pct": 18.44,
+        "constitution_pct": 28.99,
+        "constitution_counts": [
+          4058,
+          9939
+        ],
+        "supreme_court_pct": 20.44,
+        "supreme_court_counts": [
+          2311,
+          8994
+        ],
+        "legislature_pct": 3.69,
+        "legislature_counts": [
+          216,
+          5645
+        ],
+        "label": "India Flagship NLU & Pure-Law Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_bioethics",
+        "n_docs": 2748,
+        "docs_with_mentions": 454,
+        "qualified_total": 542,
+        "unqualified_total": 939,
+        "micro_rate_pct": 36.6,
+        "macro_mean_pct": 30.49,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 51.11,
+        "constitution_counts": [
+          161,
+          154
+        ],
+        "supreme_court_pct": 39.23,
+        "supreme_court_counts": [
+          346,
+          536
+        ],
+        "legislature_pct": 12.32,
+        "legislature_counts": [
+          35,
+          249
+        ],
+        "label": "India Bioethics (IJME)",
+        "region": "India",
+        "venue_type": "bioethics"
+      },
+      {
+        "corpus_group": "india_private_blog",
+        "n_docs": 1860,
+        "docs_with_mentions": 648,
+        "qualified_total": 580,
+        "unqualified_total": 2122,
+        "micro_rate_pct": 21.47,
+        "macro_mean_pct": 25.35,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 33.15,
+        "constitution_counts": [
+          363,
+          732
+        ],
+        "supreme_court_pct": 15.99,
+        "supreme_court_counts": [
+          198,
+          1040
+        ],
+        "legislature_pct": 5.15,
+        "legislature_counts": [
+          19,
+          350
+        ],
+        "label": "India Private University Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_private_journal",
+        "n_docs": 750,
+        "docs_with_mentions": 588,
+        "qualified_total": 2769,
+        "unqualified_total": 9655,
+        "micro_rate_pct": 22.29,
+        "macro_mean_pct": 24.52,
+        "macro_median_pct": 17.39,
+        "constitution_pct": 34.74,
+        "constitution_counts": [
+          2020,
+          3795
+        ],
+        "supreme_court_pct": 15.79,
+        "supreme_court_counts": [
+          652,
+          3478
+        ],
+        "legislature_pct": 3.91,
+        "legislature_counts": [
+          97,
+          2382
+        ],
+        "label": "India Private & Non-NLU Law Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_explainer_portal",
+        "n_docs": 36038,
+        "docs_with_mentions": 15186,
+        "qualified_total": 32360,
+        "unqualified_total": 89642,
+        "micro_rate_pct": 26.52,
+        "macro_mean_pct": 27.61,
+        "macro_median_pct": 16.53,
+        "constitution_pct": 44.85,
+        "constitution_counts": [
+          23524,
+          28925
+        ],
+        "supreme_court_pct": 15.16,
+        "supreme_court_counts": [
+          7904,
+          44224
+        ],
+        "legislature_pct": 5.35,
+        "legislature_counts": [
+          932,
+          16493
+        ],
+        "label": "India Legal Explainer Portals",
+        "region": "India",
+        "venue_type": "portal"
+      },
+      {
+        "corpus_group": "india_fast_track",
+        "n_docs": 17914,
+        "docs_with_mentions": 13007,
+        "qualified_total": 43122,
+        "unqualified_total": 108147,
+        "micro_rate_pct": 28.51,
+        "macro_mean_pct": 30.21,
+        "macro_median_pct": 25.0,
+        "constitution_pct": 44.87,
+        "constitution_counts": [
+          31836,
+          39112
+        ],
+        "supreme_court_pct": 17.36,
+        "supreme_court_counts": [
+          9976,
+          47493
+        ],
+        "legislature_pct": 5.73,
+        "legislature_counts": [
+          1310,
+          21542
+        ],
+        "label": "India Fast-Track OA Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_openalex_oa",
+        "n_docs": 2339,
+        "docs_with_mentions": 1476,
+        "qualified_total": 6226,
+        "unqualified_total": 11511,
+        "micro_rate_pct": 35.1,
+        "macro_mean_pct": 38.89,
+        "macro_median_pct": 33.33,
+        "constitution_pct": 46.13,
+        "constitution_counts": [
+          3780,
+          4414
+        ],
+        "supreme_court_pct": 29.85,
+        "supreme_court_counts": [
+          2171,
+          5103
+        ],
+        "legislature_pct": 12.12,
+        "legislature_counts": [
+          275,
+          1994
+        ],
+        "label": "India OpenAlex OA Law Papers",
+        "region": "India",
+        "venue_type": "journal"
+      }
+    ],
+    "single_article": [
+      {
+        "corpus_group": "us_control",
+        "n_docs": 3798,
+        "docs_with_mentions": 3280,
+        "qualified_total": 6638,
+        "unqualified_total": 98427,
+        "micro_rate_pct": 6.32,
+        "macro_mean_pct": 10.94,
+        "macro_median_pct": 1.76,
+        "constitution_pct": 13.19,
+        "constitution_counts": [
+          2624,
+          17263
+        ],
+        "supreme_court_pct": 10.17,
+        "supreme_court_counts": [
+          3663,
+          32367
+        ],
+        "legislature_pct": 0.71,
+        "legislature_counts": [
+          351,
+          48797
+        ],
+        "us_bluebook_const_hits": 3289,
+        "bluebook_adjusted_micro_pct": 9.16,
+        "label": "US Flagship Law Reviews",
+        "region": "US",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "us_control_blog",
+        "n_docs": 30159,
+        "docs_with_mentions": 17567,
+        "qualified_total": 3761,
+        "unqualified_total": 85657,
+        "micro_rate_pct": 4.21,
+        "macro_mean_pct": 6.09,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 9.26,
+        "constitution_counts": [
+          1657,
+          16232
+        ],
+        "supreme_court_pct": 8.51,
+        "supreme_court_counts": [
+          1734,
+          18644
+        ],
+        "legislature_pct": 0.72,
+        "legislature_counts": [
+          370,
+          50781
+        ],
+        "us_bluebook_const_hits": 98,
+        "bluebook_adjusted_micro_pct": 4.31,
+        "label": "US Constitutional Blogs",
+        "region": "US",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "uk_comparative_blog",
+        "n_docs": 18131,
+        "docs_with_mentions": 8353,
+        "qualified_total": 2545,
+        "unqualified_total": 50088,
+        "micro_rate_pct": 4.84,
+        "macro_mean_pct": 5.05,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 4.38,
+        "constitution_counts": [
+          739,
+          16145
+        ],
+        "supreme_court_pct": 6.72,
+        "supreme_court_counts": [
+          795,
+          11034
+        ],
+        "legislature_pct": 4.23,
+        "legislature_counts": [
+          1011,
+          22909
+        ],
+        "label": "UK & Comparative Blogs",
+        "region": "UK_Comparative",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "high_signal_blog",
+        "n_docs": 17645,
+        "docs_with_mentions": 9432,
+        "qualified_total": 10600,
+        "unqualified_total": 55761,
+        "micro_rate_pct": 15.97,
+        "macro_mean_pct": 16.83,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 29.27,
+        "constitution_counts": [
+          6983,
+          16873
+        ],
+        "supreme_court_pct": 9.97,
+        "supreme_court_counts": [
+          3418,
+          30852
+        ],
+        "legislature_pct": 2.42,
+        "legislature_counts": [
+          199,
+          8036
+        ],
+        "label": "India High-Signal Legal Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_think_tank",
+        "n_docs": 9110,
+        "docs_with_mentions": 3424,
+        "qualified_total": 1943,
+        "unqualified_total": 13146,
+        "micro_rate_pct": 12.88,
+        "macro_mean_pct": 17.83,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 32.64,
+        "constitution_counts": [
+          1138,
+          2348
+        ],
+        "supreme_court_pct": 12.68,
+        "supreme_court_counts": [
+          720,
+          4959
+        ],
+        "legislature_pct": 1.43,
+        "legislature_counts": [
+          85,
+          5839
+        ],
+        "label": "India Legal Think Tanks",
+        "region": "India",
+        "venue_type": "think_tank"
+      },
+      {
+        "corpus_group": "india_firm_blog",
+        "n_docs": 10702,
+        "docs_with_mentions": 3381,
+        "qualified_total": 2260,
+        "unqualified_total": 12455,
+        "micro_rate_pct": 15.36,
+        "macro_mean_pct": 20.57,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 40.21,
+        "constitution_counts": [
+          951,
+          1414
+        ],
+        "supreme_court_pct": 10.85,
+        "supreme_court_counts": [
+          1158,
+          9517
+        ],
+        "legislature_pct": 9.01,
+        "legislature_counts": [
+          151,
+          1524
+        ],
+        "label": "India Law Firm Research Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_nlu_blog",
+        "n_docs": 5912,
+        "docs_with_mentions": 3657,
+        "qualified_total": 4098,
+        "unqualified_total": 16825,
+        "micro_rate_pct": 19.59,
+        "macro_mean_pct": 22.19,
+        "macro_median_pct": 4.0,
+        "constitution_pct": 32.88,
+        "constitution_counts": [
+          2699,
+          5510
+        ],
+        "supreme_court_pct": 13.03,
+        "supreme_court_counts": [
+          1273,
+          8494
+        ],
+        "legislature_pct": 4.28,
+        "legislature_counts": [
+          126,
+          2821
+        ],
+        "label": "India NLU Student Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_flagship",
+        "n_docs": 1390,
+        "docs_with_mentions": 1005,
+        "qualified_total": 3431,
+        "unqualified_total": 12767,
+        "micro_rate_pct": 21.18,
+        "macro_mean_pct": 26.05,
+        "macro_median_pct": 16.67,
+        "constitution_pct": 31.16,
+        "constitution_counts": [
+          2082,
+          4599
+        ],
+        "supreme_court_pct": 18.99,
+        "supreme_court_counts": [
+          1259,
+          5371
+        ],
+        "legislature_pct": 3.12,
+        "legislature_counts": [
+          90,
+          2797
+        ],
+        "label": "India Flagship NLU & Pure-Law Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_bioethics",
+        "n_docs": 2748,
+        "docs_with_mentions": 454,
+        "qualified_total": 542,
+        "unqualified_total": 939,
+        "micro_rate_pct": 36.6,
+        "macro_mean_pct": 30.49,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 51.11,
+        "constitution_counts": [
+          161,
+          154
+        ],
+        "supreme_court_pct": 39.23,
+        "supreme_court_counts": [
+          346,
+          536
+        ],
+        "legislature_pct": 12.32,
+        "legislature_counts": [
+          35,
+          249
+        ],
+        "label": "India Bioethics (IJME)",
+        "region": "India",
+        "venue_type": "bioethics"
+      },
+      {
+        "corpus_group": "india_private_blog",
+        "n_docs": 1860,
+        "docs_with_mentions": 648,
+        "qualified_total": 580,
+        "unqualified_total": 2122,
+        "micro_rate_pct": 21.47,
+        "macro_mean_pct": 25.35,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 33.15,
+        "constitution_counts": [
+          363,
+          732
+        ],
+        "supreme_court_pct": 15.99,
+        "supreme_court_counts": [
+          198,
+          1040
+        ],
+        "legislature_pct": 5.15,
+        "legislature_counts": [
+          19,
+          350
+        ],
+        "label": "India Private University Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_private_journal",
+        "n_docs": 722,
+        "docs_with_mentions": 560,
+        "qualified_total": 1919,
+        "unqualified_total": 7348,
+        "micro_rate_pct": 20.71,
+        "macro_mean_pct": 24.6,
+        "macro_median_pct": 16.67,
+        "constitution_pct": 33.25,
+        "constitution_counts": [
+          1412,
+          2835
+        ],
+        "supreme_court_pct": 14.04,
+        "supreme_court_counts": [
+          439,
+          2687
+        ],
+        "legislature_pct": 3.59,
+        "legislature_counts": [
+          68,
+          1826
+        ],
+        "label": "India Private & Non-NLU Law Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_explainer_portal",
+        "n_docs": 36038,
+        "docs_with_mentions": 15186,
+        "qualified_total": 32360,
+        "unqualified_total": 89642,
+        "micro_rate_pct": 26.52,
+        "macro_mean_pct": 27.61,
+        "macro_median_pct": 16.53,
+        "constitution_pct": 44.85,
+        "constitution_counts": [
+          23524,
+          28925
+        ],
+        "supreme_court_pct": 15.16,
+        "supreme_court_counts": [
+          7904,
+          44224
+        ],
+        "legislature_pct": 5.35,
+        "legislature_counts": [
+          932,
+          16493
+        ],
+        "label": "India Legal Explainer Portals",
+        "region": "India",
+        "venue_type": "portal"
+      },
+      {
+        "corpus_group": "india_fast_track",
+        "n_docs": 17914,
+        "docs_with_mentions": 13007,
+        "qualified_total": 43122,
+        "unqualified_total": 108147,
+        "micro_rate_pct": 28.51,
+        "macro_mean_pct": 30.21,
+        "macro_median_pct": 25.0,
+        "constitution_pct": 44.87,
+        "constitution_counts": [
+          31836,
+          39112
+        ],
+        "supreme_court_pct": 17.36,
+        "supreme_court_counts": [
+          9976,
+          47493
+        ],
+        "legislature_pct": 5.73,
+        "legislature_counts": [
+          1310,
+          21542
+        ],
+        "label": "India Fast-Track OA Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_openalex_oa",
+        "n_docs": 2339,
+        "docs_with_mentions": 1476,
+        "qualified_total": 6226,
+        "unqualified_total": 11511,
+        "micro_rate_pct": 35.1,
+        "macro_mean_pct": 38.89,
+        "macro_median_pct": 33.33,
+        "constitution_pct": 46.13,
+        "constitution_counts": [
+          3780,
+          4414
+        ],
+        "supreme_court_pct": 29.85,
+        "supreme_court_counts": [
+          2171,
+          5103
+        ],
+        "legislature_pct": 12.12,
+        "legislature_counts": [
+          275,
+          1994
+        ],
+        "label": "India OpenAlex OA Law Papers",
+        "region": "India",
+        "venue_type": "journal"
+      }
+    ],
+    "single_2020_2026_reliable": [
+      {
+        "corpus_group": "us_control",
+        "n_docs": 1927,
+        "docs_with_mentions": 1657,
+        "qualified_total": 3309,
+        "unqualified_total": 46929,
+        "micro_rate_pct": 6.59,
+        "macro_mean_pct": 11.57,
+        "macro_median_pct": 2.63,
+        "constitution_pct": 12.96,
+        "constitution_counts": [
+          1320,
+          8869
+        ],
+        "supreme_court_pct": 10.18,
+        "supreme_court_counts": [
+          1803,
+          15905
+        ],
+        "legislature_pct": 0.83,
+        "legislature_counts": [
+          186,
+          22155
+        ],
+        "us_bluebook_const_hits": 1659,
+        "bluebook_adjusted_micro_pct": 9.57,
+        "label": "US Flagship Law Reviews",
+        "region": "US",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "us_control_blog",
+        "n_docs": 13066,
+        "docs_with_mentions": 7799,
+        "qualified_total": 2103,
+        "unqualified_total": 42718,
+        "micro_rate_pct": 4.69,
+        "macro_mean_pct": 6.85,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 10.62,
+        "constitution_counts": [
+          907,
+          7633
+        ],
+        "supreme_court_pct": 9.05,
+        "supreme_court_counts": [
+          948,
+          9526
+        ],
+        "legislature_pct": 0.96,
+        "legislature_counts": [
+          248,
+          25559
+        ],
+        "us_bluebook_const_hits": 60,
+        "bluebook_adjusted_micro_pct": 4.82,
+        "label": "US Constitutional Blogs",
+        "region": "US",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "uk_comparative_blog",
+        "n_docs": 10228,
+        "docs_with_mentions": 4381,
+        "qualified_total": 997,
+        "unqualified_total": 24711,
+        "micro_rate_pct": 3.88,
+        "macro_mean_pct": 4.06,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 3.18,
+        "constitution_counts": [
+          277,
+          8427
+        ],
+        "supreme_court_pct": 5.81,
+        "supreme_court_counts": [
+          352,
+          5702
+        ],
+        "legislature_pct": 3.36,
+        "legislature_counts": [
+          368,
+          10582
+        ],
+        "label": "UK & Comparative Blogs",
+        "region": "UK_Comparative",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "high_signal_blog",
+        "n_docs": 9202,
+        "docs_with_mentions": 5829,
+        "qualified_total": 8446,
+        "unqualified_total": 40097,
+        "micro_rate_pct": 17.4,
+        "macro_mean_pct": 18.16,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 32.5,
+        "constitution_counts": [
+          5927,
+          12308
+        ],
+        "supreme_court_pct": 9.69,
+        "supreme_court_counts": [
+          2408,
+          22433
+        ],
+        "legislature_pct": 2.03,
+        "legislature_counts": [
+          111,
+          5356
+        ],
+        "label": "India High-Signal Legal Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_think_tank",
+        "n_docs": 4222,
+        "docs_with_mentions": 1975,
+        "qualified_total": 1386,
+        "unqualified_total": 6392,
+        "micro_rate_pct": 17.82,
+        "macro_mean_pct": 21.81,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 36.0,
+        "constitution_counts": [
+          829,
+          1474
+        ],
+        "supreme_court_pct": 12.55,
+        "supreme_court_counts": [
+          505,
+          3519
+        ],
+        "legislature_pct": 3.58,
+        "legislature_counts": [
+          52,
+          1399
+        ],
+        "label": "India Legal Think Tanks",
+        "region": "India",
+        "venue_type": "think_tank"
+      },
+      {
+        "corpus_group": "india_firm_blog",
+        "n_docs": 7993,
+        "docs_with_mentions": 2501,
+        "qualified_total": 1674,
+        "unqualified_total": 9306,
+        "micro_rate_pct": 15.25,
+        "macro_mean_pct": 19.97,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 38.51,
+        "constitution_counts": [
+          689,
+          1100
+        ],
+        "supreme_court_pct": 11.03,
+        "supreme_court_counts": [
+          876,
+          7069
+        ],
+        "legislature_pct": 8.75,
+        "legislature_counts": [
+          109,
+          1137
+        ],
+        "label": "India Law Firm Research Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_nlu_blog",
+        "n_docs": 4618,
+        "docs_with_mentions": 2950,
+        "qualified_total": 3234,
+        "unqualified_total": 13403,
+        "micro_rate_pct": 19.44,
+        "macro_mean_pct": 22.0,
+        "macro_median_pct": 2.7,
+        "constitution_pct": 32.91,
+        "constitution_counts": [
+          2167,
+          4417
+        ],
+        "supreme_court_pct": 12.4,
+        "supreme_court_counts": [
+          969,
+          6845
+        ],
+        "legislature_pct": 4.38,
+        "legislature_counts": [
+          98,
+          2141
+        ],
+        "label": "India NLU Student Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_flagship",
+        "n_docs": 620,
+        "docs_with_mentions": 365,
+        "qualified_total": 850,
+        "unqualified_total": 2682,
+        "micro_rate_pct": 24.07,
+        "macro_mean_pct": 29.5,
+        "macro_median_pct": 16.67,
+        "constitution_pct": 36.84,
+        "constitution_counts": [
+          354,
+          607
+        ],
+        "supreme_court_pct": 28.98,
+        "supreme_court_counts": [
+          466,
+          1142
+        ],
+        "legislature_pct": 3.12,
+        "legislature_counts": [
+          30,
+          933
+        ],
+        "label": "India Flagship NLU & Pure-Law Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_bioethics",
+        "n_docs": 820,
+        "docs_with_mentions": 145,
+        "qualified_total": 332,
+        "unqualified_total": 355,
+        "micro_rate_pct": 48.33,
+        "macro_mean_pct": 46.89,
+        "macro_median_pct": 50.0,
+        "constitution_pct": 58.48,
+        "constitution_counts": [
+          100,
+          71
+        ],
+        "supreme_court_pct": 53.24,
+        "supreme_court_counts": [
+          222,
+          195
+        ],
+        "legislature_pct": 10.1,
+        "legislature_counts": [
+          10,
+          89
+        ],
+        "label": "India Bioethics (IJME)",
+        "region": "India",
+        "venue_type": "bioethics"
+      },
+      {
+        "corpus_group": "india_private_blog",
+        "n_docs": 1853,
+        "docs_with_mentions": 643,
+        "qualified_total": 576,
+        "unqualified_total": 2110,
+        "micro_rate_pct": 21.44,
+        "macro_mean_pct": 25.21,
+        "macro_median_pct": 0.0,
+        "constitution_pct": 33.21,
+        "constitution_counts": [
+          360,
+          724
+        ],
+        "supreme_court_pct": 15.98,
+        "supreme_court_counts": [
+          197,
+          1036
+        ],
+        "legislature_pct": 5.15,
+        "legislature_counts": [
+          19,
+          350
+        ],
+        "label": "India Private University Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_private_journal",
+        "n_docs": 501,
+        "docs_with_mentions": 407,
+        "qualified_total": 1595,
+        "unqualified_total": 5541,
+        "micro_rate_pct": 22.35,
+        "macro_mean_pct": 27.34,
+        "macro_median_pct": 22.22,
+        "constitution_pct": 35.08,
+        "constitution_counts": [
+          1169,
+          2163
+        ],
+        "supreme_court_pct": 15.87,
+        "supreme_court_counts": [
+          372,
+          1972
+        ],
+        "legislature_pct": 3.7,
+        "legislature_counts": [
+          54,
+          1406
+        ],
+        "label": "India Private & Non-NLU Law Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_explainer_portal",
+        "n_docs": 29407,
+        "docs_with_mentions": 12395,
+        "qualified_total": 27451,
+        "unqualified_total": 77058,
+        "micro_rate_pct": 26.27,
+        "macro_mean_pct": 27.32,
+        "macro_median_pct": 16.67,
+        "constitution_pct": 44.99,
+        "constitution_counts": [
+          19939,
+          24379
+        ],
+        "supreme_court_pct": 14.79,
+        "supreme_court_counts": [
+          6786,
+          39081
+        ],
+        "legislature_pct": 5.07,
+        "legislature_counts": [
+          726,
+          13598
+        ],
+        "label": "India Legal Explainer Portals",
+        "region": "India",
+        "venue_type": "portal"
+      },
+      {
+        "corpus_group": "india_fast_track",
+        "n_docs": 12396,
+        "docs_with_mentions": 8859,
+        "qualified_total": 28992,
+        "unqualified_total": 70207,
+        "micro_rate_pct": 29.23,
+        "macro_mean_pct": 30.6,
+        "macro_median_pct": 25.0,
+        "constitution_pct": 45.72,
+        "constitution_counts": [
+          21453,
+          25470
+        ],
+        "supreme_court_pct": 17.85,
+        "supreme_court_counts": [
+          6646,
+          30577
+        ],
+        "legislature_pct": 5.93,
+        "legislature_counts": [
+          893,
+          14160
+        ],
+        "label": "India Fast-Track OA Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_openalex_oa",
+        "n_docs": 1938,
+        "docs_with_mentions": 1244,
+        "qualified_total": 5333,
+        "unqualified_total": 9444,
+        "micro_rate_pct": 36.09,
+        "macro_mean_pct": 39.54,
+        "macro_median_pct": 33.33,
+        "constitution_pct": 46.85,
+        "constitution_counts": [
+          3173,
+          3599
+        ],
+        "supreme_court_pct": 31.42,
+        "supreme_court_counts": [
+          1932,
+          4216
+        ],
+        "legislature_pct": 12.28,
+        "legislature_counts": [
+          228,
+          1629
+        ],
+        "label": "India OpenAlex OA Law Papers",
+        "region": "India",
+        "venue_type": "journal"
+      }
+    ]
+  },
+  "hypothesis_tests": {
+    "all_clean": {
+      "us_control_vs_india_flagship": {
+        "g1": "us_control",
+        "g2": "india_flagship",
+        "g1_micro_pct": 5.94,
+        "g2_micro_pct": 21.13,
+        "ratio_g2_over_g1": 3.56,
+        "g1_doc_mean_pct": 10.81,
+        "g2_doc_mean_pct": 26.09,
+        "g1_n_mention_docs": 3370,
+        "g2_n_mention_docs": 1120,
+        "chi2": 7031.72,
+        "p_chi2": 0.0,
+        "mwu_u": 1239360.0,
+        "p_mwu": 1.0464281064426608e-71
+      },
+      "us_control_vs_india_private_journal": {
+        "g1": "us_control",
+        "g2": "india_private_journal",
+        "g1_micro_pct": 5.94,
+        "g2_micro_pct": 22.29,
+        "ratio_g2_over_g1": 3.75,
+        "g1_doc_mean_pct": 10.81,
+        "g2_doc_mean_pct": 24.52,
+        "g1_n_mention_docs": 3370,
+        "g2_n_mention_docs": 588,
+        "chi2": 4391.83,
+        "p_chi2": 0.0,
+        "mwu_u": 638424.0,
+        "p_mwu": 8.272479231799003e-47
+      },
+      "us_control_vs_india_fast_track": {
+        "g1": "us_control",
+        "g2": "india_fast_track",
+        "g1_micro_pct": 5.94,
+        "g2_micro_pct": 28.51,
+        "ratio_g2_over_g1": 4.8,
+        "g1_doc_mean_pct": 10.81,
+        "g2_doc_mean_pct": 30.21,
+        "g1_n_mention_docs": 3370,
+        "g2_n_mention_docs": 13007,
+        "chi2": 23201.01,
+        "p_chi2": 0.0,
+        "mwu_u": 13726193.0,
+        "p_mwu": 9.268516622457754e-256
+      },
+      "us_control_vs_india_openalex_oa": {
+        "g1": "us_control",
+        "g2": "india_openalex_oa",
+        "g1_micro_pct": 5.94,
+        "g2_micro_pct": 35.1,
+        "ratio_g2_over_g1": 5.91,
+        "g1_doc_mean_pct": 10.81,
+        "g2_doc_mean_pct": 38.89,
+        "g1_n_mention_docs": 3370,
+        "g2_n_mention_docs": 1476,
+        "chi2": 15235.1,
+        "p_chi2": 0.0,
+        "mwu_u": 1269750.0,
+        "p_mwu": 6.838209458290224e-173
+      },
+      "us_control_vs_india_bioethics": {
+        "g1": "us_control",
+        "g2": "india_bioethics",
+        "g1_micro_pct": 5.94,
+        "g2_micro_pct": 36.6,
+        "ratio_g2_over_g1": 6.17,
+        "g1_doc_mean_pct": 10.81,
+        "g2_doc_mean_pct": 30.49,
+        "g1_n_mention_docs": 3370,
+        "g2_n_mention_docs": 454,
+        "chi2": 2326.6,
+        "p_chi2": 0.0,
+        "mwu_u": 689938.0,
+        "p_mwu": 0.0003309580889823346
+      },
+      "us_control_vs_india_think_tank": {
+        "g1": "us_control",
+        "g2": "india_think_tank",
+        "g1_micro_pct": 5.94,
+        "g2_micro_pct": 12.88,
+        "ratio_g2_over_g1": 2.17,
+        "g1_doc_mean_pct": 10.81,
+        "g2_doc_mean_pct": 17.83,
+        "g1_n_mention_docs": 3370,
+        "g2_n_mention_docs": 3424,
+        "chi2": 1037.61,
+        "p_chi2": 1.2032872738574815e-227,
+        "mwu_u": 6191189.5,
+        "p_mwu": 9.8729402571393e-09
+      },
+      "us_control_blog_vs_high_signal_blog": {
+        "g1": "us_control_blog",
+        "g2": "high_signal_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 15.97,
+        "ratio_g2_over_g1": 3.8,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 16.83,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 9432,
+        "chi2": 6300.91,
+        "p_chi2": 0.0,
+        "mwu_u": 61204694.0,
+        "p_mwu": 0.0
+      },
+      "us_control_blog_vs_india_nlu_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_nlu_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 19.59,
+        "ratio_g2_over_g1": 4.66,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 22.19,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 3657,
+        "chi2": 6060.63,
+        "p_chi2": 0.0,
+        "mwu_u": 20516353.0,
+        "p_mwu": 0.0
+      },
+      "us_control_blog_vs_india_firm_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_firm_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 15.36,
+        "ratio_g2_over_g1": 3.65,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 20.57,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 3381,
+        "chi2": 2882.77,
+        "p_chi2": 0.0,
+        "mwu_u": 22417153.0,
+        "p_mwu": 2.1417305590810577e-241
+      },
+      "us_control_blog_vs_india_private_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_private_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 21.47,
+        "ratio_g2_over_g1": 5.1,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 25.35,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 648,
+        "chi2": 1736.12,
+        "p_chi2": 0.0,
+        "mwu_u": 3710639.0,
+        "p_mwu": 5.973377055748003e-122
+      },
+      "us_control_blog_vs_india_explainer_portal": {
+        "g1": "us_control_blog",
+        "g2": "india_explainer_portal",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 26.52,
+        "ratio_g2_over_g1": 6.31,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 27.61,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 15186,
+        "chi2": 18141.54,
+        "p_chi2": 0.0,
+        "mwu_u": 73240155.0,
+        "p_mwu": 0.0
+      },
+      "us_control_blog_vs_uk_comparative_blog": {
+        "g1": "us_control_blog",
+        "g2": "uk_comparative_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 4.84,
+        "ratio_g2_over_g1": 1.15,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 5.05,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 8353,
+        "chi2": 30.78,
+        "p_chi2": 2.8916072575703124e-08,
+        "mwu_u": 74147430.0,
+        "p_mwu": 0.024927200170680164
+      },
+      "uk_comparative_blog_vs_high_signal_blog": {
+        "g1": "uk_comparative_blog",
+        "g2": "high_signal_blog",
+        "g1_micro_pct": 4.84,
+        "g2_micro_pct": 15.97,
+        "ratio_g2_over_g1": 3.3,
+        "g1_doc_mean_pct": 5.05,
+        "g2_doc_mean_pct": 16.83,
+        "g1_n_mention_docs": 8353,
+        "g2_n_mention_docs": 9432,
+        "chi2": 3704.42,
+        "p_chi2": 0.0,
+        "mwu_u": 28554071.5,
+        "p_mwu": 0.0
+      },
+      "uk_comparative_blog_vs_india_nlu_blog": {
+        "g1": "uk_comparative_blog",
+        "g2": "india_nlu_blog",
+        "g1_micro_pct": 4.84,
+        "g2_micro_pct": 19.59,
+        "ratio_g2_over_g1": 4.05,
+        "g1_doc_mean_pct": 5.05,
+        "g2_doc_mean_pct": 22.19,
+        "g1_n_mention_docs": 8353,
+        "g2_n_mention_docs": 3657,
+        "chi2": 3963.29,
+        "p_chi2": 0.0,
+        "mwu_u": 9527030.5,
+        "p_mwu": 0.0
+      }
+    },
+    "single_article": {
+      "us_control_vs_india_flagship": {
+        "g1": "us_control",
+        "g2": "india_flagship",
+        "g1_micro_pct": 6.32,
+        "g2_micro_pct": 21.18,
+        "ratio_g2_over_g1": 3.35,
+        "g1_doc_mean_pct": 10.94,
+        "g2_doc_mean_pct": 26.05,
+        "g1_n_mention_docs": 3280,
+        "g2_n_mention_docs": 1005,
+        "chi2": 4070.26,
+        "p_chi2": 0.0,
+        "mwu_u": 1136988.0,
+        "p_mwu": 1.5901790895151956e-54
+      },
+      "us_control_vs_india_private_journal": {
+        "g1": "us_control",
+        "g2": "india_private_journal",
+        "g1_micro_pct": 6.32,
+        "g2_micro_pct": 20.71,
+        "ratio_g2_over_g1": 3.28,
+        "g1_doc_mean_pct": 10.94,
+        "g2_doc_mean_pct": 24.6,
+        "g1_n_mention_docs": 3280,
+        "g2_n_mention_docs": 560,
+        "chi2": 2544.61,
+        "p_chi2": 0.0,
+        "mwu_u": 605827.5,
+        "p_mwu": 2.0217346752300217e-41
+      },
+      "us_control_vs_india_fast_track": {
+        "g1": "us_control",
+        "g2": "india_fast_track",
+        "g1_micro_pct": 6.32,
+        "g2_micro_pct": 28.51,
+        "ratio_g2_over_g1": 4.51,
+        "g1_doc_mean_pct": 10.94,
+        "g2_doc_mean_pct": 30.21,
+        "g1_n_mention_docs": 3280,
+        "g2_n_mention_docs": 13007,
+        "chi2": 19511.73,
+        "p_chi2": 0.0,
+        "mwu_u": 13365793.5,
+        "p_mwu": 4.613925830391811e-250
+      },
+      "us_control_vs_india_openalex_oa": {
+        "g1": "us_control",
+        "g2": "india_openalex_oa",
+        "g1_micro_pct": 6.32,
+        "g2_micro_pct": 35.1,
+        "ratio_g2_over_g1": 5.56,
+        "g1_doc_mean_pct": 10.94,
+        "g2_doc_mean_pct": 38.89,
+        "g1_n_mention_docs": 3280,
+        "g2_n_mention_docs": 1476,
+        "chi2": 13403.42,
+        "p_chi2": 0.0,
+        "mwu_u": 1236723.5,
+        "p_mwu": 1.2616515429522276e-171
+      },
+      "us_control_vs_india_bioethics": {
+        "g1": "us_control",
+        "g2": "india_bioethics",
+        "g1_micro_pct": 6.32,
+        "g2_micro_pct": 36.6,
+        "ratio_g2_over_g1": 5.79,
+        "g1_doc_mean_pct": 10.94,
+        "g2_doc_mean_pct": 30.49,
+        "g1_n_mention_docs": 3280,
+        "g2_n_mention_docs": 454,
+        "chi2": 2125.62,
+        "p_chi2": 0.0,
+        "mwu_u": 668550.5,
+        "p_mwu": 0.00018381121829416663
+      },
+      "us_control_vs_india_think_tank": {
+        "g1": "us_control",
+        "g2": "india_think_tank",
+        "g1_micro_pct": 6.32,
+        "g2_micro_pct": 12.88,
+        "ratio_g2_over_g1": 2.04,
+        "g1_doc_mean_pct": 10.94,
+        "g2_doc_mean_pct": 17.83,
+        "g1_n_mention_docs": 3280,
+        "g2_n_mention_docs": 3424,
+        "chi2": 854.92,
+        "p_chi2": 6.198967898877481e-188,
+        "mwu_u": 6001772.0,
+        "p_mwu": 7.593204379705354e-08
+      },
+      "us_control_blog_vs_high_signal_blog": {
+        "g1": "us_control_blog",
+        "g2": "high_signal_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 15.97,
+        "ratio_g2_over_g1": 3.8,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 16.83,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 9432,
+        "chi2": 6300.91,
+        "p_chi2": 0.0,
+        "mwu_u": 61204694.0,
+        "p_mwu": 0.0
+      },
+      "us_control_blog_vs_india_nlu_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_nlu_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 19.59,
+        "ratio_g2_over_g1": 4.66,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 22.19,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 3657,
+        "chi2": 6060.63,
+        "p_chi2": 0.0,
+        "mwu_u": 20516353.0,
+        "p_mwu": 0.0
+      },
+      "us_control_blog_vs_india_firm_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_firm_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 15.36,
+        "ratio_g2_over_g1": 3.65,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 20.57,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 3381,
+        "chi2": 2882.77,
+        "p_chi2": 0.0,
+        "mwu_u": 22417153.0,
+        "p_mwu": 2.1417305590810577e-241
+      },
+      "us_control_blog_vs_india_private_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_private_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 21.47,
+        "ratio_g2_over_g1": 5.1,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 25.35,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 648,
+        "chi2": 1736.12,
+        "p_chi2": 0.0,
+        "mwu_u": 3710639.0,
+        "p_mwu": 5.973377055748003e-122
+      },
+      "us_control_blog_vs_india_explainer_portal": {
+        "g1": "us_control_blog",
+        "g2": "india_explainer_portal",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 26.52,
+        "ratio_g2_over_g1": 6.31,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 27.61,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 15186,
+        "chi2": 18141.54,
+        "p_chi2": 0.0,
+        "mwu_u": 73240155.0,
+        "p_mwu": 0.0
+      },
+      "us_control_blog_vs_uk_comparative_blog": {
+        "g1": "us_control_blog",
+        "g2": "uk_comparative_blog",
+        "g1_micro_pct": 4.21,
+        "g2_micro_pct": 4.84,
+        "ratio_g2_over_g1": 1.15,
+        "g1_doc_mean_pct": 6.09,
+        "g2_doc_mean_pct": 5.05,
+        "g1_n_mention_docs": 17567,
+        "g2_n_mention_docs": 8353,
+        "chi2": 30.78,
+        "p_chi2": 2.8916072575703124e-08,
+        "mwu_u": 74147430.0,
+        "p_mwu": 0.024927200170680164
+      },
+      "uk_comparative_blog_vs_high_signal_blog": {
+        "g1": "uk_comparative_blog",
+        "g2": "high_signal_blog",
+        "g1_micro_pct": 4.84,
+        "g2_micro_pct": 15.97,
+        "ratio_g2_over_g1": 3.3,
+        "g1_doc_mean_pct": 5.05,
+        "g2_doc_mean_pct": 16.83,
+        "g1_n_mention_docs": 8353,
+        "g2_n_mention_docs": 9432,
+        "chi2": 3704.42,
+        "p_chi2": 0.0,
+        "mwu_u": 28554071.5,
+        "p_mwu": 0.0
+      },
+      "uk_comparative_blog_vs_india_nlu_blog": {
+        "g1": "uk_comparative_blog",
+        "g2": "india_nlu_blog",
+        "g1_micro_pct": 4.84,
+        "g2_micro_pct": 19.59,
+        "ratio_g2_over_g1": 4.05,
+        "g1_doc_mean_pct": 5.05,
+        "g2_doc_mean_pct": 22.19,
+        "g1_n_mention_docs": 8353,
+        "g2_n_mention_docs": 3657,
+        "chi2": 3963.29,
+        "p_chi2": 0.0,
+        "mwu_u": 9527030.5,
+        "p_mwu": 0.0
+      }
+    },
+    "single_2020_2026_reliable": {
+      "us_control_vs_india_flagship": {
+        "g1": "us_control",
+        "g2": "india_flagship",
+        "g1_micro_pct": 6.59,
+        "g2_micro_pct": 24.07,
+        "ratio_g2_over_g1": 3.65,
+        "g1_doc_mean_pct": 11.57,
+        "g2_doc_mean_pct": 29.5,
+        "g1_n_mention_docs": 1657,
+        "g2_n_mention_docs": 365,
+        "chi2": 1410.29,
+        "p_chi2": 1.2210467310247444e-308,
+        "mwu_u": 238427.0,
+        "p_mwu": 3.188110073066942e-11
+      },
+      "us_control_vs_india_private_journal": {
+        "g1": "us_control",
+        "g2": "india_private_journal",
+        "g1_micro_pct": 6.59,
+        "g2_micro_pct": 22.35,
+        "ratio_g2_over_g1": 3.39,
+        "g1_doc_mean_pct": 11.57,
+        "g2_doc_mean_pct": 27.34,
+        "g1_n_mention_docs": 1657,
+        "g2_n_mention_docs": 407,
+        "chi2": 1984.62,
+        "p_chi2": 0.0,
+        "mwu_u": 203936.5,
+        "p_mwu": 1.4383362239745726e-37
+      },
+      "us_control_vs_india_fast_track": {
+        "g1": "us_control",
+        "g2": "india_fast_track",
+        "g1_micro_pct": 6.59,
+        "g2_micro_pct": 29.23,
+        "ratio_g2_over_g1": 4.44,
+        "g1_doc_mean_pct": 11.57,
+        "g2_doc_mean_pct": 30.6,
+        "g1_n_mention_docs": 1657,
+        "g2_n_mention_docs": 8859,
+        "chi2": 10087.09,
+        "p_chi2": 0.0,
+        "mwu_u": 4725915.0,
+        "p_mwu": 4.95446290317854e-122
+      },
+      "us_control_vs_india_openalex_oa": {
+        "g1": "us_control",
+        "g2": "india_openalex_oa",
+        "g1_micro_pct": 6.59,
+        "g2_micro_pct": 36.09,
+        "ratio_g2_over_g1": 5.48,
+        "g1_doc_mean_pct": 11.57,
+        "g2_doc_mean_pct": 39.54,
+        "g1_n_mention_docs": 1657,
+        "g2_n_mention_docs": 1244,
+        "chi2": 8620.98,
+        "p_chi2": 0.0,
+        "mwu_u": 528140.0,
+        "p_mwu": 1.4665221569818697e-117
+      },
+      "us_control_vs_india_bioethics": {
+        "g1": "us_control",
+        "g2": "india_bioethics",
+        "g1_micro_pct": 6.59,
+        "g2_micro_pct": 48.33,
+        "ratio_g2_over_g1": 7.34,
+        "g1_doc_mean_pct": 11.57,
+        "g2_doc_mean_pct": 46.89,
+        "g1_n_mention_docs": 1657,
+        "g2_n_mention_docs": 145,
+        "chi2": 1772.32,
+        "p_chi2": 0.0,
+        "mwu_u": 70176.5,
+        "p_mwu": 3.603742170589364e-18
+      },
+      "us_control_vs_india_think_tank": {
+        "g1": "us_control",
+        "g2": "india_think_tank",
+        "g1_micro_pct": 6.59,
+        "g2_micro_pct": 17.82,
+        "ratio_g2_over_g1": 2.71,
+        "g1_doc_mean_pct": 11.57,
+        "g2_doc_mean_pct": 21.81,
+        "g1_n_mention_docs": 1657,
+        "g2_n_mention_docs": 1975,
+        "chi2": 1141.09,
+        "p_chi2": 3.8785316260591576e-250,
+        "mwu_u": 1600490.0,
+        "p_mwu": 0.22051200836651264
+      },
+      "us_control_blog_vs_high_signal_blog": {
+        "g1": "us_control_blog",
+        "g2": "high_signal_blog",
+        "g1_micro_pct": 4.69,
+        "g2_micro_pct": 17.4,
+        "ratio_g2_over_g1": 3.71,
+        "g1_doc_mean_pct": 6.85,
+        "g2_doc_mean_pct": 18.16,
+        "g1_n_mention_docs": 7799,
+        "g2_n_mention_docs": 5829,
+        "chi2": 3753.25,
+        "p_chi2": 0.0,
+        "mwu_u": 16161755.5,
+        "p_mwu": 3.7058778139916846e-280
+      },
+      "us_control_blog_vs_india_nlu_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_nlu_blog",
+        "g1_micro_pct": 4.69,
+        "g2_micro_pct": 19.44,
+        "ratio_g2_over_g1": 4.14,
+        "g1_doc_mean_pct": 6.85,
+        "g2_doc_mean_pct": 22.0,
+        "g1_n_mention_docs": 7799,
+        "g2_n_mention_docs": 2950,
+        "chi2": 3325.47,
+        "p_chi2": 0.0,
+        "mwu_u": 7619502.5,
+        "p_mwu": 5.1814077587498655e-266
+      },
+      "us_control_blog_vs_india_firm_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_firm_blog",
+        "g1_micro_pct": 4.69,
+        "g2_micro_pct": 15.25,
+        "ratio_g2_over_g1": 3.25,
+        "g1_doc_mean_pct": 6.85,
+        "g2_doc_mean_pct": 19.97,
+        "g1_n_mention_docs": 7799,
+        "g2_n_mention_docs": 2501,
+        "chi2": 1555.02,
+        "p_chi2": 0.0,
+        "mwu_u": 7598930.0,
+        "p_mwu": 1.7240266497653492e-114
+      },
+      "us_control_blog_vs_india_private_blog": {
+        "g1": "us_control_blog",
+        "g2": "india_private_blog",
+        "g1_micro_pct": 4.69,
+        "g2_micro_pct": 21.44,
+        "ratio_g2_over_g1": 4.57,
+        "g1_doc_mean_pct": 6.85,
+        "g2_doc_mean_pct": 25.21,
+        "g1_n_mention_docs": 7799,
+        "g2_n_mention_docs": 643,
+        "chi2": 1333.4,
+        "p_chi2": 6.238888227594446e-292,
+        "mwu_u": 1687559.5,
+        "p_mwu": 3.4038092278824657e-87
+      },
+      "us_control_blog_vs_india_explainer_portal": {
+        "g1": "us_control_blog",
+        "g2": "india_explainer_portal",
+        "g1_micro_pct": 4.69,
+        "g2_micro_pct": 26.27,
+        "ratio_g2_over_g1": 5.6,
+        "g1_doc_mean_pct": 6.85,
+        "g2_doc_mean_pct": 27.32,
+        "g1_n_mention_docs": 7799,
+        "g2_n_mention_docs": 12395,
+        "chi2": 9196.43,
+        "p_chi2": 0.0,
+        "mwu_u": 27266722.5,
+        "p_mwu": 0.0
+      },
+      "us_control_blog_vs_uk_comparative_blog": {
+        "g1": "us_control_blog",
+        "g2": "uk_comparative_blog",
+        "g1_micro_pct": 4.69,
+        "g2_micro_pct": 3.88,
+        "ratio_g2_over_g1": 0.83,
+        "g1_doc_mean_pct": 6.85,
+        "g2_doc_mean_pct": 4.06,
+        "g1_n_mention_docs": 7799,
+        "g2_n_mention_docs": 4381,
+        "chi2": 25.56,
+        "p_chi2": 4.296265636257797e-07,
+        "mwu_u": 18256379.5,
+        "p_mwu": 5.3996388411075014e-24
+      },
+      "uk_comparative_blog_vs_high_signal_blog": {
+        "g1": "uk_comparative_blog",
+        "g2": "high_signal_blog",
+        "g1_micro_pct": 3.88,
+        "g2_micro_pct": 17.4,
+        "ratio_g2_over_g1": 4.49,
+        "g1_doc_mean_pct": 4.06,
+        "g2_doc_mean_pct": 18.16,
+        "g1_n_mention_docs": 4381,
+        "g2_n_mention_docs": 5829,
+        "chi2": 2766.78,
+        "p_chi2": 0.0,
+        "mwu_u": 8223232.5,
+        "p_mwu": 0.0
+      },
+      "uk_comparative_blog_vs_india_nlu_blog": {
+        "g1": "uk_comparative_blog",
+        "g2": "india_nlu_blog",
+        "g1_micro_pct": 3.88,
+        "g2_micro_pct": 19.44,
+        "ratio_g2_over_g1": 5.01,
+        "g1_doc_mean_pct": 4.06,
+        "g2_doc_mean_pct": 22.0,
+        "g1_n_mention_docs": 4381,
+        "g2_n_mention_docs": 2950,
+        "chi2": 2717.6,
+        "p_chi2": 0.0,
+        "mwu_u": 3866433.0,
+        "p_mwu": 2.99033153916139e-309
+      }
+    }
+  }
+}

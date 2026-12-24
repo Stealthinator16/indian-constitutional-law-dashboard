@@ -1,0 +1,2253 @@
+{
+  "component_id": "ext_scholarship_audit",
+  "experiment": "Exp #2 & #4 (v2): 9-Tier 2-Model LLM-as-a-Judge Quality Battery",
+  "verdict": {
+    "originality_score": "ROCK-SOLID",
+    "descriptive_recap_pct": "ROCK-SOLID",
+    "explainer_tax": "SOLID WITH CAVEAT (tier-stratified; ns in flagship/high-signal blogs)",
+    "foreign_audience_framing": "NEEDS FIX / OVERSTATED (weak IRR QWK 0.501; ns in most tiers)"
+  },
+  "meta": {
+    "model_1": "deepseek/deepseek-v4.1-flash-1017",
+    "model_2": "google/gemini-3.1-flash-lite",
+    "n_paired_articles": 270,
+    "n_tiers": 9,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "cleaning": {
+      "stanford_lr_footnote_ui_stripped": true,
+      "whiteblacklegal_ijlra_boilerplate_stripped": true,
+      "title_exclusions": "(?i)(Foreword|Editorial|Book Review|Interview|Tribute|Farewell|In Memoriam|Executive Diploma Programme)",
+      "max_per_repo_per_tier": 10
+    }
+  },
+  "tier_summary_flat": [
+    {
+      "corpus_group": "us_control",
+      "label": "US Flagship Law Reviews",
+      "region": "US",
+      "venue_type": "journal",
+      "n": 30,
+      "distinct_repos": 7,
+      "explainer_tax_mean": 0.15,
+      "explainer_tax_ci95_low": 0.05,
+      "explainer_tax_ci95_high": 0.2667,
+      "foreign_audience_mean": 0.0,
+      "foreign_audience_ci95_low": 0.0,
+      "foreign_audience_ci95_high": 0.0,
+      "originality_mean": 3.5833,
+      "originality_ci95_low": 3.35,
+      "originality_ci95_high": 3.8,
+      "recap_pct_mean": 49.5,
+      "recap_pct_ci95_low": 45.0833,
+      "recap_pct_ci95_high": 54.0
+    },
+    {
+      "corpus_group": "us_control_blog",
+      "label": "US Constitutional Blogs",
+      "region": "US",
+      "venue_type": "blog",
+      "n": 30,
+      "distinct_repos": 5,
+      "explainer_tax_mean": 0.1167,
+      "explainer_tax_ci95_low": 0.0167,
+      "explainer_tax_ci95_high": 0.25,
+      "foreign_audience_mean": 0.0,
+      "foreign_audience_ci95_low": 0.0,
+      "foreign_audience_ci95_high": 0.0,
+      "originality_mean": 2.8333,
+      "originality_ci95_low": 2.55,
+      "originality_ci95_high": 3.1,
+      "recap_pct_mean": 57.0833,
+      "recap_pct_ci95_low": 51.1667,
+      "recap_pct_ci95_high": 63.0
+    },
+    {
+      "corpus_group": "uk_comparative_blog",
+      "label": "UK & Comparative Blogs",
+      "region": "UK_Comparative",
+      "venue_type": "blog",
+      "n": 30,
+      "distinct_repos": 4,
+      "explainer_tax_mean": 0.4667,
+      "explainer_tax_ci95_low": 0.2833,
+      "explainer_tax_ci95_high": 0.65,
+      "foreign_audience_mean": 0.2667,
+      "foreign_audience_ci95_low": 0.1167,
+      "foreign_audience_ci95_high": 0.4333,
+      "originality_mean": 2.7833,
+      "originality_ci95_low": 2.55,
+      "originality_ci95_high": 3.0,
+      "recap_pct_mean": 61.3333,
+      "recap_pct_ci95_low": 56.25,
+      "recap_pct_ci95_high": 66.5833
+    },
+    {
+      "corpus_group": "high_signal_blog",
+      "label": "India High-Signal Legal Blogs",
+      "region": "India",
+      "venue_type": "blog",
+      "n": 30,
+      "distinct_repos": 11,
+      "explainer_tax_mean": 0.3167,
+      "explainer_tax_ci95_low": 0.15,
+      "explainer_tax_ci95_high": 0.5167,
+      "foreign_audience_mean": 0.0667,
+      "foreign_audience_ci95_low": 0.0,
+      "foreign_audience_ci95_high": 0.1833,
+      "originality_mean": 2.6,
+      "originality_ci95_low": 2.2667,
+      "originality_ci95_high": 2.9167,
+      "recap_pct_mean": 64.6667,
+      "recap_pct_ci95_low": 58.0,
+      "recap_pct_ci95_high": 71.5
+    },
+    {
+      "corpus_group": "india_nlu_blog",
+      "label": "India NLU Student Blogs",
+      "region": "India",
+      "venue_type": "blog",
+      "n": 30,
+      "distinct_repos": 30,
+      "explainer_tax_mean": 0.7833,
+      "explainer_tax_ci95_low": 0.55,
+      "explainer_tax_ci95_high": 1.0167,
+      "foreign_audience_mean": 0.15,
+      "foreign_audience_ci95_low": 0.0333,
+      "foreign_audience_ci95_high": 0.3,
+      "originality_mean": 2.5833,
+      "originality_ci95_low": 2.3667,
+      "originality_ci95_high": 2.8167,
+      "recap_pct_mean": 64.75,
+      "recap_pct_ci95_low": 60.3333,
+      "recap_pct_ci95_high": 69.0
+    },
+    {
+      "corpus_group": "india_flagship",
+      "label": "India Flagship NLU & Pure-Law Journals",
+      "region": "India",
+      "venue_type": "journal",
+      "n": 30,
+      "distinct_repos": 8,
+      "explainer_tax_mean": 0.3833,
+      "explainer_tax_ci95_low": 0.1833,
+      "explainer_tax_ci95_high": 0.6167,
+      "foreign_audience_mean": 0.2167,
+      "foreign_audience_ci95_low": 0.0667,
+      "foreign_audience_ci95_high": 0.4,
+      "originality_mean": 2.7333,
+      "originality_ci95_low": 2.3833,
+      "originality_ci95_high": 3.0667,
+      "recap_pct_mean": 65.1667,
+      "recap_pct_ci95_low": 58.7479,
+      "recap_pct_ci95_high": 71.8333
+    },
+    {
+      "corpus_group": "india_private_journal",
+      "label": "India Private & Non-NLU Law Journals",
+      "region": "India",
+      "venue_type": "journal",
+      "n": 30,
+      "distinct_repos": 6,
+      "explainer_tax_mean": 0.7333,
+      "explainer_tax_ci95_low": 0.5167,
+      "explainer_tax_ci95_high": 0.9667,
+      "foreign_audience_mean": 0.1333,
+      "foreign_audience_ci95_low": 0.0333,
+      "foreign_audience_ci95_high": 0.2667,
+      "originality_mean": 2.5,
+      "originality_ci95_low": 2.25,
+      "originality_ci95_high": 2.7667,
+      "recap_pct_mean": 70.1667,
+      "recap_pct_ci95_low": 66.0833,
+      "recap_pct_ci95_high": 74.1667
+    },
+    {
+      "corpus_group": "india_fast_track",
+      "label": "India Fast-Track OA Journals",
+      "region": "India",
+      "venue_type": "journal",
+      "n": 30,
+      "distinct_repos": 9,
+      "explainer_tax_mean": 1.05,
+      "explainer_tax_ci95_low": 0.7833,
+      "explainer_tax_ci95_high": 1.3167,
+      "foreign_audience_mean": 0.3333,
+      "foreign_audience_ci95_low": 0.1833,
+      "foreign_audience_ci95_high": 0.5,
+      "originality_mean": 1.9,
+      "originality_ci95_low": 1.6833,
+      "originality_ci95_high": 2.15,
+      "recap_pct_mean": 77.5,
+      "recap_pct_ci95_low": 72.8333,
+      "recap_pct_ci95_high": 81.6667
+    },
+    {
+      "corpus_group": "india_explainer_portal",
+      "label": "India Legal Explainer Portals",
+      "region": "India",
+      "venue_type": "portal",
+      "n": 30,
+      "distinct_repos": 5,
+      "explainer_tax_mean": 1.2667,
+      "explainer_tax_ci95_low": 0.95,
+      "explainer_tax_ci95_high": 1.5667,
+      "foreign_audience_mean": 0.3,
+      "foreign_audience_ci95_low": 0.1333,
+      "foreign_audience_ci95_high": 0.5,
+      "originality_mean": 1.2833,
+      "originality_ci95_low": 1.15,
+      "originality_ci95_high": 1.4333,
+      "recap_pct_mean": 88.9167,
+      "recap_pct_ci95_low": 86.1667,
+      "recap_pct_ci95_high": 91.4167
+    }
+  ],
+  "ensemble_by_tier": {
+    "us_control": {
+      "n": 30,
+      "distinct_repos": 7,
+      "max_per_repo": 5,
+      "repo_counts": {
+        "nyu_lr": 5,
+        "ucla_lr": 5,
+        "california_lr": 4,
+        "stanford_lr": 4,
+        "texas_lr": 4,
+        "virginia_lr": 4,
+        "yale_jreg_bulletin": 4
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.15,
+          "median": 0.0,
+          "sd": 0.298,
+          "ci95_low": 0.05,
+          "ci95_high": 0.2667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "originality_score": {
+          "mean": 3.5833,
+          "median": 3.5,
+          "sd": 0.6576,
+          "ci95_low": 3.35,
+          "ci95_high": 3.8
+        },
+        "descriptive_recap_pct": {
+          "mean": 49.5,
+          "median": 48.75,
+          "sd": 12.7205,
+          "ci95_low": 45.0833,
+          "ci95_high": 54.0
+        }
+      }
+    },
+    "us_control_blog": {
+      "n": 30,
+      "distinct_repos": 5,
+      "max_per_repo": 6,
+      "repo_counts": {
+        "balkinization": 6,
+        "dorf_on_law": 6,
+        "just_security": 6,
+        "lpe_blog": 6,
+        "yale_jreg_notice": 6
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.1167,
+          "median": 0.0,
+          "sd": 0.3395,
+          "ci95_low": 0.0167,
+          "ci95_high": 0.25
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "originality_score": {
+          "mean": 2.8333,
+          "median": 3.0,
+          "sd": 0.7805,
+          "ci95_low": 2.55,
+          "ci95_high": 3.1
+        },
+        "descriptive_recap_pct": {
+          "mean": 57.0833,
+          "median": 53.75,
+          "sd": 16.906,
+          "ci95_low": 51.1667,
+          "ci95_high": 63.0
+        }
+      }
+    },
+    "uk_comparative_blog": {
+      "n": 30,
+      "distinct_repos": 4,
+      "max_per_repo": 8,
+      "repo_counts": {
+        "ohrh": 8,
+        "verfassungsblog": 8,
+        "iconnect": 7,
+        "ukcla": 7
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.4667,
+          "median": 0.5,
+          "sd": 0.5241,
+          "ci95_low": 0.2833,
+          "ci95_high": 0.65
+        },
+        "foreign_audience_framing": {
+          "mean": 0.2667,
+          "median": 0.0,
+          "sd": 0.4686,
+          "ci95_low": 0.1167,
+          "ci95_high": 0.4333
+        },
+        "originality_score": {
+          "mean": 2.7833,
+          "median": 3.0,
+          "sd": 0.6524,
+          "ci95_low": 2.55,
+          "ci95_high": 3.0
+        },
+        "descriptive_recap_pct": {
+          "mean": 61.3333,
+          "median": 60.0,
+          "sd": 14.6913,
+          "ci95_low": 56.25,
+          "ci95_high": 66.5833
+        }
+      }
+    },
+    "high_signal_blog": {
+      "n": 30,
+      "distinct_repos": 11,
+      "max_per_repo": 3,
+      "repo_counts": {
+        "iclp": 3,
+        "indiacorplaw": 3,
+        "irccl": 3,
+        "laot": 3,
+        "leapblog": 3,
+        "scconline_blog": 3,
+        "scconline_blog_w2": 3,
+        "scobserver": 3,
+        "bharatchugh": 2,
+        "medianama": 2,
+        "proofofguilt": 2
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.3167,
+          "median": 0.0,
+          "sd": 0.5331,
+          "ci95_low": 0.15,
+          "ci95_high": 0.5167
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0667,
+          "median": 0.0,
+          "sd": 0.2857,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1833
+        },
+        "originality_score": {
+          "mean": 2.6,
+          "median": 3.0,
+          "sd": 0.9505,
+          "ci95_low": 2.2667,
+          "ci95_high": 2.9167
+        },
+        "descriptive_recap_pct": {
+          "mean": 64.6667,
+          "median": 66.25,
+          "sd": 19.4729,
+          "ci95_low": 58.0,
+          "ci95_high": 71.5
+        }
+      }
+    },
+    "india_nlu_blog": {
+      "n": 30,
+      "distinct_repos": 30,
+      "max_per_repo": 1,
+      "repo_counts": {
+        "gnlu_gcls_blog": 1,
+        "gnlu_gjle_blog": 1,
+        "hnlu_ccls_blog": 1,
+        "hnlu_pcls_blog": 1,
+        "nlsiu_ijiel_blog": 1,
+        "nlsiu_ijlt_blog": 1,
+        "nlsiu_lspr": 1,
+        "nlsiu_nls_blog": 1,
+        "nlsiu_nlsblr_blog": 1,
+        "nlsiu_nlsir_blog": 1,
+        "nlsiu_slr_blog": 1,
+        "nlud_cclgfl_blog": 1,
+        "nluj_ccls_blog": 1,
+        "nluj_lr_blog": 1,
+        "nluo_cls_blog": 1,
+        "nuals_lj_blog": 1,
+        "nujs_cls_blog": 1,
+        "nujs_iptls_blog": 1,
+        "nujs_jils_blog": 1,
+        "nujs_silp_blog": 1,
+        "nujs_sitc_blog": 1,
+        "nusrl_ccl_blog": 1,
+        "nusrl_ccr_blog": 1,
+        "nusrl_cplan_blog": 1,
+        "rgnul_cadr_blog": 1,
+        "rgnul_cccpl_blog": 1,
+        "rgnul_rlac_blog": 1,
+        "rgnul_rsrr_blog": 1,
+        "rmlnlu_lr_blog": 1,
+        "rmlnlu_seclpp_blog": 1
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.7833,
+          "median": 1.0,
+          "sd": 0.639,
+          "ci95_low": 0.55,
+          "ci95_high": 1.0167
+        },
+        "foreign_audience_framing": {
+          "mean": 0.15,
+          "median": 0.0,
+          "sd": 0.3749,
+          "ci95_low": 0.0333,
+          "ci95_high": 0.3
+        },
+        "originality_score": {
+          "mean": 2.5833,
+          "median": 2.5,
+          "sd": 0.6309,
+          "ci95_low": 2.3667,
+          "ci95_high": 2.8167
+        },
+        "descriptive_recap_pct": {
+          "mean": 64.75,
+          "median": 65.0,
+          "sd": 12.1476,
+          "ci95_low": 60.3333,
+          "ci95_high": 69.0
+        }
+      }
+    },
+    "india_flagship": {
+      "n": 30,
+      "distinct_repos": 8,
+      "max_per_repo": 4,
+      "repo_counts": {
+        "gnlu_gjle_pdf": 4,
+        "jipr_niscpr": 4,
+        "nluassam_journals_pdf": 4,
+        "nujs_jils_pdf": 4,
+        "nujs_lr": 4,
+        "rmlnlu_lr_pdf": 4,
+        "nlud_cllra_pdf": 3,
+        "nlud_jnlud_pdf": 3
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.3833,
+          "median": 0.0,
+          "sd": 0.6254,
+          "ci95_low": 0.1833,
+          "ci95_high": 0.6167
+        },
+        "foreign_audience_framing": {
+          "mean": 0.2167,
+          "median": 0.0,
+          "sd": 0.4676,
+          "ci95_low": 0.0667,
+          "ci95_high": 0.4
+        },
+        "originality_score": {
+          "mean": 2.7333,
+          "median": 3.0,
+          "sd": 0.9625,
+          "ci95_low": 2.3833,
+          "ci95_high": 3.0667
+        },
+        "descriptive_recap_pct": {
+          "mean": 65.1667,
+          "median": 63.75,
+          "sd": 18.592,
+          "ci95_low": 58.7479,
+          "ci95_high": 71.8333
+        }
+      }
+    },
+    "india_private_journal": {
+      "n": 30,
+      "distinct_repos": 6,
+      "max_per_repo": 5,
+      "repo_counts": {
+        "alliance_ijls": 5,
+        "culj_christ": 5,
+        "du_djcl": 5,
+        "du_jlaj": 5,
+        "du_nclj": 5,
+        "pulr_panjab": 5
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.7333,
+          "median": 1.0,
+          "sd": 0.6397,
+          "ci95_low": 0.5167,
+          "ci95_high": 0.9667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.1333,
+          "median": 0.0,
+          "sd": 0.3457,
+          "ci95_low": 0.0333,
+          "ci95_high": 0.2667
+        },
+        "originality_score": {
+          "mean": 2.5,
+          "median": 2.5,
+          "sd": 0.7192,
+          "ci95_low": 2.25,
+          "ci95_high": 2.7667
+        },
+        "descriptive_recap_pct": {
+          "mean": 70.1667,
+          "median": 72.5,
+          "sd": 11.4834,
+          "ci95_low": 66.0833,
+          "ci95_high": 74.1667
+        }
+      }
+    },
+    "india_fast_track": {
+      "n": 30,
+      "distinct_repos": 9,
+      "max_per_repo": 4,
+      "repo_counts": {
+        "ijlra": 4,
+        "lawbrigade": 4,
+        "whiteblacklegal": 4,
+        "burnishedlaw": 3,
+        "ijirl": 3,
+        "ijlsi": 3,
+        "ijlsss": 3,
+        "lawctopus_academike": 3,
+        "supremoamicus": 3
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 1.05,
+          "median": 1.25,
+          "sd": 0.7583,
+          "ci95_low": 0.7833,
+          "ci95_high": 1.3167
+        },
+        "foreign_audience_framing": {
+          "mean": 0.3333,
+          "median": 0.0,
+          "sd": 0.4611,
+          "ci95_low": 0.1833,
+          "ci95_high": 0.5
+        },
+        "originality_score": {
+          "mean": 1.9,
+          "median": 2.0,
+          "sd": 0.6747,
+          "ci95_low": 1.6833,
+          "ci95_high": 2.15
+        },
+        "descriptive_recap_pct": {
+          "mean": 77.5,
+          "median": 77.5,
+          "sd": 12.6286,
+          "ci95_low": 72.8333,
+          "ci95_high": 81.6667
+        }
+      }
+    },
+    "india_explainer_portal": {
+      "n": 30,
+      "distinct_repos": 5,
+      "max_per_repo": 6,
+      "repo_counts": {
+        "indianlegalsolution": 6,
+        "ipleaders": 6,
+        "lawbhoomi": 6,
+        "lawtimesjournal": 6,
+        "taxguru": 6
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 1.2667,
+          "median": 1.75,
+          "sd": 0.8782,
+          "ci95_low": 0.95,
+          "ci95_high": 1.5667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.3,
+          "median": 0.0,
+          "sd": 0.5186,
+          "ci95_low": 0.1333,
+          "ci95_high": 0.5
+        },
+        "originality_score": {
+          "mean": 1.2833,
+          "median": 1.0,
+          "sd": 0.3869,
+          "ci95_low": 1.15,
+          "ci95_high": 1.4333
+        },
+        "descriptive_recap_pct": {
+          "mean": 88.9167,
+          "median": 92.5,
+          "sd": 7.4765,
+          "ci95_low": 86.1667,
+          "ci95_high": 91.4167
+        }
+      }
+    }
+  },
+  "model_1_by_tier": {
+    "us_control": {
+      "n": 30,
+      "distinct_repos": 7,
+      "max_per_repo": 5,
+      "repo_counts": {
+        "nyu_lr": 5,
+        "ucla_lr": 5,
+        "california_lr": 4,
+        "stanford_lr": 4,
+        "texas_lr": 4,
+        "virginia_lr": 4,
+        "yale_jreg_bulletin": 4
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.2,
+          "median": 0.0,
+          "sd": 0.4068,
+          "ci95_low": 0.0667,
+          "ci95_high": 0.3667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "originality_score": {
+          "mean": 3.7333,
+          "median": 4.0,
+          "sd": 0.6397,
+          "ci95_low": 3.5,
+          "ci95_high": 3.9333
+        },
+        "descriptive_recap_pct": {
+          "mean": 39.6667,
+          "median": 37.5,
+          "sd": 11.3664,
+          "ci95_low": 35.8333,
+          "ci95_high": 43.6667
+        }
+      }
+    },
+    "us_control_blog": {
+      "n": 30,
+      "distinct_repos": 5,
+      "max_per_repo": 6,
+      "repo_counts": {
+        "balkinization": 6,
+        "dorf_on_law": 6,
+        "just_security": 6,
+        "lpe_blog": 6,
+        "yale_jreg_notice": 6
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.0333,
+          "median": 0.0,
+          "sd": 0.1826,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "originality_score": {
+          "mean": 3.0333,
+          "median": 3.0,
+          "sd": 0.8087,
+          "ci95_low": 2.7333,
+          "ci95_high": 3.3
+        },
+        "descriptive_recap_pct": {
+          "mean": 48.0,
+          "median": 40.0,
+          "sd": 18.0803,
+          "ci95_low": 41.8333,
+          "ci95_high": 54.5
+        }
+      }
+    },
+    "uk_comparative_blog": {
+      "n": 30,
+      "distinct_repos": 4,
+      "max_per_repo": 8,
+      "repo_counts": {
+        "ohrh": 8,
+        "verfassungsblog": 8,
+        "iconnect": 7,
+        "ukcla": 7
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.4333,
+          "median": 0.0,
+          "sd": 0.504,
+          "ci95_low": 0.2667,
+          "ci95_high": 0.6
+        },
+        "foreign_audience_framing": {
+          "mean": 0.1667,
+          "median": 0.0,
+          "sd": 0.379,
+          "ci95_low": 0.0333,
+          "ci95_high": 0.3
+        },
+        "originality_score": {
+          "mean": 2.9667,
+          "median": 3.0,
+          "sd": 0.7649,
+          "ci95_low": 2.7,
+          "ci95_high": 3.2333
+        },
+        "descriptive_recap_pct": {
+          "mean": 52.6667,
+          "median": 55.0,
+          "sd": 16.6471,
+          "ci95_low": 47.0,
+          "ci95_high": 58.6667
+        }
+      }
+    },
+    "high_signal_blog": {
+      "n": 30,
+      "distinct_repos": 11,
+      "max_per_repo": 3,
+      "repo_counts": {
+        "iclp": 3,
+        "indiacorplaw": 3,
+        "irccl": 3,
+        "laot": 3,
+        "leapblog": 3,
+        "scconline_blog": 3,
+        "scconline_blog_w2": 3,
+        "scobserver": 3,
+        "bharatchugh": 2,
+        "medianama": 2,
+        "proofofguilt": 2
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.3,
+          "median": 0.0,
+          "sd": 0.535,
+          "ci95_low": 0.1333,
+          "ci95_high": 0.5
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0667,
+          "median": 0.0,
+          "sd": 0.2537,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1667
+        },
+        "originality_score": {
+          "mean": 2.7667,
+          "median": 3.0,
+          "sd": 0.9714,
+          "ci95_low": 2.4,
+          "ci95_high": 3.1
+        },
+        "descriptive_recap_pct": {
+          "mean": 56.5,
+          "median": 60.0,
+          "sd": 20.933,
+          "ci95_low": 49.3333,
+          "ci95_high": 64.0
+        }
+      }
+    },
+    "india_nlu_blog": {
+      "n": 30,
+      "distinct_repos": 30,
+      "max_per_repo": 1,
+      "repo_counts": {
+        "gnlu_gcls_blog": 1,
+        "gnlu_gjle_blog": 1,
+        "hnlu_ccls_blog": 1,
+        "hnlu_pcls_blog": 1,
+        "nlsiu_ijiel_blog": 1,
+        "nlsiu_ijlt_blog": 1,
+        "nlsiu_lspr": 1,
+        "nlsiu_nls_blog": 1,
+        "nlsiu_nlsblr_blog": 1,
+        "nlsiu_nlsir_blog": 1,
+        "nlsiu_slr_blog": 1,
+        "nlud_cclgfl_blog": 1,
+        "nluj_ccls_blog": 1,
+        "nluj_lr_blog": 1,
+        "nluo_cls_blog": 1,
+        "nuals_lj_blog": 1,
+        "nujs_cls_blog": 1,
+        "nujs_iptls_blog": 1,
+        "nujs_jils_blog": 1,
+        "nujs_silp_blog": 1,
+        "nujs_sitc_blog": 1,
+        "nusrl_ccl_blog": 1,
+        "nusrl_ccr_blog": 1,
+        "nusrl_cplan_blog": 1,
+        "rgnul_cadr_blog": 1,
+        "rgnul_cccpl_blog": 1,
+        "rgnul_rlac_blog": 1,
+        "rgnul_rsrr_blog": 1,
+        "rmlnlu_lr_blog": 1,
+        "rmlnlu_seclpp_blog": 1
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.7333,
+          "median": 1.0,
+          "sd": 0.5833,
+          "ci95_low": 0.5333,
+          "ci95_high": 0.9333
+        },
+        "foreign_audience_framing": {
+          "mean": 0.1,
+          "median": 0.0,
+          "sd": 0.3051,
+          "ci95_low": 0.0,
+          "ci95_high": 0.2333
+        },
+        "originality_score": {
+          "mean": 2.7,
+          "median": 3.0,
+          "sd": 0.596,
+          "ci95_low": 2.5,
+          "ci95_high": 2.9
+        },
+        "descriptive_recap_pct": {
+          "mean": 57.3333,
+          "median": 60.0,
+          "sd": 13.1787,
+          "ci95_low": 52.5,
+          "ci95_high": 61.8333
+        }
+      }
+    },
+    "india_flagship": {
+      "n": 30,
+      "distinct_repos": 8,
+      "max_per_repo": 4,
+      "repo_counts": {
+        "gnlu_gjle_pdf": 4,
+        "jipr_niscpr": 4,
+        "nluassam_journals_pdf": 4,
+        "nujs_jils_pdf": 4,
+        "nujs_lr": 4,
+        "rmlnlu_lr_pdf": 4,
+        "nlud_cllra_pdf": 3,
+        "nlud_jnlud_pdf": 3
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.3333,
+          "median": 0.0,
+          "sd": 0.5467,
+          "ci95_low": 0.1667,
+          "ci95_high": 0.5333
+        },
+        "foreign_audience_framing": {
+          "mean": 0.1333,
+          "median": 0.0,
+          "sd": 0.3457,
+          "ci95_low": 0.0333,
+          "ci95_high": 0.2667
+        },
+        "originality_score": {
+          "mean": 2.9,
+          "median": 3.0,
+          "sd": 0.9595,
+          "ci95_low": 2.5333,
+          "ci95_high": 3.2333
+        },
+        "descriptive_recap_pct": {
+          "mean": 57.8333,
+          "median": 60.0,
+          "sd": 20.4974,
+          "ci95_low": 50.8333,
+          "ci95_high": 65.1667
+        }
+      }
+    },
+    "india_private_journal": {
+      "n": 30,
+      "distinct_repos": 6,
+      "max_per_repo": 5,
+      "repo_counts": {
+        "alliance_ijls": 5,
+        "culj_christ": 5,
+        "du_djcl": 5,
+        "du_jlaj": 5,
+        "du_nclj": 5,
+        "pulr_panjab": 5
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.6667,
+          "median": 1.0,
+          "sd": 0.6065,
+          "ci95_low": 0.4667,
+          "ci95_high": 0.8667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.1333,
+          "median": 0.0,
+          "sd": 0.3457,
+          "ci95_low": 0.0333,
+          "ci95_high": 0.2667
+        },
+        "originality_score": {
+          "mean": 2.6333,
+          "median": 3.0,
+          "sd": 0.6687,
+          "ci95_low": 2.4,
+          "ci95_high": 2.8667
+        },
+        "descriptive_recap_pct": {
+          "mean": 62.1667,
+          "median": 60.0,
+          "sd": 12.0117,
+          "ci95_low": 58.0,
+          "ci95_high": 66.3333
+        }
+      }
+    },
+    "india_fast_track": {
+      "n": 30,
+      "distinct_repos": 9,
+      "max_per_repo": 4,
+      "repo_counts": {
+        "ijlra": 4,
+        "lawbrigade": 4,
+        "whiteblacklegal": 4,
+        "burnishedlaw": 3,
+        "ijirl": 3,
+        "ijlsi": 3,
+        "ijlsss": 3,
+        "lawctopus_academike": 3,
+        "supremoamicus": 3
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.9333,
+          "median": 1.0,
+          "sd": 0.6915,
+          "ci95_low": 0.7,
+          "ci95_high": 1.1667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.2667,
+          "median": 0.0,
+          "sd": 0.4498,
+          "ci95_low": 0.1333,
+          "ci95_high": 0.4333
+        },
+        "originality_score": {
+          "mean": 2.0667,
+          "median": 2.0,
+          "sd": 0.6915,
+          "ci95_low": 1.8333,
+          "ci95_high": 2.3
+        },
+        "descriptive_recap_pct": {
+          "mean": 70.1667,
+          "median": 70.0,
+          "sd": 14.6501,
+          "ci95_low": 64.8333,
+          "ci95_high": 75.1667
+        }
+      }
+    },
+    "india_explainer_portal": {
+      "n": 30,
+      "distinct_repos": 5,
+      "max_per_repo": 6,
+      "repo_counts": {
+        "indianlegalsolution": 6,
+        "ipleaders": 6,
+        "lawbhoomi": 6,
+        "lawtimesjournal": 6,
+        "taxguru": 6
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 1.2667,
+          "median": 2.0,
+          "sd": 0.8683,
+          "ci95_low": 0.9667,
+          "ci95_high": 1.5667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.3,
+          "median": 0.0,
+          "sd": 0.535,
+          "ci95_low": 0.1333,
+          "ci95_high": 0.5
+        },
+        "originality_score": {
+          "mean": 1.4,
+          "median": 1.0,
+          "sd": 0.4983,
+          "ci95_low": 1.2333,
+          "ci95_high": 1.5667
+        },
+        "descriptive_recap_pct": {
+          "mean": 84.0,
+          "median": 87.5,
+          "sd": 9.6847,
+          "ci95_low": 80.5,
+          "ci95_high": 87.3333
+        }
+      }
+    }
+  },
+  "model_2_by_tier": {
+    "us_control": {
+      "n": 30,
+      "distinct_repos": 7,
+      "max_per_repo": 5,
+      "repo_counts": {
+        "nyu_lr": 5,
+        "ucla_lr": 5,
+        "california_lr": 4,
+        "stanford_lr": 4,
+        "texas_lr": 4,
+        "virginia_lr": 4,
+        "yale_jreg_bulletin": 4
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.1,
+          "median": 0.0,
+          "sd": 0.3051,
+          "ci95_low": 0.0,
+          "ci95_high": 0.2
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "originality_score": {
+          "mean": 3.4333,
+          "median": 3.0,
+          "sd": 0.7739,
+          "ci95_low": 3.1667,
+          "ci95_high": 3.7
+        },
+        "descriptive_recap_pct": {
+          "mean": 59.3333,
+          "median": 65.0,
+          "sd": 16.2275,
+          "ci95_low": 53.6667,
+          "ci95_high": 65.0
+        }
+      }
+    },
+    "us_control_blog": {
+      "n": 30,
+      "distinct_repos": 5,
+      "max_per_repo": 6,
+      "repo_counts": {
+        "balkinization": 6,
+        "dorf_on_law": 6,
+        "just_security": 6,
+        "lpe_blog": 6,
+        "yale_jreg_notice": 6
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.2,
+          "median": 0.0,
+          "sd": 0.5509,
+          "ci95_low": 0.0333,
+          "ci95_high": 0.4
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "originality_score": {
+          "mean": 2.6333,
+          "median": 3.0,
+          "sd": 0.8503,
+          "ci95_low": 2.3333,
+          "ci95_high": 2.9333
+        },
+        "descriptive_recap_pct": {
+          "mean": 66.1667,
+          "median": 67.5,
+          "sd": 17.7959,
+          "ci95_low": 59.8333,
+          "ci95_high": 72.1667
+        }
+      }
+    },
+    "uk_comparative_blog": {
+      "n": 30,
+      "distinct_repos": 4,
+      "max_per_repo": 8,
+      "repo_counts": {
+        "ohrh": 8,
+        "verfassungsblog": 8,
+        "iconnect": 7,
+        "ukcla": 7
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.5,
+          "median": 0.0,
+          "sd": 0.6823,
+          "ci95_low": 0.2667,
+          "ci95_high": 0.7333
+        },
+        "foreign_audience_framing": {
+          "mean": 0.3667,
+          "median": 0.0,
+          "sd": 0.6687,
+          "ci95_low": 0.1333,
+          "ci95_high": 0.6
+        },
+        "originality_score": {
+          "mean": 2.6,
+          "median": 3.0,
+          "sd": 0.6215,
+          "ci95_low": 2.3667,
+          "ci95_high": 2.8
+        },
+        "descriptive_recap_pct": {
+          "mean": 70.0,
+          "median": 65.0,
+          "sd": 13.7088,
+          "ci95_low": 65.1667,
+          "ci95_high": 74.8333
+        }
+      }
+    },
+    "high_signal_blog": {
+      "n": 30,
+      "distinct_repos": 11,
+      "max_per_repo": 3,
+      "repo_counts": {
+        "iclp": 3,
+        "indiacorplaw": 3,
+        "irccl": 3,
+        "laot": 3,
+        "leapblog": 3,
+        "scconline_blog": 3,
+        "scconline_blog_w2": 3,
+        "scobserver": 3,
+        "bharatchugh": 2,
+        "medianama": 2,
+        "proofofguilt": 2
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.3333,
+          "median": 0.0,
+          "sd": 0.6065,
+          "ci95_low": 0.1333,
+          "ci95_high": 0.5667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.0667,
+          "median": 0.0,
+          "sd": 0.3651,
+          "ci95_low": 0.0,
+          "ci95_high": 0.2
+        },
+        "originality_score": {
+          "mean": 2.4333,
+          "median": 3.0,
+          "sd": 1.04,
+          "ci95_low": 2.0667,
+          "ci95_high": 2.8
+        },
+        "descriptive_recap_pct": {
+          "mean": 72.8333,
+          "median": 72.5,
+          "sd": 18.8315,
+          "ci95_low": 66.1667,
+          "ci95_high": 79.3333
+        }
+      }
+    },
+    "india_nlu_blog": {
+      "n": 30,
+      "distinct_repos": 30,
+      "max_per_repo": 1,
+      "repo_counts": {
+        "gnlu_gcls_blog": 1,
+        "gnlu_gjle_blog": 1,
+        "hnlu_ccls_blog": 1,
+        "hnlu_pcls_blog": 1,
+        "nlsiu_ijiel_blog": 1,
+        "nlsiu_ijlt_blog": 1,
+        "nlsiu_lspr": 1,
+        "nlsiu_nls_blog": 1,
+        "nlsiu_nlsblr_blog": 1,
+        "nlsiu_nlsir_blog": 1,
+        "nlsiu_slr_blog": 1,
+        "nlud_cclgfl_blog": 1,
+        "nluj_ccls_blog": 1,
+        "nluj_lr_blog": 1,
+        "nluo_cls_blog": 1,
+        "nuals_lj_blog": 1,
+        "nujs_cls_blog": 1,
+        "nujs_iptls_blog": 1,
+        "nujs_jils_blog": 1,
+        "nujs_silp_blog": 1,
+        "nujs_sitc_blog": 1,
+        "nusrl_ccl_blog": 1,
+        "nusrl_ccr_blog": 1,
+        "nusrl_cplan_blog": 1,
+        "rgnul_cadr_blog": 1,
+        "rgnul_cccpl_blog": 1,
+        "rgnul_rlac_blog": 1,
+        "rgnul_rsrr_blog": 1,
+        "rmlnlu_lr_blog": 1,
+        "rmlnlu_seclpp_blog": 1
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.8333,
+          "median": 1.0,
+          "sd": 0.7915,
+          "ci95_low": 0.5667,
+          "ci95_high": 1.1333
+        },
+        "foreign_audience_framing": {
+          "mean": 0.2,
+          "median": 0.0,
+          "sd": 0.5509,
+          "ci95_low": 0.0333,
+          "ci95_high": 0.4
+        },
+        "originality_score": {
+          "mean": 2.4667,
+          "median": 2.0,
+          "sd": 0.7303,
+          "ci95_low": 2.2,
+          "ci95_high": 2.7333
+        },
+        "descriptive_recap_pct": {
+          "mean": 72.1667,
+          "median": 72.5,
+          "sd": 12.8441,
+          "ci95_low": 67.5,
+          "ci95_high": 76.5
+        }
+      }
+    },
+    "india_flagship": {
+      "n": 30,
+      "distinct_repos": 8,
+      "max_per_repo": 4,
+      "repo_counts": {
+        "gnlu_gjle_pdf": 4,
+        "jipr_niscpr": 4,
+        "nluassam_journals_pdf": 4,
+        "nujs_jils_pdf": 4,
+        "nujs_lr": 4,
+        "rmlnlu_lr_pdf": 4,
+        "nlud_cllra_pdf": 3,
+        "nlud_jnlud_pdf": 3
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.4333,
+          "median": 0.0,
+          "sd": 0.7279,
+          "ci95_low": 0.2,
+          "ci95_high": 0.7
+        },
+        "foreign_audience_framing": {
+          "mean": 0.3,
+          "median": 0.0,
+          "sd": 0.6513,
+          "ci95_low": 0.1,
+          "ci95_high": 0.5667
+        },
+        "originality_score": {
+          "mean": 2.5667,
+          "median": 3.0,
+          "sd": 1.04,
+          "ci95_low": 2.2,
+          "ci95_high": 2.9333
+        },
+        "descriptive_recap_pct": {
+          "mean": 72.5,
+          "median": 67.5,
+          "sd": 18.135,
+          "ci95_low": 66.0,
+          "ci95_high": 78.8333
+        }
+      }
+    },
+    "india_private_journal": {
+      "n": 30,
+      "distinct_repos": 6,
+      "max_per_repo": 5,
+      "repo_counts": {
+        "alliance_ijls": 5,
+        "culj_christ": 5,
+        "du_djcl": 5,
+        "du_jlaj": 5,
+        "du_nclj": 5,
+        "pulr_panjab": 5
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 0.8,
+          "median": 1.0,
+          "sd": 0.7611,
+          "ci95_low": 0.5333,
+          "ci95_high": 1.0667
+        },
+        "foreign_audience_framing": {
+          "mean": 0.1333,
+          "median": 0.0,
+          "sd": 0.4342,
+          "ci95_low": 0.0,
+          "ci95_high": 0.3
+        },
+        "originality_score": {
+          "mean": 2.3667,
+          "median": 2.0,
+          "sd": 0.8503,
+          "ci95_low": 2.1,
+          "ci95_high": 2.6667
+        },
+        "descriptive_recap_pct": {
+          "mean": 78.1667,
+          "median": 85.0,
+          "sd": 11.9974,
+          "ci95_low": 73.8292,
+          "ci95_high": 82.1667
+        }
+      }
+    },
+    "india_fast_track": {
+      "n": 30,
+      "distinct_repos": 9,
+      "max_per_repo": 4,
+      "repo_counts": {
+        "ijlra": 4,
+        "lawbrigade": 4,
+        "whiteblacklegal": 4,
+        "burnishedlaw": 3,
+        "ijirl": 3,
+        "ijlsi": 3,
+        "ijlsss": 3,
+        "lawctopus_academike": 3,
+        "supremoamicus": 3
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 1.1667,
+          "median": 1.5,
+          "sd": 0.9129,
+          "ci95_low": 0.8333,
+          "ci95_high": 1.5
+        },
+        "foreign_audience_framing": {
+          "mean": 0.4,
+          "median": 0.0,
+          "sd": 0.6747,
+          "ci95_low": 0.1667,
+          "ci95_high": 0.6333
+        },
+        "originality_score": {
+          "mean": 1.7333,
+          "median": 2.0,
+          "sd": 0.7397,
+          "ci95_low": 1.5,
+          "ci95_high": 2.0
+        },
+        "descriptive_recap_pct": {
+          "mean": 84.8333,
+          "median": 85.0,
+          "sd": 11.4081,
+          "ci95_low": 80.5,
+          "ci95_high": 88.3333
+        }
+      }
+    },
+    "india_explainer_portal": {
+      "n": 30,
+      "distinct_repos": 5,
+      "max_per_repo": 6,
+      "repo_counts": {
+        "indianlegalsolution": 6,
+        "ipleaders": 6,
+        "lawbhoomi": 6,
+        "lawtimesjournal": 6,
+        "taxguru": 6
+      },
+      "metrics": {
+        "explainer_tax": {
+          "mean": 1.2667,
+          "median": 2.0,
+          "sd": 0.9803,
+          "ci95_low": 0.9333,
+          "ci95_high": 1.6
+        },
+        "foreign_audience_framing": {
+          "mean": 0.3,
+          "median": 0.0,
+          "sd": 0.6513,
+          "ci95_low": 0.1,
+          "ci95_high": 0.5667
+        },
+        "originality_score": {
+          "mean": 1.1667,
+          "median": 1.0,
+          "sd": 0.379,
+          "ci95_low": 1.0333,
+          "ci95_high": 1.3
+        },
+        "descriptive_recap_pct": {
+          "mean": 93.8333,
+          "median": 95.0,
+          "sd": 5.8255,
+          "ci95_low": 91.6667,
+          "ci95_high": 95.6667
+        }
+      }
+    }
+  },
+  "mann_whitney_holm": {
+    "indian_journals_vs_us_control": [
+      {
+        "metric": "explainer_tax",
+        "tier": "india_flagship",
+        "control": "us_control",
+        "tier_mean": 0.3833,
+        "control_mean": 0.15,
+        "diff": 0.2333,
+        "u_stat": 506.5,
+        "p_raw": 0.28653872218488197,
+        "cliffs_delta": 0.1256,
+        "p_holm": 0.28653872218488197,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_flagship",
+        "control": "us_control",
+        "tier_mean": 0.2167,
+        "control_mean": 0.0,
+        "diff": 0.2167,
+        "u_stat": 540.0,
+        "p_raw": 0.011014533679584056,
+        "cliffs_delta": 0.2,
+        "p_holm": 0.03304360103875217,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_flagship",
+        "control": "us_control",
+        "tier_mean": 2.7333,
+        "control_mean": 3.5833,
+        "diff": -0.85,
+        "u_stat": 223.0,
+        "p_raw": 0.0006274171861465686,
+        "cliffs_delta": -0.5044,
+        "p_holm": 0.0037645031168794113,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_flagship",
+        "control": "us_control",
+        "tier_mean": 65.1667,
+        "control_mean": 49.5,
+        "diff": 15.6667,
+        "u_stat": 672.5,
+        "p_raw": 0.000998395767606735,
+        "cliffs_delta": 0.4944,
+        "p_holm": 0.00399358307042694,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_private_journal",
+        "control": "us_control",
+        "tier_mean": 0.7333,
+        "control_mean": 0.15,
+        "diff": 0.5833,
+        "u_stat": 687.0,
+        "p_raw": 0.00011515564714776256,
+        "cliffs_delta": 0.5267,
+        "p_holm": 0.0008060895300343379,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_private_journal",
+        "control": "us_control",
+        "tier_mean": 0.1333,
+        "control_mean": 0.0,
+        "diff": 0.1333,
+        "u_stat": 525.0,
+        "p_raw": 0.02154555441055648,
+        "cliffs_delta": 0.1667,
+        "p_holm": 0.04309110882111296,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_private_journal",
+        "control": "us_control",
+        "tier_mean": 2.5,
+        "control_mean": 3.5833,
+        "diff": -1.0833,
+        "u_stat": 118.5,
+        "p_raw": 6.571705864429698e-07,
+        "cliffs_delta": -0.7367,
+        "p_holm": 7.228876450872668e-06,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_private_journal",
+        "control": "us_control",
+        "tier_mean": 70.1667,
+        "control_mean": 49.5,
+        "diff": 20.6667,
+        "u_stat": 792.0,
+        "p_raw": 4.059324576138777e-07,
+        "cliffs_delta": 0.76,
+        "p_holm": 4.8711894913665325e-06,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_fast_track",
+        "control": "us_control",
+        "tier_mean": 1.05,
+        "control_mean": 0.15,
+        "diff": 0.9,
+        "u_stat": 738.0,
+        "p_raw": 4.276526937038392e-06,
+        "cliffs_delta": 0.64,
+        "p_holm": 3.848874243334553e-05,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_fast_track",
+        "control": "us_control",
+        "tier_mean": 0.3333,
+        "control_mean": 0.0,
+        "diff": 0.3333,
+        "u_stat": 645.0,
+        "p_raw": 6.349017793738129e-05,
+        "cliffs_delta": 0.4333,
+        "p_holm": 0.0005079214234990503,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_fast_track",
+        "control": "us_control",
+        "tier_mean": 1.9,
+        "control_mean": 3.5833,
+        "diff": -1.6833,
+        "u_stat": 45.5,
+        "p_raw": 1.4394596644000345e-09,
+        "cliffs_delta": -0.8989,
+        "p_holm": 2.0152435301600484e-08,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_fast_track",
+        "control": "us_control",
+        "tier_mean": 77.5,
+        "control_mean": 49.5,
+        "diff": 28.0,
+        "u_stat": 846.5,
+        "p_raw": 4.3454591875620815e-09,
+        "cliffs_delta": 0.8811,
+        "p_holm": 5.649096943830706e-08,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_explainer_portal",
+        "control": "us_control",
+        "tier_mean": 1.2667,
+        "control_mean": 0.15,
+        "diff": 1.1167,
+        "u_stat": 742.0,
+        "p_raw": 2.7429858813392856e-06,
+        "cliffs_delta": 0.6489,
+        "p_holm": 2.7429858813392856e-05,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_explainer_portal",
+        "control": "us_control",
+        "tier_mean": 0.3,
+        "control_mean": 0.0,
+        "diff": 0.3,
+        "u_stat": 600.0,
+        "p_raw": 0.0006551677255606037,
+        "cliffs_delta": 0.3333,
+        "p_holm": 0.0037645031168794113,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_explainer_portal",
+        "control": "us_control",
+        "tier_mean": 1.2833,
+        "control_mean": 3.5833,
+        "diff": -2.3,
+        "u_stat": 2.5,
+        "p_raw": 1.5494017648340812e-11,
+        "cliffs_delta": -0.9944,
+        "p_holm": 2.47904282373453e-10,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_explainer_portal",
+        "control": "us_control",
+        "tier_mean": 88.9167,
+        "control_mean": 49.5,
+        "diff": 39.4167,
+        "u_stat": 897.0,
+        "p_raw": 3.526520547925178e-11,
+        "cliffs_delta": 0.9933,
+        "p_holm": 5.289780821887768e-10,
+        "sig_holm_05": true
+      }
+    ],
+    "all_indian_tiers_vs_us_control": [
+      {
+        "metric": "explainer_tax",
+        "tier": "high_signal_blog",
+        "control": "us_control",
+        "tier_mean": 0.3167,
+        "control_mean": 0.15,
+        "diff": 0.1667,
+        "u_stat": 508.0,
+        "p_raw": 0.28327580625586257,
+        "cliffs_delta": 0.1289,
+        "p_holm": 0.5665516125117251,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "high_signal_blog",
+        "control": "us_control",
+        "tier_mean": 0.0667,
+        "control_mean": 0.0,
+        "diff": 0.0667,
+        "u_stat": 480.0,
+        "p_raw": 0.16080212144022055,
+        "cliffs_delta": 0.0667,
+        "p_holm": 0.48240636432066164,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "originality_score",
+        "tier": "high_signal_blog",
+        "control": "us_control",
+        "tier_mean": 2.6,
+        "control_mean": 3.5833,
+        "diff": -0.9833,
+        "u_stat": 183.5,
+        "p_raw": 6.133068623628614e-05,
+        "cliffs_delta": -0.5922,
+        "p_holm": 0.0008586296073080059,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "high_signal_blog",
+        "control": "us_control",
+        "tier_mean": 64.6667,
+        "control_mean": 49.5,
+        "diff": 15.1667,
+        "u_stat": 657.5,
+        "p_raw": 0.0021459109439789935,
+        "cliffs_delta": 0.4611,
+        "p_holm": 0.015021376607852955,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_nlu_blog",
+        "control": "us_control",
+        "tier_mean": 0.7833,
+        "control_mean": 0.15,
+        "diff": 0.6333,
+        "u_stat": 705.5,
+        "p_raw": 3.756927810946608e-05,
+        "cliffs_delta": 0.5678,
+        "p_holm": 0.0005635391716419911,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_nlu_blog",
+        "control": "us_control",
+        "tier_mean": 0.15,
+        "control_mean": 0.0,
+        "diff": 0.15,
+        "u_stat": 525.0,
+        "p_raw": 0.021561370959790993,
+        "cliffs_delta": 0.1667,
+        "p_holm": 0.10772777205278239,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_nlu_blog",
+        "control": "us_control",
+        "tier_mean": 2.5833,
+        "control_mean": 3.5833,
+        "diff": -1.0,
+        "u_stat": 125.5,
+        "p_raw": 9.838494135488407e-07,
+        "cliffs_delta": -0.7211,
+        "p_holm": 1.7709289443879132e-05,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_nlu_blog",
+        "control": "us_control",
+        "tier_mean": 64.75,
+        "control_mean": 49.5,
+        "diff": 15.25,
+        "u_stat": 716.0,
+        "p_raw": 8.123261747019073e-05,
+        "cliffs_delta": 0.5911,
+        "p_holm": 0.0009747914096422886,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_flagship",
+        "control": "us_control",
+        "tier_mean": 0.3833,
+        "control_mean": 0.15,
+        "diff": 0.2333,
+        "u_stat": 506.5,
+        "p_raw": 0.28653872218488197,
+        "cliffs_delta": 0.1256,
+        "p_holm": 0.5665516125117251,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_flagship",
+        "control": "us_control",
+        "tier_mean": 0.2167,
+        "control_mean": 0.0,
+        "diff": 0.2167,
+        "u_stat": 540.0,
+        "p_raw": 0.011014533679584056,
+        "cliffs_delta": 0.2,
+        "p_holm": 0.06608720207750433,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_flagship",
+        "control": "us_control",
+        "tier_mean": 2.7333,
+        "control_mean": 3.5833,
+        "diff": -0.85,
+        "u_stat": 223.0,
+        "p_raw": 0.0006274171861465686,
+        "cliffs_delta": -0.5044,
+        "p_holm": 0.0062741718614656855,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_flagship",
+        "control": "us_control",
+        "tier_mean": 65.1667,
+        "control_mean": 49.5,
+        "diff": 15.6667,
+        "u_stat": 672.5,
+        "p_raw": 0.000998395767606735,
+        "cliffs_delta": 0.4944,
+        "p_holm": 0.00798716614085388,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_private_journal",
+        "control": "us_control",
+        "tier_mean": 0.7333,
+        "control_mean": 0.15,
+        "diff": 0.5833,
+        "u_stat": 687.0,
+        "p_raw": 0.00011515564714776256,
+        "cliffs_delta": 0.5267,
+        "p_holm": 0.001266712118625388,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_private_journal",
+        "control": "us_control",
+        "tier_mean": 0.1333,
+        "control_mean": 0.0,
+        "diff": 0.1333,
+        "u_stat": 525.0,
+        "p_raw": 0.02154555441055648,
+        "cliffs_delta": 0.1667,
+        "p_holm": 0.10772777205278239,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_private_journal",
+        "control": "us_control",
+        "tier_mean": 2.5,
+        "control_mean": 3.5833,
+        "diff": -1.0833,
+        "u_stat": 118.5,
+        "p_raw": 6.571705864429698e-07,
+        "cliffs_delta": -0.7367,
+        "p_holm": 1.2486241142416426e-05,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_private_journal",
+        "control": "us_control",
+        "tier_mean": 70.1667,
+        "control_mean": 49.5,
+        "diff": 20.6667,
+        "u_stat": 792.0,
+        "p_raw": 4.059324576138777e-07,
+        "cliffs_delta": 0.76,
+        "p_holm": 8.118649152277555e-06,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_fast_track",
+        "control": "us_control",
+        "tier_mean": 1.05,
+        "control_mean": 0.15,
+        "diff": 0.9,
+        "u_stat": 738.0,
+        "p_raw": 4.276526937038392e-06,
+        "cliffs_delta": 0.64,
+        "p_holm": 6.842443099261427e-05,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_fast_track",
+        "control": "us_control",
+        "tier_mean": 0.3333,
+        "control_mean": 0.0,
+        "diff": 0.3333,
+        "u_stat": 645.0,
+        "p_raw": 6.349017793738129e-05,
+        "cliffs_delta": 0.4333,
+        "p_holm": 0.0008586296073080059,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_fast_track",
+        "control": "us_control",
+        "tier_mean": 1.9,
+        "control_mean": 3.5833,
+        "diff": -1.6833,
+        "u_stat": 45.5,
+        "p_raw": 1.4394596644000345e-09,
+        "cliffs_delta": -0.8989,
+        "p_holm": 3.166811261680076e-08,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_fast_track",
+        "control": "us_control",
+        "tier_mean": 77.5,
+        "control_mean": 49.5,
+        "diff": 28.0,
+        "u_stat": 846.5,
+        "p_raw": 4.3454591875620815e-09,
+        "cliffs_delta": 0.8811,
+        "p_holm": 9.125464293880372e-08,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_explainer_portal",
+        "control": "us_control",
+        "tier_mean": 1.2667,
+        "control_mean": 0.15,
+        "diff": 1.1167,
+        "u_stat": 742.0,
+        "p_raw": 2.7429858813392856e-06,
+        "cliffs_delta": 0.6489,
+        "p_holm": 4.663075998276786e-05,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_explainer_portal",
+        "control": "us_control",
+        "tier_mean": 0.3,
+        "control_mean": 0.0,
+        "diff": 0.3,
+        "u_stat": 600.0,
+        "p_raw": 0.0006551677255606037,
+        "cliffs_delta": 0.3333,
+        "p_holm": 0.0062741718614656855,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_explainer_portal",
+        "control": "us_control",
+        "tier_mean": 1.2833,
+        "control_mean": 3.5833,
+        "diff": -2.3,
+        "u_stat": 2.5,
+        "p_raw": 1.5494017648340812e-11,
+        "cliffs_delta": -0.9944,
+        "p_holm": 3.718564235601795e-10,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_explainer_portal",
+        "control": "us_control",
+        "tier_mean": 88.9167,
+        "control_mean": 49.5,
+        "diff": 39.4167,
+        "u_stat": 897.0,
+        "p_raw": 3.526520547925178e-11,
+        "cliffs_delta": 0.9933,
+        "p_holm": 8.11099726022791e-10,
+        "sig_holm_05": true
+      }
+    ],
+    "indian_blogs_vs_us_uk_control_blogs": [
+      {
+        "metric": "explainer_tax",
+        "tier": "high_signal_blog",
+        "control": "us_control_blog",
+        "tier_mean": 0.3167,
+        "control_mean": 0.1167,
+        "diff": 0.2,
+        "u_stat": 541.5,
+        "p_raw": 0.06912784650049264,
+        "cliffs_delta": 0.2033,
+        "p_holm": 0.760406311505419,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "high_signal_blog",
+        "control": "us_control_blog",
+        "tier_mean": 0.0667,
+        "control_mean": 0.0,
+        "diff": 0.0667,
+        "u_stat": 480.0,
+        "p_raw": 0.16080212144022055,
+        "cliffs_delta": 0.0667,
+        "p_holm": 1.0,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "originality_score",
+        "tier": "high_signal_blog",
+        "control": "us_control_blog",
+        "tier_mean": 2.6,
+        "control_mean": 2.8333,
+        "diff": -0.2333,
+        "u_stat": 400.0,
+        "p_raw": 0.45654575870245595,
+        "cliffs_delta": -0.1111,
+        "p_holm": 1.0,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "high_signal_blog",
+        "control": "us_control_blog",
+        "tier_mean": 64.6667,
+        "control_mean": 57.0833,
+        "diff": 7.5833,
+        "u_stat": 564.0,
+        "p_raw": 0.09221640725202519,
+        "cliffs_delta": 0.2533,
+        "p_holm": 0.9221640725202519,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_nlu_blog",
+        "control": "us_control_blog",
+        "tier_mean": 0.7833,
+        "control_mean": 0.1167,
+        "diff": 0.6667,
+        "u_stat": 717.5,
+        "p_raw": 9.364900464873849e-06,
+        "cliffs_delta": 0.5944,
+        "p_holm": 0.00014983840743798158,
+        "sig_holm_05": true
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_nlu_blog",
+        "control": "us_control_blog",
+        "tier_mean": 0.15,
+        "control_mean": 0.0,
+        "diff": 0.15,
+        "u_stat": 525.0,
+        "p_raw": 0.021561370959790993,
+        "cliffs_delta": 0.1667,
+        "p_holm": 0.3234205643968649,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_nlu_blog",
+        "control": "us_control_blog",
+        "tier_mean": 2.5833,
+        "control_mean": 2.8333,
+        "diff": -0.25,
+        "u_stat": 349.0,
+        "p_raw": 0.1266289453214316,
+        "cliffs_delta": -0.2244,
+        "p_holm": 1.0,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_nlu_blog",
+        "control": "us_control_blog",
+        "tier_mean": 64.75,
+        "control_mean": 57.0833,
+        "diff": 7.6667,
+        "u_stat": 585.5,
+        "p_raw": 0.045056353801463514,
+        "cliffs_delta": 0.3011,
+        "p_holm": 0.5857325994190257,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "high_signal_blog",
+        "control": "uk_comparative_blog",
+        "tier_mean": 0.3167,
+        "control_mean": 0.4667,
+        "diff": -0.15,
+        "u_stat": 364.5,
+        "p_raw": 0.16188687112561284,
+        "cliffs_delta": -0.19,
+        "p_holm": 1.0,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "high_signal_blog",
+        "control": "uk_comparative_blog",
+        "tier_mean": 0.0667,
+        "control_mean": 0.2667,
+        "diff": -0.2,
+        "u_stat": 346.0,
+        "p_raw": 0.023241955215253646,
+        "cliffs_delta": -0.2311,
+        "p_holm": 0.32538737301355103,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "originality_score",
+        "tier": "high_signal_blog",
+        "control": "uk_comparative_blog",
+        "tier_mean": 2.6,
+        "control_mean": 2.7833,
+        "diff": -0.1833,
+        "u_stat": 408.5,
+        "p_raw": 0.5327982995876894,
+        "cliffs_delta": -0.0922,
+        "p_holm": 1.0,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "high_signal_blog",
+        "control": "uk_comparative_blog",
+        "tier_mean": 64.6667,
+        "control_mean": 61.3333,
+        "diff": 3.3333,
+        "u_stat": 505.0,
+        "p_raw": 0.41845961142034793,
+        "cliffs_delta": 0.1222,
+        "p_holm": 1.0,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "explainer_tax",
+        "tier": "india_nlu_blog",
+        "control": "uk_comparative_blog",
+        "tier_mean": 0.7833,
+        "control_mean": 0.4667,
+        "diff": 0.3167,
+        "u_stat": 575.5,
+        "p_raw": 0.05354289507014078,
+        "cliffs_delta": 0.2789,
+        "p_holm": 0.6425147408416894,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "foreign_audience_framing",
+        "tier": "india_nlu_blog",
+        "control": "uk_comparative_blog",
+        "tier_mean": 0.15,
+        "control_mean": 0.2667,
+        "diff": -0.1167,
+        "u_stat": 390.5,
+        "p_raw": 0.23858825677351536,
+        "cliffs_delta": -0.1322,
+        "p_holm": 1.0,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "originality_score",
+        "tier": "india_nlu_blog",
+        "control": "uk_comparative_blog",
+        "tier_mean": 2.5833,
+        "control_mean": 2.7833,
+        "diff": -0.2,
+        "u_stat": 344.0,
+        "p_raw": 0.10223904337601508,
+        "cliffs_delta": -0.2356,
+        "p_holm": 0.9221640725202519,
+        "sig_holm_05": false
+      },
+      {
+        "metric": "descriptive_recap_pct",
+        "tier": "india_nlu_blog",
+        "control": "uk_comparative_blog",
+        "tier_mean": 64.75,
+        "control_mean": 61.3333,
+        "diff": 3.4167,
+        "u_stat": 527.5,
+        "p_raw": 0.2526065955136537,
+        "cliffs_delta": 0.1722,
+        "p_holm": 1.0,
+        "sig_holm_05": false
+      }
+    ]
+  },
+  "inter_model_irr": {
+    "n_paired": 270,
+    "model_1": "deepseek/deepseek-v4.1-flash-1017",
+    "model_2": "google/gemini-3.1-flash-lite",
+    "metrics": {
+      "explainer_tax": {
+        "spearman_rho": 0.7955,
+        "spearman_p": 2.943841320906986e-60,
+        "pearson_r": 0.7948,
+        "qwk": 0.7763,
+        "mae": 0.237,
+        "mean_bias_m1_minus_m2": -0.0815,
+        "exact_match_pct": 77.04,
+        "within_tol_pct": 99.26,
+        "tolerance": 1
+      },
+      "foreign_audience_framing": {
+        "spearman_rho": 0.5393,
+        "spearman_p": 8.97640902385798e-22,
+        "pearson_r": 0.5513,
+        "qwk": 0.5012,
+        "mae": 0.163,
+        "mean_bias_m1_minus_m2": -0.0667,
+        "exact_match_pct": 85.56,
+        "within_tol_pct": 98.15,
+        "tolerance": 1
+      },
+      "originality_score": {
+        "spearman_rho": 0.87,
+        "spearman_p": 2.8962059206522426e-84,
+        "pearson_r": 0.8599,
+        "qwk": 0.8177,
+        "mae": 0.3556,
+        "mean_bias_m1_minus_m2": 0.3111,
+        "exact_match_pct": 64.81,
+        "within_tol_pct": 99.63,
+        "tolerance": 1
+      },
+      "descriptive_recap_pct": {
+        "spearman_rho": 0.9134,
+        "spearman_p": 1.369249185009817e-106,
+        "pearson_r": 0.8781,
+        "qwk": null,
+        "mae": 15.7963,
+        "mean_bias_m1_minus_m2": -15.7222,
+        "exact_match_pct": 5.93,
+        "within_tol_pct": 38.52,
+        "tolerance": 10
+      }
+    }
+  }
+}

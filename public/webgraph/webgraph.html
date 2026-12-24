@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ICLP Knowledge Webgraph — 1,277 Articles (2013–2026)</title>
+<style>
+  :root {
+    --bg: #080b11;
+    --bg-elev: rgba(15, 20, 30, 0.86);
+    --bg-card: rgba(22, 29, 43, 0.9);
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.32);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --accent: #38bdf8;
+    --c-speech: #38bdf8;
+    --c-equality: #f472b6;
+    --c-privacy: #a78bfa;
+    --c-structure: #fbbf24;
+    --c-philosophy: #34d399;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #101726 0%, #080b11 70%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Layout */
+  .app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  canvas#graphCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  canvas#graphCanvas:active { cursor: grabbing; }
+
+  /* Top Bar */
+  .topbar {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg-elev);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 220px;
+  }
+  .brand h1 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+  }
+  .brand span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .era-pills {
+    display: flex;
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.7);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .era-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .era-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.1); }
+  .era-btn.active {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 360px;
+    margin-left: auto;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 7px 32px 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text);
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap .kbd {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--dim);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .btn {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--border-strong); background: rgba(51, 65, 85, 0.85); }
+  .btn.primary {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #7dd3fc;
+  }
+
+  /* Left Sidebar */
+  .sidebar-left {
+    position: fixed;
+    top: 78px;
+    left: 14px;
+    bottom: 14px;
+    width: 280px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 14px;
+    background: var(--bg-elev);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .section-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .pillar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .pillar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: rgba(15, 23, 42, 0.55);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 12px;
+  }
+  .pillar-item:hover { border-color: var(--border-strong); }
+  .pillar-item.inactive { opacity: 0.4; }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pillar-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .chip-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .chip {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--accent); }
+  .chip.active {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+
+  .bridge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bridge-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.5);
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .bridge-item:hover { border-color: var(--border-strong); background: rgba(30, 41, 59, 0.7); }
+  .bridge-weight {
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    margin-left: 6px;
+  }
+
+  /* Right Inspector Drawer */
+  .inspector {
+    position: fixed;
+    top: 78px;
+    right: 14px;
+    bottom: 14px;
+    width: 400px;
+    z-index: 16;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elev);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .inspector.hidden {
+    transform: translateX(430px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .insp-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .insp-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .insp-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.3;
+  }
+  .close-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .close-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  .insp-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+
+  .sparkline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .spark-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(15, 23, 42, 0.65);
+    padding: 5px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .spark-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .spark-track {
+    height: 4px;
+    background: rgba(148, 163, 184, 0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .spark-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .insp-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .post-card {
+    padding: 11px 12px;
+    border-radius: 9px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s;
+  }
+  .post-card:hover { border-color: var(--border-strong); }
+  .post-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .post-card-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f1f5f9;
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  .post-card-title:hover { color: var(--accent); text-decoration: underline; }
+  .post-date {
+    font-size: 10.5px;
+    color: var(--dim);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .post-line {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+  .post-line strong {
+    color: #94a3b8;
+    font-weight: 600;
+  }
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .mini-tag {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.1);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    cursor: pointer;
+  }
+  .mini-tag.entity {
+    background: rgba(251, 191, 36, 0.1);
+    color: #fcd34d;
+    border-color: rgba(251, 191, 36, 0.25);
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    z-index: 30;
+    pointer-events: none;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: rgba(10, 14, 23, 0.95);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    max-width: 280px;
+    font-size: 11.5px;
+    display: none;
+  }
+  .tooltip .tt-title { font-weight: 700; color: #f8fafc; margin-bottom: 2px; }
+  .tooltip .tt-sub { color: var(--muted); font-size: 11px; }
+
+  /* Mode Banner */
+  .mode-banner {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 14;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .mode-banner strong { color: #f8fafc; }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+</style>
+</head>
+<body>
+<div class="app">
+  <canvas id="graphCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>ICLP Knowledge Webgraph</h1>
+      <span id="statsLabel">1,277 articles · 43 concepts · 2013–2026</span>
+    </div>
+
+    <div class="era-pills" id="eraPills">
+      <button class="era-btn active" data-era="ALL">All (1,277)</button>
+      <button class="era-btn" data-era="2013-2016">2013–16 (310)</button>
+      <button class="era-btn" data-era="2017-2019">2017–19 (265)</button>
+      <button class="era-btn" data-era="2020-2022">2020–22 (313)</button>
+      <button class="era-btn" data-era="2023-2026">2023–26 (389)</button>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search articles, cases, concepts..." />
+      <span class="kbd">/</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn" id="modeToggleBtn" title="Switch between Concept Constellation and Ego-Network">Mode: Constellation</button>
+      <button class="btn" id="resetViewBtn" title="Reset zoom & selection (R)">Reset</button>
+    </div>
+  </header>
+
+  <aside class="sidebar-left">
+    <div>
+      <div class="section-title">Constitutional Pillars</div>
+      <div class="pillar-list" id="pillarList"></div>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-header">
+        <span>Min Edge Weight</span>
+        <strong id="edgeWeightVal">8+ shared posts</strong>
+      </div>
+      <input id="edgeWeightSlider" type="range" min="1" max="40" value="8" />
+    </div>
+
+    <div>
+      <div class="section-title">Top Landmark Cases & Provisions</div>
+      <div class="chip-cloud" id="entityCloud"></div>
+    </div>
+
+    <div>
+      <div class="section-title">Strongest Conceptual Bridges</div>
+      <div class="bridge-list" id="bridgeList"></div>
+    </div>
+  </aside>
+
+  <aside class="inspector hidden" id="inspector">
+    <div class="insp-head">
+      <div class="insp-title-row">
+        <div class="insp-title" id="inspTitle">Select a concept or article</div>
+        <button class="close-btn" id="closeInspector" title="Close (Esc)">✕</button>
+      </div>
+      <div class="insp-meta" id="inspMeta"></div>
+      <div class="sparkline" id="inspSpark"></div>
+      <div style="display:flex; gap:6px; margin-top:4px;">
+        <button class="btn primary" id="egoBtn" style="flex:1;">Explore Ego Subgraph</button>
+        <button class="btn" id="backConstellationBtn" style="display:none;">Back to Constellation</button>
+      </div>
+    </div>
+    <div class="insp-body" id="inspBody"></div>
+  </aside>
+
+  <div class="mode-banner" id="modeBanner">
+    <span><strong>Constellation Mode</strong> · Drag nodes, scroll to zoom, click any concept to inspect its articles &amp; connections</span>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+</div>
+
+<script src="graph_data.js"></script>
+<script>
+(function () {
+  const DATA = window.ICLP_GRAPH_DATA;
+  if (!DATA) {
+    document.body.innerHTML = "<div style='padding:40px;color:#f87171'>Failed to load graph_data.js</div>";
+    return;
+  }
+
+  const PILLAR_COLORS = {
+    "Free Speech": "#38bdf8",
+    "Equality & Identity": "#f472b6",
+    "Privacy & Liberty": "#a78bfa",
+    "Structure & Courts": "#fbbf24",
+    "Philosophy & Global": "#34d399",
+  };
+  const ERAS = ["2013-2016", "2017-2019", "2020-2022", "2023-2026"];
+
+  // State
+  let currentEra = "ALL";
+  let minEdgeWeight = 8;
+  let activePillars = new Set(Object.keys(PILLAR_COLORS));
+  let graphMode = "constellation"; // "constellation" | "ego"
+  let selectedConceptId = null;
+  let selectedEntityId = null;
+  let selectedPostIndex = null;
+  let searchQuery = "";
+  let hoveredNode = null;
+
+  // Lookup maps
+  const conceptMap = new Map(DATA.concepts.map(c => [c.id, c]));
+  const postMap = new Map(DATA.posts.map(p => [p.index, p]));
+  const entityMap = new Map(DATA.entities.map(e => [e.id, e]));
+
+  // Canvas & Camera
+  const canvas = document.getElementById("graphCanvas");
+  const ctx = canvas.getContext("2d");
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let cam = { x: 0, y: 0, scale: 1 };
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Simulation nodes & edges
+  let simNodes = [];
+  let simEdges = [];
+  let draggingNode = null;
+  let isPanning = false;
+  let panStart = { x: 0, y: 0 };
+  let dragMoved = false;
+
+  function getConceptCount(c) {
+    if (currentEra === "ALL") return c.count;
+    return (c.eraCounts && c.eraCounts[currentEra]) || 0;
+  }
+
+  function getEdgeWeight(e) {
+    if (currentEra === "ALL") return e.weight;
+    return (e.eraWeights && e.eraWeights[currentEra]) || 0;
+  }
+
+  function buildConstellationGraph() {
+    graphMode = "constellation";
+    document.getElementById("modeToggleBtn").textContent = "Mode: Constellation";
+    document.getElementById("backConstellationBtn").style.display = "none";
+    document.getElementById("modeBanner").innerHTML =
+      "<span><strong>Constellation Mode</strong> · Drag nodes, scroll to zoom, click any concept to inspect its articles &amp; connections</span>";
+
+    const pillarKeys = Object.keys(PILLAR_COLORS);
+    const prevPos = new Map(simNodes.map(n => [n.id, { x: n.x, y: n.y }]));
+
+    simNodes = DATA.concepts
+      .filter(c => activePillars.has(c.pillar))
+      .map((c, i) => {
+        const count = getConceptCount(c);
+        const radius = Math.max(9, Math.min(34, 7 + Math.sqrt(count) * 1.45));
+        const pIdx = pillarKeys.indexOf(c.pillar);
+        const angle = (pIdx / pillarKeys.length) * Math.PI * 2 + (i % 7) * 0.25;
+        const old = prevPos.get(c.id);
+        return {
+          id: c.id,
+          type: "concept",
+          label: c.label,
+          pillar: c.pillar,
+          color: PILLAR_COLORS[c.pillar],
+          count,
+          radius,
+          x: old ? old.x : Math.cos(angle) * 240 + (Math.random() - 0.5) * 80,
+          y: old ? old.y : Math.sin(angle) * 240 + (Math.random() - 0.5) * 80,
+          vx: 0,
+          vy: 0,
+          data: c,
+        };
+      });
+
+    const nodeSet = new Set(simNodes.map(n => n.id));
+    const nodeById = new Map(simNodes.map(n => [n.id, n]));
+
+    simEdges = DATA.edges
+      .map(e => ({ ...e, activeWeight: getEdgeWeight(e) }))
+      .filter(e => nodeSet.has(e.source) && nodeSet.has(e.target) && e.activeWeight >= minEdgeWeight)
+      .map(e => ({
+        source: nodeById.get(e.source),
+        target: nodeById.get(e.target),
+        weight: e.activeWeight,
+        raw: e,
+      }));
+  }
+
+  function buildEgoGraph(kind, id) {
+    graphMode = "ego";
+    document.getElementById("modeToggleBtn").textContent = "Mode: Ego Subgraph";
+    document.getElementById("backConstellationBtn").style.display = "inline-block";
+
+    let centerLabel = "";
+    let centerColor = "#38bdf8";
+    let matchingPosts = [];
+    let relatedConcepts = new Map();
+
+    if (kind === "concept") {
+      const c = conceptMap.get(id);
+      centerLabel = c.label;
+      centerColor = PILLAR_COLORS[c.pillar];
+      matchingPosts = DATA.posts.filter(p =>
+        (currentEra === "ALL" || p.era === currentEra) && p.concepts.includes(id)
+      );
+      DATA.edges.forEach(e => {
+        const w = getEdgeWeight(e);
+        if (w <= 0) return;
+        if (e.source === id) relatedConcepts.set(e.target, w);
+        else if (e.target === id) relatedConcepts.set(e.source, w);
+      });
+    } else if (kind === "entity") {
+      const ent = entityMap.get(id);
+      centerLabel = ent.id;
+      centerColor = "#fcd34d";
+      matchingPosts = DATA.posts.filter(p =>
+        (currentEra === "ALL" || p.era === currentEra) && p.entities.includes(id)
+      );
+      matchingPosts.forEach(p => {
+        p.concepts.forEach(cid => relatedConcepts.set(cid, (relatedConcepts.get(cid) || 0) + 1));
+      });
+    }
+
+    document.getElementById("modeBanner").innerHTML =
+      `<span><strong>Ego Subgraph:</strong> ${escapeHtml(centerLabel)} · Showing connected concepts &amp; ${Math.min(45, matchingPosts.length)} of ${matchingPosts.length} articles</span>`;
+
+    const centerNode = {
+      id: "center:" + id,
+      type: kind,
+      label: centerLabel,
+      color: centerColor,
+      radius: 28,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      fx: 0,
+      fy: 0,
+      data: kind === "concept" ? conceptMap.get(id) : entityMap.get(id),
+    };
+
+    const topRel = [...relatedConcepts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12);
+
+    const conceptNodes = topRel.map(([cid, w], i) => {
+      const c = conceptMap.get(cid);
+      const ang = (i / Math.max(1, topRel.length)) * Math.PI * 2;
+      return {
+        id: cid,
+        type: "concept",
+        label: c.label,
+        pillar: c.pillar,
+        color: PILLAR_COLORS[c.pillar],
+        count: w,
+        radius: Math.max(11, Math.min(22, 9 + Math.sqrt(w) * 1.4)),
+        x: Math.cos(ang) * 190,
+        y: Math.sin(ang) * 190,
+        vx: 0,
+        vy: 0,
+        data: c,
+      };
+    });
+
+    // Sample up to 45 articles evenly across the matching posts
+    const sampled = [];
+    const limit = 45;
+    if (matchingPosts.length <= limit) {
+      sampled.push(...matchingPosts);
+    } else {
+      const step = matchingPosts.length / limit;
+      for (let i = 0; i < limit; i++) sampled.push(matchingPosts[Math.floor(i * step)]);
+    }
+
+    const postNodes = sampled.map((p, i) => {
+      const ang = (i / Math.max(1, sampled.length)) * Math.PI * 2 + 0.15;
+      return {
+        id: "post:" + p.index,
+        type: "post",
+        label: `#${p.index} ${p.title.slice(0, 34)}${p.title.length > 34 ? "…" : ""}`,
+        color: "#e2e8f0",
+        radius: 6.5,
+        x: Math.cos(ang) * 360 + (Math.random() - 0.5) * 40,
+        y: Math.sin(ang) * 360 + (Math.random() - 0.5) * 40,
+        vx: 0,
+        vy: 0,
+        data: p,
+      };
+    });
+
+    simNodes = [centerNode, ...conceptNodes, ...postNodes];
+    const nodeById = new Map(simNodes.map(n => [n.id, n]));
+    simEdges = [];
+
+    conceptNodes.forEach(cn => {
+      simEdges.push({ source: centerNode, target: cn, weight: cn.count, kind: "concept" });
+    });
+    postNodes.forEach(pn => {
+      simEdges.push({ source: centerNode, target: pn, weight: 1, kind: "post" });
+      pn.data.concepts.forEach(cid => {
+        if (nodeById.has(cid)) {
+          simEdges.push({ source: nodeById.get(cid), target: pn, weight: 1, kind: "post-concept" });
+        }
+      });
+    });
+
+    cam = { x: 0, y: 0, scale: 0.92 };
+  }
+
+  // Physics tick
+  function stepPhysics() {
+    const nLen = simNodes.length;
+    const repulsion = graphMode === "constellation" ? 5200 : 1900;
+    const centerPull = graphMode === "constellation" ? 0.008 : 0.003;
+
+    for (let i = 0; i < nLen; i++) {
+      const a = simNodes[i];
+      if (a === draggingNode || a.fx !== undefined) continue;
+      a.vx += -a.x * centerPull;
+      a.vy += -a.y * centerPull;
+
+      for (let j = i + 1; j < nLen; j++) {
+        const b = simNodes[j];
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy + 0.01;
+        let d = Math.sqrt(d2);
+        const minDist = a.radius + b.radius + 14;
+        let force = repulsion / d2;
+        if (d < minDist) force += (minDist - d) * 0.45;
+        const fx = (dx / d) * force;
+        const fy = (dy / d) * force;
+        if (a !== draggingNode && a.fx === undefined) { a.vx -= fx; a.vy -= fy; }
+        if (b !== draggingNode && b.fx === undefined) { b.vx += fx; b.vy += fy; }
+      }
+    }
+
+    for (const e of simEdges) {
+      const a = e.source;
+      const b = e.target;
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const targetLen = graphMode === "constellation"
+        ? Math.max(95, 250 - Math.min(130, e.weight * 2.5))
+        : (e.kind === "concept" ? 185 : 290);
+      const k = graphMode === "constellation" ? 0.012 : 0.015;
+      const f = (d - targetLen) * k;
+      const fx = (dx / d) * f;
+      const fy = (dy / d) * f;
+      if (a !== draggingNode && a.fx === undefined) { a.vx += fx; a.vy += fy; }
+      if (b !== draggingNode && b.fx === undefined) { b.vx -= fx; b.vy -= fy; }
+    }
+
+    for (const n of simNodes) {
+      if (n === draggingNode || n.fx !== undefined) continue;
+      n.vx *= 0.84;
+      n.vy *= 0.84;
+      n.x += Math.max(-18, Math.min(18, n.vx));
+      n.y += Math.max(-18, Math.min(18, n.vy));
+    }
+  }
+
+  function render() {
+    stepPhysics();
+
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.translate(width / 2 + cam.x, height / 2 + cam.y);
+    ctx.scale(cam.scale, cam.scale);
+
+    const activeId = hoveredNode ? hoveredNode.id : (selectedConceptId || null);
+    const connectedIds = new Set();
+    if (activeId) {
+      connectedIds.add(activeId);
+      for (const e of simEdges) {
+        if (e.source.id === activeId) connectedIds.add(e.target.id);
+        if (e.target.id === activeId) connectedIds.add(e.source.id);
+      }
+    }
+
+    // Draw edges
+    for (const e of simEdges) {
+      const isHighlight = activeId && (e.source.id === activeId || e.target.id === activeId);
+      const dim = activeId && !isHighlight;
+
+      ctx.beginPath();
+      ctx.moveTo(e.source.x, e.source.y);
+      ctx.lineTo(e.target.x, e.target.y);
+      if (isHighlight) {
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
+        ctx.lineWidth = Math.min(4.5, 1 + Math.sqrt(e.weight) * 0.45);
+      } else if (dim) {
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.05)";
+        ctx.lineWidth = 0.7;
+      } else {
+        const alpha = graphMode === "constellation"
+          ? Math.min(0.45, 0.08 + e.weight / 90)
+          : (e.kind === "concept" ? 0.35 : 0.14);
+        ctx.strokeStyle = `rgba(148, 163, 184, ${alpha})`;
+        ctx.lineWidth = graphMode === "constellation" ? Math.min(3.5, 0.6 + Math.sqrt(e.weight) * 0.3) : 1;
+      }
+      ctx.stroke();
+    }
+
+    // Draw nodes
+    for (const n of simNodes) {
+      const dim = activeId && !connectedIds.has(n.id);
+      ctx.save();
+      ctx.globalAlpha = dim ? 0.2 : 1;
+
+      // Glow
+      if (n.type !== "post" || n === hoveredNode) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius + 5, 0, Math.PI * 2);
+        ctx.fillStyle = n.color + "24";
+        ctx.fill();
+      }
+
+      // Circle
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+      ctx.fillStyle = n.type === "post" ? "#1e293b" : n.color;
+      ctx.fill();
+      ctx.lineWidth = (n.id === selectedConceptId || n === hoveredNode) ? 2.5 : 1.2;
+      ctx.strokeStyle = (n.id === selectedConceptId || n === hoveredNode) ? "#ffffff" : "rgba(255,255,255,0.45)";
+      ctx.stroke();
+
+      // Label
+      if (n.type !== "post" || n === hoveredNode || cam.scale > 1.25) {
+        const fontSize = n.type === "post" ? 10 : Math.max(10.5, Math.min(13.5, 9 + n.radius * 0.15));
+        ctx.font = `600 ${fontSize}px -apple-system, BlinkMacSystemFont, Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const ly = n.y + n.radius + 5;
+        ctx.fillStyle = "rgba(8, 11, 17, 0.82)";
+        const tw = ctx.measureText(n.label).width;
+        ctx.fillRect(n.x - tw / 2 - 4, ly - 1, tw + 8, fontSize + 4);
+        ctx.fillStyle = n.type === "post" ? "#cbd5e1" : "#f8fafc";
+        ctx.fillText(n.label, n.x, ly + 1);
+      }
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+
+  // Coordinate helpers
+  function screenToWorld(sx, sy) {
+    return {
+      x: (sx - width / 2 - cam.x) / cam.scale,
+      y: (sy - height / 2 - cam.y) / cam.scale,
+    };
+  }
+
+  function hitTest(sx, sy) {
+    const w = screenToWorld(sx, sy);
+    for (let i = simNodes.length - 1; i >= 0; i--) {
+      const n = simNodes[i];
+      const dx = w.x - n.x;
+      const dy = w.y - n.y;
+      if (dx * dx + dy * dy <= (n.radius + 5) * (n.radius + 5)) return n;
+    }
+    return null;
+  }
+
+  // Pointer events
+  const tooltip = document.getElementById("tooltip");
+  canvas.addEventListener("mousedown", (e) => {
+    const hit = hitTest(e.clientX, e.clientY);
+    dragMoved = false;
+    if (hit) {
+      draggingNode = hit;
+    } else {
+      isPanning = true;
+      panStart = { x: e.clientX - cam.x, y: e.clientY - cam.y };
+    }
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (draggingNode) {
+      dragMoved = true;
+      const w = screenToWorld(e.clientX, e.clientY);
+      draggingNode.x = w.x;
+      draggingNode.y = w.y;
+      draggingNode.vx = 0;
+      draggingNode.vy = 0;
+      return;
+    }
+    if (isPanning) {
+      dragMoved = true;
+      cam.x = e.clientX - panStart.x;
+      cam.y = e.clientY - panStart.y;
+      return;
+    }
+
+    const hit = hitTest(e.clientX, e.clientY);
+    hoveredNode = hit;
+    canvas.style.cursor = hit ? "pointer" : "grab";
+    if (hit) {
+      tooltip.style.display = "block";
+      tooltip.style.left = Math.min(window.innerWidth - 295, e.clientX + 14) + "px";
+      tooltip.style.top = Math.min(window.innerHeight - 100, e.clientY + 14) + "px";
+      if (hit.type === "concept") {
+        tooltip.innerHTML = `<div class="tt-title">${escapeHtml(hit.label)}</div><div class="tt-sub">${hit.pillar} · ${hit.count} articles</div>`;
+      } else if (hit.type === "post") {
+        tooltip.innerHTML = `<div class="tt-title">#${hit.data.index}: ${escapeHtml(hit.data.title)}</div><div class="tt-sub">${hit.data.date} · Click to read 3-line summary</div>`;
+      } else {
+        tooltip.innerHTML = `<div class="tt-title">${escapeHtml(hit.label)}</div>`;
+      }
+    } else {
+      tooltip.style.display = "none";
+    }
+  });
+
+  window.addEventListener("mouseup", (e) => {
+    if (draggingNode && !dragMoved) {
+      onNodeClick(draggingNode);
+    }
+    draggingNode = null;
+    isPanning = false;
+  });
+
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.91;
+    const newScale = Math.max(0.28, Math.min(3.5, cam.scale * factor));
+    const mx = e.clientX - width / 2;
+    const my = e.clientY - height / 2;
+    cam.x = mx - (mx - cam.x) * (newScale / cam.scale);
+    cam.y = my - (my - cam.y) * (newScale / cam.scale);
+    cam.scale = newScale;
+  }, { passive: false });
+
+  function onNodeClick(n) {
+    if (n.type === "concept") {
+      inspectConcept(n.id);
+    } else if (n.type === "entity") {
+      inspectEntity(n.label);
+    } else if (n.type === "post") {
+      inspectSinglePost(n.data);
+    }
+  }
+
+  // UI Rendering: Left Sidebar
+  function renderSidebar() {
+    const pillarList = document.getElementById("pillarList");
+    pillarList.innerHTML = "";
+    for (const [pillar, color] of Object.entries(PILLAR_COLORS)) {
+      const count = DATA.concepts
+        .filter(c => c.pillar === pillar)
+        .reduce((acc, c) => acc + getConceptCount(c), 0);
+      const div = document.createElement("div");
+      div.className = "pillar-item" + (activePillars.has(pillar) ? "" : " inactive");
+      div.innerHTML = `<span class="dot" style="background:${color}"></span><span>${pillar}</span><span class="pillar-count">${count}</span>`;
+      div.onclick = () => {
+        if (activePillars.has(pillar) && activePillars.size > 1) activePillars.delete(pillar);
+        else activePillars.add(pillar);
+        renderSidebar();
+        if (graphMode === "constellation") buildConstellationGraph();
+      };
+      pillarList.appendChild(div);
+    }
+
+    const entityCloud = document.getElementById("entityCloud");
+    entityCloud.innerHTML = "";
+    DATA.entities.slice(0, 24).forEach(ent => {
+      const chip = document.createElement("span");
+      chip.className = "chip" + (selectedEntityId === ent.id ? " active" : "");
+      chip.textContent = `${ent.id} (${ent.count})`;
+      chip.onclick = () => inspectEntity(ent.id);
+      entityCloud.appendChild(chip);
+    });
+
+    const bridgeList = document.getElementById("bridgeList");
+    bridgeList.innerHTML = "";
+    const topEdges = DATA.edges
+      .map(e => ({ ...e, w: getEdgeWeight(e) }))
+      .filter(e => e.w > 0)
+      .sort((a, b) => b.w - a.w)
+      .slice(0, 8);
+    topEdges.forEach(e => {
+      const ca = conceptMap.get(e.source);
+      const cb = conceptMap.get(e.target);
+      const row = document.createElement("div");
+      row.className = "bridge-item";
+      row.innerHTML = `<span>${escapeHtml(ca.label.split(" (")[0])} ↔ ${escapeHtml(cb.label.split(" (")[0])}</span><span class="bridge-weight">${e.w}</span>`;
+      row.onclick = () => inspectBridge(e.source, e.target);
+      bridgeList.appendChild(row);
+    });
+  }
+
+  // Inspector Functions
+  const inspector = document.getElementById("inspector");
+  const inspTitle = document.getElementById("inspTitle");
+  const inspMeta = document.getElementById("inspMeta");
+  const inspSpark = document.getElementById("inspSpark");
+  const inspBody = document.getElementById("inspBody");
+  const egoBtn = document.getElementById("egoBtn");
+
+  function openInspector() {
+    inspector.classList.remove("hidden");
+  }
+
+  function renderSparkline(posts) {
+    const counts = Object.fromEntries(ERAS.map(e => [e, 0]));
+    posts.forEach(p => { counts[p.era] = (counts[p.era] || 0) + 1; });
+    const max = Math.max(1, ...Object.values(counts));
+    inspSpark.innerHTML = ERAS.map(era => {
+      const val = counts[era];
+      const pct = Math.round((val / max) * 100);
+      return `<div class="spark-bar-wrap">
+        <div class="spark-top"><span>${era.slice(2, 4)}–${era.slice(7, 9)}</span><strong>${val}</strong></div>
+        <div class="spark-track"><div class="spark-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderPostCards(posts, limit = 80) {
+    if (!posts.length) return "<div style='color:var(--muted)'>No articles match this filter.</div>";
+    return posts.slice(0, limit).map(p => `
+      <div class="post-card">
+        <div class="post-card-head">
+          <a class="post-card-title" href="${p.url}" target="_blank" rel="noopener">#${p.index}. ${escapeHtml(p.title)}</a>
+          <span class="post-date">${p.date}</span>
+        </div>
+        <div class="post-line"><strong>Context:</strong> ${escapeHtml(p.context)}</div>
+        <div class="post-line"><strong>Novelty:</strong> ${escapeHtml(p.novelty)}</div>
+        <div class="post-line"><strong>Relevance:</strong> ${escapeHtml(p.relevance)}</div>
+        <div class="post-tags">
+          ${p.concepts.map(c => `<span class="mini-tag" data-concept="${c}">${escapeHtml(conceptMap.get(c)?.label || c)}</span>`).join("")}
+          ${p.entities.map(ent => `<span class="mini-tag entity" data-entity="${escapeHtml(ent)}">${escapeHtml(ent)}</span>`).join("")}
+        </div>
+      </div>
+    `).join("") + (posts.length > limit ? `<div style="text-align:center;color:var(--muted);padding:8px;">Showing ${limit} of ${posts.length} articles (filter by era or search to narrow)</div>` : "");
+  }
+
+  function bindTagClicks(container) {
+    container.querySelectorAll("[data-concept]").forEach(el => {
+      el.onclick = () => inspectConcept(el.getAttribute("data-concept"));
+    });
+    container.querySelectorAll("[data-entity]").forEach(el => {
+      el.onclick = () => inspectEntity(el.getAttribute("data-entity"));
+    });
+  }
+
+  function inspectConcept(cid) {
+    const c = conceptMap.get(cid);
+    if (!c) return;
+    selectedConceptId = cid;
+    selectedEntityId = null;
+    renderSidebar();
+
+    const posts = DATA.posts.filter(p => (currentEra === "ALL" || p.era === currentEra) && p.concepts.includes(cid));
+    const allConceptPosts = DATA.posts.filter(p => p.concepts.includes(cid));
+
+    inspTitle.textContent = c.label;
+    inspMeta.innerHTML = `
+      <span class="badge" style="color:${PILLAR_COLORS[c.pillar]};border-color:${PILLAR_COLORS[c.pillar]}55">${c.pillar}</span>
+      <span>${posts.length} articles${currentEra !== "ALL" ? ` in ${currentEra}` : ""}</span>
+    `;
+    renderSparkline(allConceptPosts);
+
+    const neighbors = DATA.edges
+      .map(e => ({
+        other: e.source === cid ? e.target : (e.target === cid ? e.source : null),
+        w: getEdgeWeight(e),
+      }))
+      .filter(x => x.other && x.w > 0)
+      .sort((a, b) => b.w - a.w)
+      .slice(0, 10);
+
+    inspBody.innerHTML = `
+      <div>
+        <div class="section-title">Connected Concepts</div>
+        <div class="chip-cloud">
+          ${neighbors.map(n => `<span class="chip" data-concept="${n.other}">${escapeHtml(conceptMap.get(n.other).label.split(" (")[0])} (${n.w})</span>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="section-title">Key Cases &amp; Provisions</div>
+        <div class="chip-cloud">
+          ${c.topEntities.map(ent => `<span class="chip" data-entity="${escapeHtml(ent)}">${escapeHtml(ent)}</span>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="section-title">Articles (${posts.length})</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">${renderPostCards(posts)}</div>
+      </div>
+    `;
+    bindTagClicks(inspBody);
+    egoBtn.style.display = "inline-block";
+    egoBtn.onclick = () => buildEgoGraph("concept", cid);
+    openInspector();
+  }
+
+  function inspectEntity(entityName) {
+    selectedEntityId = entityName;
+    selectedConceptId = null;
+    renderSidebar();
+
+    const posts = DATA.posts.filter(p => (currentEra === "ALL" || p.era === currentEra) && p.entities.includes(entityName));
+    const allEntPosts = DATA.posts.filter(p => p.entities.includes(entityName));
+
+    inspTitle.textContent = entityName;
+    inspMeta.innerHTML = `<span class="badge" style="color:#fcd34d;border-color:#fcd34d55">Case / Provision</span><span>${posts.length} articles</span>`;
+    renderSparkline(allEntPosts);
+
+    const cCounts = new Map();
+    posts.forEach(p => p.concepts.forEach(c => cCounts.set(c, (cCounts.get(c) || 0) + 1)));
+    const topC = [...cCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+
+    inspBody.innerHTML = `
+      <div>
+        <div class="section-title">Connected Concepts</div>
+        <div class="chip-cloud">
+          ${topC.map(([cid, n]) => `<span class="chip" data-concept="${cid}">${escapeHtml(conceptMap.get(cid).label.split(" (")[0])} (${n})</span>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="section-title">Articles (${posts.length})</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">${renderPostCards(posts)}</div>
+      </div>
+    `;
+    bindTagClicks(inspBody);
+    if (entityMap.has(entityName)) {
+      egoBtn.style.display = "inline-block";
+      egoBtn.onclick = () => buildEgoGraph("entity", entityName);
+    } else {
+      egoBtn.style.display = "none";
+    }
+    openInspector();
+  }
+
+  function inspectBridge(cidA, cidB) {
+    const ca = conceptMap.get(cidA);
+    const cb = conceptMap.get(cidB);
+    const posts = DATA.posts.filter(p =>
+      (currentEra === "ALL" || p.era === currentEra) && p.concepts.includes(cidA) && p.concepts.includes(cidB)
+    );
+    inspTitle.textContent = `${ca.label.split(" (")[0]} ↔ ${cb.label.split(" (")[0]}`;
+    inspMeta.innerHTML = `<span class="badge" style="color:#38bdf8">Conceptual Bridge</span><span>${posts.length} shared articles</span>`;
+    renderSparkline(DATA.posts.filter(p => p.concepts.includes(cidA) && p.concepts.includes(cidB)));
+    inspBody.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">${renderPostCards(posts)}</div>`;
+    bindTagClicks(inspBody);
+    egoBtn.style.display = "none";
+    openInspector();
+  }
+
+  function inspectSinglePost(p) {
+    inspTitle.textContent = `#${p.index}. ${p.title}`;
+    inspMeta.innerHTML = `<span class="badge">${p.date}</span><span class="badge">${p.era}</span>`;
+    inspSpark.innerHTML = "";
+    inspBody.innerHTML = renderPostCards([p], 1);
+    bindTagClicks(inspBody);
+    egoBtn.style.display = "none";
+    openInspector();
+  }
+
+  function runSearch(q) {
+    searchQuery = q.trim().toLowerCase();
+    if (!searchQuery) return;
+    const matches = DATA.posts.filter(p =>
+      (currentEra === "ALL" || p.era === currentEra) && (
+        p.title.toLowerCase().includes(searchQuery) ||
+        p.context.toLowerCase().includes(searchQuery) ||
+        p.novelty.toLowerCase().includes(searchQuery) ||
+        p.relevance.toLowerCase().includes(searchQuery) ||
+        p.entities.some(e => e.toLowerCase().includes(searchQuery)) ||
+        p.concepts.some(c => c.toLowerCase().includes(searchQuery))
+      )
+    );
+    inspTitle.textContent = `Search: "${q}"`;
+    inspMeta.innerHTML = `<span>${matches.length} matching articles</span>`;
+    renderSparkline(matches);
+    inspBody.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">${renderPostCards(matches, 60)}</div>`;
+    bindTagClicks(inspBody);
+    egoBtn.style.display = "none";
+    openInspector();
+  }
+
+  // Controls
+  document.getElementById("eraPills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".era-btn");
+    if (!btn) return;
+    document.querySelectorAll(".era-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentEra = btn.dataset.era;
+    renderSidebar();
+    if (graphMode === "constellation") buildConstellationGraph();
+    else if (selectedConceptId) buildEgoGraph("concept", selectedConceptId);
+    else if (selectedEntityId) buildEgoGraph("entity", selectedEntityId);
+  });
+
+  const slider = document.getElementById("edgeWeightSlider");
+  slider.addEventListener("input", () => {
+    minEdgeWeight = parseInt(slider.value, 10);
+    document.getElementById("edgeWeightVal").textContent = `${minEdgeWeight}+ shared posts`;
+    if (graphMode === "constellation") buildConstellationGraph();
+  });
+
+  const searchInput = document.getElementById("searchInput");
+  let searchTimer = null;
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      if (searchInput.value.trim().length >= 2) runSearch(searchInput.value);
+    }, 220);
+  });
+
+  document.getElementById("closeInspector").onclick = () => inspector.classList.add("hidden");
+  document.getElementById("backConstellationBtn").onclick = () => {
+    cam = { x: 0, y: 0, scale: 1 };
+    buildConstellationGraph();
+  };
+  document.getElementById("modeToggleBtn").onclick = () => {
+    if (graphMode === "ego") {
+      cam = { x: 0, y: 0, scale: 1 };
+      buildConstellationGraph();
+    } else if (selectedConceptId) {
+      buildEgoGraph("concept", selectedConceptId);
+    } else if (selectedEntityId) {
+      buildEgoGraph("entity", selectedEntityId);
+    } else {
+      inspectConcept("proportionality");
+      buildEgoGraph("concept", "proportionality");
+    }
+  };
+
+  function resetAll() {
+    cam = { x: 0, y: 0, scale: 1 };
+    selectedConceptId = null;
+    selectedEntityId = null;
+    inspector.classList.add("hidden");
+    buildConstellationGraph();
+    renderSidebar();
+  }
+  document.getElementById("resetViewBtn").onclick = resetAll;
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === "Escape") {
+      inspector.classList.add("hidden");
+      searchInput.blur();
+    } else if (e.key.toLowerCase() === "r" && document.activeElement !== searchInput) {
+      resetAll();
+    }
+  });
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Init
+  renderSidebar();
+  buildConstellationGraph();
+})();
+</script>
+</body>
+</html>

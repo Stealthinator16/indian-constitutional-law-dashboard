@@ -1,0 +1,15 @@
+corpus_group,label,region,venue_type,n_docs,docs_with_mentions,micro_rate_pct,macro_mean_pct,macro_median_pct,constitution_pct,supreme_court_pct,legislature_pct,us_bluebook_const_hits,bluebook_adjusted_micro_pct
+us_control,US Flagship Law Reviews,US,journal,1927,1657,6.59,11.57,2.63,12.96,10.18,0.83,1659,9.57
+us_control_blog,US Constitutional Blogs,US,blog,13066,7799,4.69,6.85,0.0,10.62,9.05,0.96,60,4.82
+uk_comparative_blog,UK & Comparative Blogs,UK_Comparative,blog,10228,4381,3.88,4.06,0.0,3.18,5.81,3.36,,
+high_signal_blog,India High-Signal Legal Blogs,India,blog,9202,5829,17.4,18.16,0.0,32.5,9.69,2.03,,
+india_think_tank,India Legal Think Tanks,India,think_tank,4222,1975,17.82,21.81,0.0,36.0,12.55,3.58,,
+india_firm_blog,India Law Firm Research Blogs,India,blog,7993,2501,15.25,19.97,0.0,38.51,11.03,8.75,,
+india_nlu_blog,India NLU Student Blogs,India,blog,4618,2950,19.44,22.0,2.7,32.91,12.4,4.38,,
+india_flagship,India Flagship NLU & Pure-Law Journals,India,journal,620,365,24.07,29.5,16.67,36.84,28.98,3.12,,
+india_bioethics,India Bioethics (IJME),India,bioethics,820,145,48.33,46.89,50.0,58.48,53.24,10.1,,
+india_private_blog,India Private University Blogs,India,blog,1853,643,21.44,25.21,0.0,33.21,15.98,5.15,,
+india_private_journal,India Private & Non-NLU Law Journals,India,journal,501,407,22.35,27.34,22.22,35.08,15.87,3.7,,
+india_explainer_portal,India Legal Explainer Portals,India,portal,29407,12395,26.27,27.32,16.67,44.99,14.79,5.07,,
+india_fast_track,India Fast-Track OA Journals,India,journal,12396,8859,29.23,30.6,25.0,45.72,17.85,5.93,,
+india_openalex_oa,India OpenAlex OA Law Papers,India,journal,1938,1244,36.09,39.54,33.33,46.85,31.42,12.28,,

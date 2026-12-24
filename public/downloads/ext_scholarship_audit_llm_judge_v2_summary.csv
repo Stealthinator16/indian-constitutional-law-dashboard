@@ -1,0 +1,10 @@
+corpus_group,label,region,venue_type,n,distinct_repos,explainer_tax_mean,explainer_tax_ci95_low,explainer_tax_ci95_high,foreign_audience_mean,foreign_audience_ci95_low,foreign_audience_ci95_high,originality_mean,originality_ci95_low,originality_ci95_high,recap_pct_mean,recap_pct_ci95_low,recap_pct_ci95_high
+us_control,US Flagship Law Reviews,US,journal,30,7,0.15,0.05,0.2667,0.0,0.0,0.0,3.5833,3.35,3.8,49.5,45.0833,54.0
+us_control_blog,US Constitutional Blogs,US,blog,30,5,0.1167,0.0167,0.25,0.0,0.0,0.0,2.8333,2.55,3.1,57.0833,51.1667,63.0
+uk_comparative_blog,UK & Comparative Blogs,UK_Comparative,blog,30,4,0.4667,0.2833,0.65,0.2667,0.1167,0.4333,2.7833,2.55,3.0,61.3333,56.25,66.5833
+high_signal_blog,India High-Signal Legal Blogs,India,blog,30,11,0.3167,0.15,0.5167,0.0667,0.0,0.1833,2.6,2.2667,2.9167,64.6667,58.0,71.5
+india_nlu_blog,India NLU Student Blogs,India,blog,30,30,0.7833,0.55,1.0167,0.15,0.0333,0.3,2.5833,2.3667,2.8167,64.75,60.3333,69.0
+india_flagship,India Flagship NLU & Pure-Law Journals,India,journal,30,8,0.3833,0.1833,0.6167,0.2167,0.0667,0.4,2.7333,2.3833,3.0667,65.1667,58.7479,71.8333
+india_private_journal,India Private & Non-NLU Law Journals,India,journal,30,6,0.7333,0.5167,0.9667,0.1333,0.0333,0.2667,2.5,2.25,2.7667,70.1667,66.0833,74.1667
+india_fast_track,India Fast-Track OA Journals,India,journal,30,9,1.05,0.7833,1.3167,0.3333,0.1833,0.5,1.9,1.6833,2.15,77.5,72.8333,81.6667
+india_explainer_portal,India Legal Explainer Portals,India,portal,30,5,1.2667,0.95,1.5667,0.3,0.1333,0.5,1.2833,1.15,1.4333,88.9167,86.1667,91.4167

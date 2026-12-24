@@ -1,0 +1,2544 @@
+{
+  "component_id": "ext_scholarship_audit",
+  "generated_at_utc": "2026-12-24T11:37:07Z",
+  "summary": {
+    "total_docs": 159092,
+    "clean_non_ocr_docs": 158960,
+    "needs_ocr_docs": 132,
+    "volume_bundle_docs": 297,
+    "pub_date_reliable_docs": 148986,
+    "total_chars": 2905491463,
+    "total_chars_billions": 2.905,
+    "n_tiers": 14,
+    "n_repos": 162,
+    "indian_docs": 106776,
+    "indian_repos": 145,
+    "control_docs": 52316,
+    "control_repos": 17,
+    "year_min": 1948,
+    "year_max": 2026,
+    "p0_hygiene_applied": true
+  },
+  "tiers": [
+    {
+      "corpus_group": "india_explainer_portal",
+      "label": "India Legal Explainer Portals",
+      "region": "India",
+      "venue_type": "portal",
+      "n_repos": 5,
+      "n_docs": 36086,
+      "n_clean_non_ocr": 36086,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 36086,
+      "total_chars": 528839143,
+      "total_chars_millions": 528.84,
+      "p10_chars": 5203,
+      "p25_chars": 8036,
+      "p50_chars": 11453,
+      "p75_chars": 16253,
+      "p90_chars": 25590,
+      "top_repos": [
+        {
+          "source_repo": "ipleaders",
+          "n_docs": 17331
+        },
+        {
+          "source_repo": "taxguru",
+          "n_docs": 10962
+        },
+        {
+          "source_repo": "lawbhoomi",
+          "n_docs": 5265
+        },
+        {
+          "source_repo": "lawtimesjournal",
+          "n_docs": 1554
+        },
+        {
+          "source_repo": "indianlegalsolution",
+          "n_docs": 974
+        }
+      ]
+    },
+    {
+      "corpus_group": "us_control_blog",
+      "label": "US Constitutional Blogs",
+      "region": "US",
+      "venue_type": "blog",
+      "n_repos": 5,
+      "n_docs": 30259,
+      "n_clean_non_ocr": 30259,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 30259,
+      "total_chars": 285577565,
+      "total_chars_millions": 285.58,
+      "p10_chars": 3001,
+      "p25_chars": 4995,
+      "p50_chars": 8252,
+      "p75_chars": 11855,
+      "p90_chars": 16331,
+      "top_repos": [
+        {
+          "source_repo": "just_security",
+          "n_docs": 13095
+        },
+        {
+          "source_repo": "balkinization",
+          "n_docs": 6636
+        },
+        {
+          "source_repo": "dorf_on_law",
+          "n_docs": 5660
+        },
+        {
+          "source_repo": "yale_jreg_notice",
+          "n_docs": 3504
+        },
+        {
+          "source_repo": "lpe_blog",
+          "n_docs": 1364
+        }
+      ]
+    },
+    {
+      "corpus_group": "uk_comparative_blog",
+      "label": "UK & Comparative Blogs",
+      "region": "UK_Comparative",
+      "venue_type": "blog",
+      "n_repos": 4,
+      "n_docs": 18143,
+      "n_clean_non_ocr": 18143,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 18143,
+      "total_chars": 191173453,
+      "total_chars_millions": 191.17,
+      "p10_chars": 4263,
+      "p25_chars": 5666,
+      "p50_chars": 10241,
+      "p75_chars": 13625,
+      "p90_chars": 16920,
+      "top_repos": [
+        {
+          "source_repo": "verfassungsblog",
+          "n_docs": 10249
+        },
+        {
+          "source_repo": "ohrh",
+          "n_docs": 3376
+        },
+        {
+          "source_repo": "iconnect",
+          "n_docs": 2810
+        },
+        {
+          "source_repo": "ukcla",
+          "n_docs": 1708
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_fast_track",
+      "label": "India Fast-Track OA Journals",
+      "region": "India",
+      "venue_type": "journal",
+      "n_repos": 9,
+      "n_docs": 17924,
+      "n_clean_non_ocr": 17915,
+      "n_needs_ocr": 9,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 14558,
+      "total_chars": 638537742,
+      "total_chars_millions": 638.54,
+      "p10_chars": 14847,
+      "p25_chars": 21800,
+      "p50_chars": 31367,
+      "p75_chars": 42603,
+      "p90_chars": 56258,
+      "top_repos": [
+        {
+          "source_repo": "whiteblacklegal",
+          "n_docs": 4084
+        },
+        {
+          "source_repo": "lawbrigade",
+          "n_docs": 3479
+        },
+        {
+          "source_repo": "ijlra",
+          "n_docs": 3366
+        },
+        {
+          "source_repo": "ijirl",
+          "n_docs": 2862
+        },
+        {
+          "source_repo": "ijlsi",
+          "n_docs": 1365
+        },
+        {
+          "source_repo": "lawctopus_academike",
+          "n_docs": 997
+        }
+      ]
+    },
+    {
+      "corpus_group": "high_signal_blog",
+      "label": "India High-Signal Legal Blogs",
+      "region": "India",
+      "venue_type": "blog",
+      "n_repos": 11,
+      "n_docs": 17652,
+      "n_clean_non_ocr": 17652,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 17652,
+      "total_chars": 188698319,
+      "total_chars_millions": 188.7,
+      "p10_chars": 2232,
+      "p25_chars": 3633,
+      "p50_chars": 7681,
+      "p75_chars": 11808,
+      "p90_chars": 19517,
+      "top_repos": [
+        {
+          "source_repo": "indiacorplaw",
+          "n_docs": 3626
+        },
+        {
+          "source_repo": "scconline_blog_w2",
+          "n_docs": 2957
+        },
+        {
+          "source_repo": "laot",
+          "n_docs": 2134
+        },
+        {
+          "source_repo": "scobserver",
+          "n_docs": 1679
+        },
+        {
+          "source_repo": "scconline_blog",
+          "n_docs": 1649
+        },
+        {
+          "source_repo": "leapblog",
+          "n_docs": 1528
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_firm_blog",
+      "label": "India Law Firm Research Blogs",
+      "region": "India",
+      "venue_type": "blog",
+      "n_repos": 23,
+      "n_docs": 10702,
+      "n_clean_non_ocr": 10702,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 9126,
+      "total_chars": 104444505,
+      "total_chars_millions": 104.44,
+      "p10_chars": 1965,
+      "p25_chars": 4497,
+      "p50_chars": 7829,
+      "p75_chars": 11131,
+      "p90_chars": 15935,
+      "top_repos": [
+        {
+          "source_repo": "ksandk",
+          "n_docs": 1939
+        },
+        {
+          "source_repo": "cam_corporate",
+          "n_docs": 1196
+        },
+        {
+          "source_repo": "lakshmisri",
+          "n_docs": 1145
+        },
+        {
+          "source_repo": "trilegal",
+          "n_docs": 796
+        },
+        {
+          "source_repo": "elp",
+          "n_docs": 682
+        },
+        {
+          "source_repo": "anandandanand",
+          "n_docs": 646
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_think_tank",
+      "label": "India Legal Think Tanks",
+      "region": "India",
+      "venue_type": "think_tank",
+      "n_repos": 16,
+      "n_docs": 9149,
+      "n_clean_non_ocr": 9149,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 4986,
+      "total_chars": 85903434,
+      "total_chars_millions": 85.9,
+      "p10_chars": 1956,
+      "p25_chars": 3416,
+      "p50_chars": 6318,
+      "p75_chars": 10901,
+      "p90_chars": 16606,
+      "top_repos": [
+        {
+          "source_repo": "cis_india",
+          "n_docs": 1393
+        },
+        {
+          "source_repo": "iff",
+          "n_docs": 1202
+        },
+        {
+          "source_repo": "nyaaya",
+          "n_docs": 1115
+        },
+        {
+          "source_repo": "orf_legal",
+          "n_docs": 980
+        },
+        {
+          "source_repo": "prsindia",
+          "n_docs": 942
+        },
+        {
+          "source_repo": "vidhi",
+          "n_docs": 788
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_nlu_blog",
+      "label": "India NLU Student Blogs",
+      "region": "India",
+      "venue_type": "blog",
+      "n_repos": 46,
+      "n_docs": 5929,
+      "n_clean_non_ocr": 5929,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 5843,
+      "total_chars": 72912759,
+      "total_chars_millions": 72.91,
+      "p10_chars": 6436,
+      "p25_chars": 8779,
+      "p50_chars": 10848,
+      "p75_chars": 14478,
+      "p90_chars": 19467,
+      "top_repos": [
+        {
+          "source_repo": "nlsiu_lspr",
+          "n_docs": 726
+        },
+        {
+          "source_repo": "nluj_ccls_blog",
+          "n_docs": 469
+        },
+        {
+          "source_repo": "rmlnlu_lr_blog",
+          "n_docs": 329
+        },
+        {
+          "source_repo": "rgnul_rsrr_blog",
+          "n_docs": 315
+        },
+        {
+          "source_repo": "nujs_silp_blog",
+          "n_docs": 286
+        },
+        {
+          "source_repo": "nujs_jils_blog",
+          "n_docs": 283
+        }
+      ]
+    },
+    {
+      "corpus_group": "us_control",
+      "label": "US Flagship Law Reviews",
+      "region": "US",
+      "venue_type": "journal",
+      "n_repos": 8,
+      "n_docs": 3914,
+      "n_clean_non_ocr": 3914,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 116,
+      "n_pub_date_reliable": 3823,
+      "total_chars": 496950116,
+      "total_chars_millions": 496.95,
+      "p10_chars": 16395,
+      "p25_chars": 40753,
+      "p50_chars": 102904,
+      "p75_chars": 168089,
+      "p90_chars": 236490,
+      "top_repos": [
+        {
+          "source_repo": "nyu_lr",
+          "n_docs": 1294
+        },
+        {
+          "source_repo": "ucla_lr",
+          "n_docs": 694
+        },
+        {
+          "source_repo": "california_lr",
+          "n_docs": 630
+        },
+        {
+          "source_repo": "texas_lr",
+          "n_docs": 456
+        },
+        {
+          "source_repo": "virginia_lr",
+          "n_docs": 393
+        },
+        {
+          "source_repo": "stanford_lr",
+          "n_docs": 258
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_bioethics",
+      "label": "India Bioethics (IJME)",
+      "region": "India",
+      "venue_type": "bioethics",
+      "n_repos": 1,
+      "n_docs": 2748,
+      "n_clean_non_ocr": 2748,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 2748,
+      "total_chars": 39227738,
+      "total_chars_millions": 39.23,
+      "p10_chars": 4033,
+      "p25_chars": 5720,
+      "p50_chars": 10572,
+      "p75_chars": 18621,
+      "p90_chars": 31116,
+      "top_repos": [
+        {
+          "source_repo": "ijme",
+          "n_docs": 2748
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_openalex_oa",
+      "label": "India OpenAlex OA Law Papers",
+      "region": "India",
+      "venue_type": "journal",
+      "n_repos": 1,
+      "n_docs": 2344,
+      "n_clean_non_ocr": 2340,
+      "n_needs_ocr": 4,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 2344,
+      "total_chars": 99349946,
+      "total_chars_millions": 99.35,
+      "p10_chars": 17056,
+      "p25_chars": 24368,
+      "p50_chars": 34932,
+      "p75_chars": 50037,
+      "p90_chars": 71182,
+      "top_repos": [
+        {
+          "source_repo": "openalex_india_law",
+          "n_docs": 2344
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_private_blog",
+      "label": "India Private University Blogs",
+      "region": "India",
+      "venue_type": "blog",
+      "n_repos": 12,
+      "n_docs": 1860,
+      "n_clean_non_ocr": 1860,
+      "n_needs_ocr": 0,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1860,
+      "total_chars": 13224235,
+      "total_chars_millions": 13.22,
+      "p10_chars": 1492,
+      "p25_chars": 1984,
+      "p50_chars": 7658,
+      "p75_chars": 10706,
+      "p90_chars": 13234,
+      "top_repos": [
+        {
+          "source_repo": "jgu_law_blog",
+          "n_docs": 705
+        },
+        {
+          "source_repo": "jfiel_jgls",
+          "n_docs": 305
+        },
+        {
+          "source_repo": "tcclr_jgls",
+          "n_docs": 263
+        },
+        {
+          "source_repo": "gblr_jgls",
+          "n_docs": 122
+        },
+        {
+          "source_repo": "ilscpl_ilspune",
+          "n_docs": 106
+        },
+        {
+          "source_repo": "jsil_jgls",
+          "n_docs": 79
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_flagship",
+      "label": "India Flagship NLU & Pure-Law Journals",
+      "region": "India",
+      "venue_type": "journal",
+      "n_repos": 11,
+      "n_docs": 1583,
+      "n_clean_non_ocr": 1513,
+      "n_needs_ocr": 70,
+      "n_volume_bundles": 125,
+      "n_pub_date_reliable": 777,
+      "total_chars": 123936899,
+      "total_chars_millions": 123.94,
+      "p10_chars": 14038,
+      "p25_chars": 32452,
+      "p50_chars": 49209,
+      "p75_chars": 71146,
+      "p90_chars": 126073,
+      "top_repos": [
+        {
+          "source_repo": "nujs_lr",
+          "n_docs": 452
+        },
+        {
+          "source_repo": "jipr_niscpr",
+          "n_docs": 355
+        },
+        {
+          "source_repo": "nujs_jils_pdf",
+          "n_docs": 242
+        },
+        {
+          "source_repo": "gnlu_gjle_pdf",
+          "n_docs": 237
+        },
+        {
+          "source_repo": "rmlnlu_lr_pdf",
+          "n_docs": 107
+        },
+        {
+          "source_repo": "nalsar_journals",
+          "n_docs": 43
+        }
+      ]
+    },
+    {
+      "corpus_group": "india_private_journal",
+      "label": "India Private & Non-NLU Law Journals",
+      "region": "India",
+      "venue_type": "journal",
+      "n_repos": 10,
+      "n_docs": 799,
+      "n_clean_non_ocr": 750,
+      "n_needs_ocr": 49,
+      "n_volume_bundles": 56,
+      "n_pub_date_reliable": 781,
+      "total_chars": 36715609,
+      "total_chars_millions": 36.72,
+      "p10_chars": 4649,
+      "p25_chars": 19660,
+      "p50_chars": 35454,
+      "p75_chars": 46705,
+      "p90_chars": 61957,
+      "top_repos": [
+        {
+          "source_repo": "du_nclj",
+          "n_docs": 249
+        },
+        {
+          "source_repo": "culj_christ",
+          "n_docs": 208
+        },
+        {
+          "source_repo": "pulr_panjab",
+          "n_docs": 114
+        },
+        {
+          "source_repo": "alliance_ijls",
+          "n_docs": 101
+        },
+        {
+          "source_repo": "du_jlaj",
+          "n_docs": 56
+        },
+        {
+          "source_repo": "du_dlr",
+          "n_docs": 23
+        }
+      ]
+    }
+  ],
+  "repos": [
+    {
+      "source_repo": "indiacorplaw",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 3626,
+      "n_clean_non_ocr": 3626,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 3626,
+      "total_chars": 26293123,
+      "p50_chars": 7364,
+      "min_year": 2007,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "scconline_blog_w2",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 2957,
+      "n_clean_non_ocr": 2957,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 2957,
+      "total_chars": 37283383,
+      "p50_chars": 6288,
+      "min_year": 2014,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "laot",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 2134,
+      "n_clean_non_ocr": 2134,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 2134,
+      "total_chars": 13685149,
+      "p50_chars": 5392,
+      "min_year": 2005,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "scobserver",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 1679,
+      "n_clean_non_ocr": 1679,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1679,
+      "total_chars": 32680518,
+      "p50_chars": 5687,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "scconline_blog",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 1649,
+      "n_clean_non_ocr": 1649,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1649,
+      "total_chars": 28403650,
+      "p50_chars": 14333,
+      "min_year": 2015,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "leapblog",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 1528,
+      "n_clean_non_ocr": 1528,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1528,
+      "total_chars": 10290747,
+      "p50_chars": 4302,
+      "min_year": 2005,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "iclp",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 1259,
+      "n_clean_non_ocr": 1259,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1259,
+      "total_chars": 14846837,
+      "p50_chars": 11096,
+      "min_year": 2013,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "medianama",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 1108,
+      "n_clean_non_ocr": 1108,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1108,
+      "total_chars": 4867814,
+      "p50_chars": 3529,
+      "min_year": 2008,
+      "max_year": 2022
+    },
+    {
+      "source_repo": "irccl",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 890,
+      "n_clean_non_ocr": 890,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 890,
+      "total_chars": 8879164,
+      "p50_chars": 9949,
+      "min_year": 2018,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "proofofguilt",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 484,
+      "n_clean_non_ocr": 484,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 484,
+      "total_chars": 4620349,
+      "p50_chars": 9384,
+      "min_year": 2014,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "bharatchugh",
+      "corpus_group": "high_signal_blog",
+      "n_docs": 338,
+      "n_clean_non_ocr": 338,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 338,
+      "total_chars": 6847585,
+      "p50_chars": 13903,
+      "min_year": 2011,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ijme",
+      "corpus_group": "india_bioethics",
+      "n_docs": 2748,
+      "n_clean_non_ocr": 2748,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 2748,
+      "total_chars": 39227738,
+      "p50_chars": 10572,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ipleaders",
+      "corpus_group": "india_explainer_portal",
+      "n_docs": 17331,
+      "n_clean_non_ocr": 17331,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 17331,
+      "total_chars": 292298258,
+      "p50_chars": 13439,
+      "min_year": 2009,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "taxguru",
+      "corpus_group": "india_explainer_portal",
+      "n_docs": 10962,
+      "n_clean_non_ocr": 10962,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 10962,
+      "total_chars": 149435328,
+      "p50_chars": 9136,
+      "min_year": 2023,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "lawbhoomi",
+      "corpus_group": "india_explainer_portal",
+      "n_docs": 5265,
+      "n_clean_non_ocr": 5265,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 5265,
+      "total_chars": 62616417,
+      "p50_chars": 10154,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "lawtimesjournal",
+      "corpus_group": "india_explainer_portal",
+      "n_docs": 1554,
+      "n_clean_non_ocr": 1554,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1554,
+      "total_chars": 15064230,
+      "p50_chars": 7951,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "indianlegalsolution",
+      "corpus_group": "india_explainer_portal",
+      "n_docs": 974,
+      "n_clean_non_ocr": 974,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 974,
+      "total_chars": 9424910,
+      "p50_chars": 8480,
+      "min_year": 2017,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "whiteblacklegal",
+      "corpus_group": "india_fast_track",
+      "n_docs": 4084,
+      "n_clean_non_ocr": 4084,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 4084,
+      "total_chars": 172466399,
+      "p50_chars": 36435,
+      "min_year": 2023,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "lawbrigade",
+      "corpus_group": "india_fast_track",
+      "n_docs": 3479,
+      "n_clean_non_ocr": 3478,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 3479,
+      "total_chars": 119481830,
+      "p50_chars": 29006,
+      "min_year": 2019,
+      "max_year": 2025
+    },
+    {
+      "source_repo": "ijlra",
+      "corpus_group": "india_fast_track",
+      "n_docs": 3366,
+      "n_clean_non_ocr": 3366,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 145759493,
+      "p50_chars": 36764,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "ijirl",
+      "corpus_group": "india_fast_track",
+      "n_docs": 2862,
+      "n_clean_non_ocr": 2862,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 2862,
+      "total_chars": 93101496,
+      "p50_chars": 30135,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ijlsi",
+      "corpus_group": "india_fast_track",
+      "n_docs": 1365,
+      "n_clean_non_ocr": 1365,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1365,
+      "total_chars": 41054570,
+      "p50_chars": 27739,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "lawctopus_academike",
+      "corpus_group": "india_fast_track",
+      "n_docs": 997,
+      "n_clean_non_ocr": 997,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 997,
+      "total_chars": 22105414,
+      "p50_chars": 19581,
+      "min_year": 2014,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "burnishedlaw",
+      "corpus_group": "india_fast_track",
+      "n_docs": 867,
+      "n_clean_non_ocr": 859,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 867,
+      "total_chars": 18309008,
+      "p50_chars": 18595,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ijlsss",
+      "corpus_group": "india_fast_track",
+      "n_docs": 815,
+      "n_clean_non_ocr": 815,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 815,
+      "total_chars": 21856341,
+      "p50_chars": 25219,
+      "min_year": 2023,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "supremoamicus",
+      "corpus_group": "india_fast_track",
+      "n_docs": 89,
+      "n_clean_non_ocr": 89,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 89,
+      "total_chars": 4403191,
+      "p50_chars": 45510,
+      "min_year": 2026,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ksandk",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 1939,
+      "n_clean_non_ocr": 1939,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1939,
+      "total_chars": 19467431,
+      "p50_chars": 8918,
+      "min_year": 2018,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "cam_corporate",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 1196,
+      "n_clean_non_ocr": 1196,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1196,
+      "total_chars": 11758752,
+      "p50_chars": 9425,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "lakshmisri",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 1145,
+      "n_clean_non_ocr": 1145,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 11191269,
+      "p50_chars": 9273,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "trilegal",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 796,
+      "n_clean_non_ocr": 796,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 796,
+      "total_chars": 2331399,
+      "p50_chars": 2303,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "elp",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 682,
+      "n_clean_non_ocr": 682,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 682,
+      "total_chars": 19475132,
+      "p50_chars": 9897,
+      "min_year": 2023,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "anandandanand",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 646,
+      "n_clean_non_ocr": 646,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 646,
+      "total_chars": 2918007,
+      "p50_chars": 2234,
+      "min_year": 2009,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ikigailaw",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 596,
+      "n_clean_non_ocr": 596,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 595,
+      "total_chars": 6851777,
+      "p50_chars": 9659,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "sam",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 472,
+      "n_clean_non_ocr": 472,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 472,
+      "total_chars": 815572,
+      "p50_chars": 1445,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "foxmandal",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 425,
+      "n_clean_non_ocr": 425,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 425,
+      "total_chars": 4198905,
+      "p50_chars": 9093,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "vaishlaw",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 360,
+      "n_clean_non_ocr": 360,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 360,
+      "total_chars": 3655977,
+      "p50_chars": 9782,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "snrlaw",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 342,
+      "n_clean_non_ocr": 342,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 342,
+      "total_chars": 4213007,
+      "p50_chars": 11461,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "argus",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 295,
+      "n_clean_non_ocr": 295,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 4648627,
+      "p50_chars": 9775,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "majmudar",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 276,
+      "n_clean_non_ocr": 276,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 276,
+      "total_chars": 2151860,
+      "p50_chars": 6828,
+      "min_year": 2015,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "sarafpartners",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 271,
+      "n_clean_non_ocr": 271,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 271,
+      "total_chars": 1193236,
+      "p50_chars": 3863,
+      "min_year": 2025,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "cam_dispute",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 265,
+      "n_clean_non_ocr": 265,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 265,
+      "total_chars": 2606434,
+      "p50_chars": 9598,
+      "min_year": 2023,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "spiceroutelegal",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 255,
+      "n_clean_non_ocr": 255,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 255,
+      "total_chars": 1711807,
+      "p50_chars": 5156,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "dsklegal",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 184,
+      "n_clean_non_ocr": 184,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 184,
+      "total_chars": 902328,
+      "p50_chars": 3084,
+      "min_year": 2022,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "cam_privateclient",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 172,
+      "n_clean_non_ocr": 172,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 172,
+      "total_chars": 1033338,
+      "p50_chars": 4827,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "cam_tax",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 159,
+      "n_clean_non_ocr": 159,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 159,
+      "total_chars": 1263709,
+      "p50_chars": 7343,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "khaitan",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 135,
+      "n_clean_non_ocr": 135,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 1290511,
+      "p50_chars": 8525,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "cam_competition",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 64,
+      "n_clean_non_ocr": 64,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 64,
+      "total_chars": 491697,
+      "p50_chars": 6300,
+      "min_year": 2016,
+      "max_year": 2023
+    },
+    {
+      "source_repo": "azb",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 26,
+      "n_clean_non_ocr": 26,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 26,
+      "total_chars": 264955,
+      "p50_chars": 2568,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ssrana",
+      "corpus_group": "india_firm_blog",
+      "n_docs": 1,
+      "n_clean_non_ocr": 1,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1,
+      "total_chars": 8775,
+      "p50_chars": 8775,
+      "min_year": 2024,
+      "max_year": 2024
+    },
+    {
+      "source_repo": "nujs_lr",
+      "corpus_group": "india_flagship",
+      "n_docs": 452,
+      "n_clean_non_ocr": 445,
+      "n_volume_bundles": 10,
+      "n_pub_date_reliable": 0,
+      "total_chars": 32663672,
+      "p50_chars": 64930,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "jipr_niscpr",
+      "corpus_group": "india_flagship",
+      "n_docs": 355,
+      "n_clean_non_ocr": 355,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 355,
+      "total_chars": 16542072,
+      "p50_chars": 44617,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nujs_jils_pdf",
+      "corpus_group": "india_flagship",
+      "n_docs": 242,
+      "n_clean_non_ocr": 242,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 10375539,
+      "p50_chars": 43602,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "gnlu_gjle_pdf",
+      "corpus_group": "india_flagship",
+      "n_docs": 237,
+      "n_clean_non_ocr": 235,
+      "n_volume_bundles": 22,
+      "n_pub_date_reliable": 237,
+      "total_chars": 17223238,
+      "p50_chars": 47689,
+      "min_year": 2018,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "rmlnlu_lr_pdf",
+      "corpus_group": "india_flagship",
+      "n_docs": 107,
+      "n_clean_non_ocr": 67,
+      "n_volume_bundles": 1,
+      "n_pub_date_reliable": 107,
+      "total_chars": 3713607,
+      "p50_chars": 34180,
+      "min_year": 2019,
+      "max_year": 2025
+    },
+    {
+      "source_repo": "nalsar_journals",
+      "corpus_group": "india_flagship",
+      "n_docs": 43,
+      "n_clean_non_ocr": 43,
+      "n_volume_bundles": 43,
+      "n_pub_date_reliable": 0,
+      "total_chars": 18229030,
+      "p50_chars": 451793,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "nlud_jnlud_pdf",
+      "corpus_group": "india_flagship",
+      "n_docs": 40,
+      "n_clean_non_ocr": 20,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 36,
+      "total_chars": 503486,
+      "p50_chars": 522,
+      "min_year": 2024,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nluassam_journals_pdf",
+      "corpus_group": "india_flagship",
+      "n_docs": 40,
+      "n_clean_non_ocr": 40,
+      "n_volume_bundles": 7,
+      "n_pub_date_reliable": 2,
+      "total_chars": 6812217,
+      "p50_chars": 45860,
+      "min_year": 2005,
+      "max_year": 2025
+    },
+    {
+      "source_repo": "nluj_lr",
+      "corpus_group": "india_flagship",
+      "n_docs": 30,
+      "n_clean_non_ocr": 30,
+      "n_volume_bundles": 30,
+      "n_pub_date_reliable": 30,
+      "total_chars": 9275540,
+      "p50_chars": 323764,
+      "min_year": 2023,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nlud_cllra_pdf",
+      "corpus_group": "india_flagship",
+      "n_docs": 27,
+      "n_clean_non_ocr": 27,
+      "n_volume_bundles": 2,
+      "n_pub_date_reliable": 1,
+      "total_chars": 3123991,
+      "p50_chars": 74341,
+      "min_year": 2026,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "mnlun_clr_pdf",
+      "corpus_group": "india_flagship",
+      "n_docs": 10,
+      "n_clean_non_ocr": 9,
+      "n_volume_bundles": 10,
+      "n_pub_date_reliable": 9,
+      "total_chars": 5474507,
+      "p50_chars": 560660,
+      "min_year": 2017,
+      "max_year": 2024
+    },
+    {
+      "source_repo": "nlsiu_lspr",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 726,
+      "n_clean_non_ocr": 726,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 726,
+      "total_chars": 11467353,
+      "p50_chars": 13461,
+      "min_year": 2018,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nluj_ccls_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 469,
+      "n_clean_non_ocr": 469,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 469,
+      "total_chars": 4918065,
+      "p50_chars": 10148,
+      "min_year": 2018,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "rmlnlu_lr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 329,
+      "n_clean_non_ocr": 329,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 329,
+      "total_chars": 3806787,
+      "p50_chars": 9961,
+      "min_year": 2015,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "rgnul_rsrr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 315,
+      "n_clean_non_ocr": 315,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 315,
+      "total_chars": 4299391,
+      "p50_chars": 13413,
+      "min_year": 2018,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nujs_silp_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 286,
+      "n_clean_non_ocr": 286,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 286,
+      "total_chars": 3088358,
+      "p50_chars": 10193,
+      "min_year": 2013,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nujs_jils_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 283,
+      "n_clean_non_ocr": 283,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 283,
+      "total_chars": 3894217,
+      "p50_chars": 12999,
+      "min_year": 2012,
+      "max_year": 2025
+    },
+    {
+      "source_repo": "nuals_lj_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 236,
+      "n_clean_non_ocr": 236,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 236,
+      "total_chars": 3444002,
+      "p50_chars": 13012,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nlud_cclgfl_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 203,
+      "n_clean_non_ocr": 203,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 203,
+      "total_chars": 2085876,
+      "p50_chars": 9885,
+      "min_year": 2022,
+      "max_year": 2025
+    },
+    {
+      "source_repo": "hnlu_ccls_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 181,
+      "n_clean_non_ocr": 181,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 181,
+      "total_chars": 1880943,
+      "p50_chars": 10152,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nlsiu_slr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 171,
+      "n_clean_non_ocr": 171,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 171,
+      "total_chars": 3479658,
+      "p50_chars": 18465,
+      "min_year": 2017,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nujs_cls_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 171,
+      "n_clean_non_ocr": 171,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 171,
+      "total_chars": 2271316,
+      "p50_chars": 12514,
+      "min_year": 2013,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nluo_cls_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 168,
+      "n_clean_non_ocr": 168,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 168,
+      "total_chars": 1847023,
+      "p50_chars": 10664,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "gnlu_gcls_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 161,
+      "n_clean_non_ocr": 161,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 161,
+      "total_chars": 1400612,
+      "p50_chars": 8886,
+      "min_year": 2017,
+      "max_year": 2024
+    },
+    {
+      "source_repo": "nujs_sitc_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 155,
+      "n_clean_non_ocr": 155,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 155,
+      "total_chars": 1180846,
+      "p50_chars": 8132,
+      "min_year": 2013,
+      "max_year": 2024
+    },
+    {
+      "source_repo": "nlsiu_ijlt_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 152,
+      "n_clean_non_ocr": 152,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 152,
+      "total_chars": 2454338,
+      "p50_chars": 16183,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nlsiu_nlsblr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 146,
+      "n_clean_non_ocr": 146,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 146,
+      "total_chars": 2297858,
+      "p50_chars": 15595,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "gnlu_gjle_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 143,
+      "n_clean_non_ocr": 143,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 143,
+      "total_chars": 1066949,
+      "p50_chars": 7843,
+      "min_year": 2018,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nusrl_ccl_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 131,
+      "n_clean_non_ocr": 131,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 131,
+      "total_chars": 1546527,
+      "p50_chars": 10315,
+      "min_year": 2018,
+      "max_year": 2025
+    },
+    {
+      "source_repo": "nusrl_cplan_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 123,
+      "n_clean_non_ocr": 123,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 123,
+      "total_chars": 1469569,
+      "p50_chars": 11442,
+      "min_year": 2025,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nluj_lr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 117,
+      "n_clean_non_ocr": 117,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 117,
+      "total_chars": 1339917,
+      "p50_chars": 10778,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "rmlnlu_seclpp_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 116,
+      "n_clean_non_ocr": 116,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 116,
+      "total_chars": 992177,
+      "p50_chars": 8462,
+      "min_year": 2018,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nusrl_ccr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 116,
+      "n_clean_non_ocr": 116,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 116,
+      "total_chars": 1007631,
+      "p50_chars": 8623,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nujs_iptls_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 109,
+      "n_clean_non_ocr": 109,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 109,
+      "total_chars": 1110475,
+      "p50_chars": 9704,
+      "min_year": 2017,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "hnlu_pcls_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 99,
+      "n_clean_non_ocr": 99,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 99,
+      "total_chars": 1227316,
+      "p50_chars": 11875,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nlsiu_nlsir_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 89,
+      "n_clean_non_ocr": 89,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 89,
+      "total_chars": 1848071,
+      "p50_chars": 21186,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "rgnul_cccpl_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 86,
+      "n_clean_non_ocr": 86,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 705967,
+      "p50_chars": 7741,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "rgnul_cadr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 76,
+      "n_clean_non_ocr": 76,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 76,
+      "total_chars": 1005641,
+      "p50_chars": 12323,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nlsiu_nls_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 62,
+      "n_clean_non_ocr": 62,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 62,
+      "total_chars": 791602,
+      "p50_chars": 11072,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "rgnul_rlac_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 51,
+      "n_clean_non_ocr": 51,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 51,
+      "total_chars": 399656,
+      "p50_chars": 8670,
+      "min_year": 2020,
+      "max_year": 2022
+    },
+    {
+      "source_repo": "nlud_innov_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 44,
+      "n_clean_non_ocr": 44,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 44,
+      "total_chars": 405606,
+      "p50_chars": 9109,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nlsiu_ijiel_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 41,
+      "n_clean_non_ocr": 41,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 41,
+      "total_chars": 759313,
+      "p50_chars": 13252,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nluj_clis_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 41,
+      "n_clean_non_ocr": 41,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 41,
+      "total_chars": 413802,
+      "p50_chars": 9246,
+      "min_year": 2017,
+      "max_year": 2023
+    },
+    {
+      "source_repo": "rmlnlu_kautilya_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 38,
+      "n_clean_non_ocr": 38,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 38,
+      "total_chars": 446716,
+      "p50_chars": 10564,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "gnlu_isle_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 38,
+      "n_clean_non_ocr": 38,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 38,
+      "total_chars": 413140,
+      "p50_chars": 9274,
+      "min_year": 2019,
+      "max_year": 2023
+    },
+    {
+      "source_repo": "nuals_csr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 36,
+      "n_clean_non_ocr": 36,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 36,
+      "total_chars": 246031,
+      "p50_chars": 3010,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "hnlu_sbj_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 36,
+      "n_clean_non_ocr": 36,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 36,
+      "total_chars": 402708,
+      "p50_chars": 9431,
+      "min_year": 2015,
+      "max_year": 2017
+    },
+    {
+      "source_repo": "nluj_cclp_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 35,
+      "n_clean_non_ocr": 35,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 35,
+      "total_chars": 335291,
+      "p50_chars": 8871,
+      "min_year": 2016,
+      "max_year": 2019
+    },
+    {
+      "source_repo": "nluo_las_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 32,
+      "n_clean_non_ocr": 32,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 32,
+      "total_chars": 196144,
+      "p50_chars": 6741,
+      "min_year": 2018,
+      "max_year": 2021
+    },
+    {
+      "source_repo": "nluj_ijal_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 29,
+      "n_clean_non_ocr": 29,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 29,
+      "total_chars": 270259,
+      "p50_chars": 10117,
+      "min_year": 2024,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nujs_sacj_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 18,
+      "n_clean_non_ocr": 18,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 18,
+      "total_chars": 52685,
+      "p50_chars": 1701,
+      "min_year": 2018,
+      "max_year": 2019
+    },
+    {
+      "source_repo": "gnlu_cpil_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 15,
+      "n_clean_non_ocr": 15,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 15,
+      "total_chars": 172234,
+      "p50_chars": 10735,
+      "min_year": 2025,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nalsar_nslr_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 13,
+      "n_clean_non_ocr": 13,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 13,
+      "total_chars": 111690,
+      "p50_chars": 8661,
+      "min_year": 2015,
+      "max_year": 2015
+    },
+    {
+      "source_repo": "nlud_p39a_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 12,
+      "n_clean_non_ocr": 12,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 12,
+      "total_chars": 136276,
+      "p50_chars": 10296,
+      "min_year": 2020,
+      "max_year": 2021
+    },
+    {
+      "source_repo": "hnlu_kautilya_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 11,
+      "n_clean_non_ocr": 11,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 11,
+      "total_chars": 111604,
+      "p50_chars": 10542,
+      "min_year": 2025,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "rgnul_cels_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 11,
+      "n_clean_non_ocr": 11,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 11,
+      "total_chars": 94909,
+      "p50_chars": 8216,
+      "min_year": 2020,
+      "max_year": 2023
+    },
+    {
+      "source_repo": "hnlu_lssc_blog",
+      "corpus_group": "india_nlu_blog",
+      "n_docs": 9,
+      "n_clean_non_ocr": 9,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 9,
+      "total_chars": 16210,
+      "p50_chars": 1852,
+      "min_year": 2017,
+      "max_year": 2018
+    },
+    {
+      "source_repo": "openalex_india_law",
+      "corpus_group": "india_openalex_oa",
+      "n_docs": 2344,
+      "n_clean_non_ocr": 2340,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 2344,
+      "total_chars": 99349946,
+      "p50_chars": 34932,
+      "min_year": 1967,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "jgu_law_blog",
+      "corpus_group": "india_private_blog",
+      "n_docs": 705,
+      "n_clean_non_ocr": 705,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 705,
+      "total_chars": 1299747,
+      "p50_chars": 1780,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "jfiel_jgls",
+      "corpus_group": "india_private_blog",
+      "n_docs": 305,
+      "n_clean_non_ocr": 305,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 305,
+      "total_chars": 3370598,
+      "p50_chars": 11134,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "tcclr_jgls",
+      "corpus_group": "india_private_blog",
+      "n_docs": 263,
+      "n_clean_non_ocr": 263,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 263,
+      "total_chars": 2701361,
+      "p50_chars": 9971,
+      "min_year": 2020,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "gblr_jgls",
+      "corpus_group": "india_private_blog",
+      "n_docs": 122,
+      "n_clean_non_ocr": 122,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 122,
+      "total_chars": 1204855,
+      "p50_chars": 9771,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ilscpl_ilspune",
+      "corpus_group": "india_private_blog",
+      "n_docs": 106,
+      "n_clean_non_ocr": 106,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 106,
+      "total_chars": 1343002,
+      "p50_chars": 12375,
+      "min_year": 2024,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "jsil_jgls",
+      "corpus_group": "india_private_blog",
+      "n_docs": 79,
+      "n_clean_non_ocr": 79,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 79,
+      "total_chars": 870260,
+      "p50_chars": 10273,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "tcclb_jgls",
+      "corpus_group": "india_private_blog",
+      "n_docs": 75,
+      "n_clean_non_ocr": 75,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 75,
+      "total_chars": 584827,
+      "p50_chars": 6538,
+      "min_year": 2020,
+      "max_year": 2022
+    },
+    {
+      "source_repo": "bmu_law_blog",
+      "corpus_group": "india_private_blog",
+      "n_docs": 74,
+      "n_clean_non_ocr": 74,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 74,
+      "total_chars": 614503,
+      "p50_chars": 7386,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "mujlawreview_manipal",
+      "corpus_group": "india_private_blog",
+      "n_docs": 60,
+      "n_clean_non_ocr": 60,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 60,
+      "total_chars": 671782,
+      "p50_chars": 11018,
+      "min_year": 2020,
+      "max_year": 2021
+    },
+    {
+      "source_repo": "symblawg_sls",
+      "corpus_group": "india_private_blog",
+      "n_docs": 46,
+      "n_clean_non_ocr": 46,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 46,
+      "total_chars": 421486,
+      "p50_chars": 8788,
+      "min_year": 2021,
+      "max_year": 2023
+    },
+    {
+      "source_repo": "slsnoida_blog",
+      "corpus_group": "india_private_blog",
+      "n_docs": 15,
+      "n_clean_non_ocr": 15,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 15,
+      "total_chars": 73524,
+      "p50_chars": 4527,
+      "min_year": 2025,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "clcpluggedin_du",
+      "corpus_group": "india_private_blog",
+      "n_docs": 10,
+      "n_clean_non_ocr": 10,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 10,
+      "total_chars": 68290,
+      "p50_chars": 6612,
+      "min_year": 2019,
+      "max_year": 2020
+    },
+    {
+      "source_repo": "du_nclj",
+      "corpus_group": "india_private_journal",
+      "n_docs": 249,
+      "n_clean_non_ocr": 236,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 249,
+      "total_chars": 7629096,
+      "p50_chars": 30669,
+      "min_year": 1996,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "culj_christ",
+      "corpus_group": "india_private_journal",
+      "n_docs": 208,
+      "n_clean_non_ocr": 203,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 208,
+      "total_chars": 6872337,
+      "p50_chars": 32472,
+      "min_year": 2015,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "pulr_panjab",
+      "corpus_group": "india_private_journal",
+      "n_docs": 114,
+      "n_clean_non_ocr": 114,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 114,
+      "total_chars": 4834902,
+      "p50_chars": 41639,
+      "min_year": 2023,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "alliance_ijls",
+      "corpus_group": "india_private_journal",
+      "n_docs": 101,
+      "n_clean_non_ocr": 101,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 101,
+      "total_chars": 3695480,
+      "p50_chars": 36083,
+      "min_year": 2023,
+      "max_year": 2025
+    },
+    {
+      "source_repo": "du_jlaj",
+      "corpus_group": "india_private_journal",
+      "n_docs": 56,
+      "n_clean_non_ocr": 53,
+      "n_volume_bundles": 2,
+      "n_pub_date_reliable": 56,
+      "total_chars": 2380443,
+      "p50_chars": 32097,
+      "min_year": 2024,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "du_dlr",
+      "corpus_group": "india_private_journal",
+      "n_docs": 23,
+      "n_clean_non_ocr": 5,
+      "n_volume_bundles": 23,
+      "n_pub_date_reliable": 23,
+      "total_chars": 3186545,
+      "p50_chars": 0,
+      "min_year": 1990,
+      "max_year": 2021
+    },
+    {
+      "source_repo": "du_djcl",
+      "corpus_group": "india_private_journal",
+      "n_docs": 17,
+      "n_clean_non_ocr": 17,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 17,
+      "total_chars": 766023,
+      "p50_chars": 46626,
+      "min_year": 2023,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nmims_lr",
+      "corpus_group": "india_private_journal",
+      "n_docs": 11,
+      "n_clean_non_ocr": 11,
+      "n_volume_bundles": 11,
+      "n_pub_date_reliable": 2,
+      "total_chars": 2907881,
+      "p50_chars": 246950,
+      "min_year": 2019,
+      "max_year": 2023
+    },
+    {
+      "source_repo": "ils_journals",
+      "corpus_group": "india_private_journal",
+      "n_docs": 11,
+      "n_clean_non_ocr": 6,
+      "n_volume_bundles": 11,
+      "n_pub_date_reliable": 11,
+      "total_chars": 2939199,
+      "p50_chars": 299501,
+      "min_year": 2008,
+      "max_year": 2023
+    },
+    {
+      "source_repo": "glc_lr",
+      "corpus_group": "india_private_journal",
+      "n_docs": 9,
+      "n_clean_non_ocr": 4,
+      "n_volume_bundles": 9,
+      "n_pub_date_reliable": 0,
+      "total_chars": 1503703,
+      "p50_chars": 0,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "cis_india",
+      "corpus_group": "india_think_tank",
+      "n_docs": 1393,
+      "n_clean_non_ocr": 1393,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 17106105,
+      "p50_chars": 9089,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "iff",
+      "corpus_group": "india_think_tank",
+      "n_docs": 1202,
+      "n_clean_non_ocr": 1202,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1202,
+      "total_chars": 10643758,
+      "p50_chars": 7606,
+      "min_year": 2015,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nyaaya",
+      "corpus_group": "india_think_tank",
+      "n_docs": 1115,
+      "n_clean_non_ocr": 1115,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1115,
+      "total_chars": 3718397,
+      "p50_chars": 2689,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "orf_legal",
+      "corpus_group": "india_think_tank",
+      "n_docs": 980,
+      "n_clean_non_ocr": 980,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 17182050,
+      "p50_chars": 11798,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "prsindia",
+      "corpus_group": "india_think_tank",
+      "n_docs": 942,
+      "n_clean_non_ocr": 942,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 7138191,
+      "p50_chars": 5560,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "vidhi",
+      "corpus_group": "india_think_tank",
+      "n_docs": 788,
+      "n_clean_non_ocr": 788,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 788,
+      "total_chars": 5878222,
+      "p50_chars": 6123,
+      "min_year": 2014,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "sflc",
+      "corpus_group": "india_think_tank",
+      "n_docs": 749,
+      "n_clean_non_ocr": 749,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 749,
+      "total_chars": 5056077,
+      "p50_chars": 4804,
+      "min_year": 2010,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "cprindia",
+      "corpus_group": "india_think_tank",
+      "n_docs": 627,
+      "n_clean_non_ocr": 627,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 627,
+      "total_chars": 3977619,
+      "p50_chars": 3729,
+      "min_year": 2021,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "takshashila",
+      "corpus_group": "india_think_tank",
+      "n_docs": 592,
+      "n_clean_non_ocr": 592,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 6922570,
+      "p50_chars": 4891,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "ccs",
+      "corpus_group": "india_think_tank",
+      "n_docs": 256,
+      "n_clean_non_ocr": 256,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 0,
+      "total_chars": 1085923,
+      "p50_chars": 3314,
+      "min_year": null,
+      "max_year": null
+    },
+    {
+      "source_repo": "daksh",
+      "corpus_group": "india_think_tank",
+      "n_docs": 216,
+      "n_clean_non_ocr": 216,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 216,
+      "total_chars": 2367569,
+      "p50_chars": 8960,
+      "min_year": 2014,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "constitutionofindia",
+      "corpus_group": "india_think_tank",
+      "n_docs": 155,
+      "n_clean_non_ocr": 155,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 155,
+      "total_chars": 661621,
+      "p50_chars": 3699,
+      "min_year": 1948,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "icrier",
+      "corpus_group": "india_think_tank",
+      "n_docs": 50,
+      "n_clean_non_ocr": 50,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 50,
+      "total_chars": 3893567,
+      "p50_chars": 26348,
+      "min_year": 2022,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "esyacentre",
+      "corpus_group": "india_think_tank",
+      "n_docs": 38,
+      "n_clean_non_ocr": 38,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 38,
+      "total_chars": 102795,
+      "p50_chars": 1362,
+      "min_year": 2019,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "altlawforum",
+      "corpus_group": "india_think_tank",
+      "n_docs": 33,
+      "n_clean_non_ocr": 33,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 33,
+      "total_chars": 131683,
+      "p50_chars": 2045,
+      "min_year": 2014,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "clpr",
+      "corpus_group": "india_think_tank",
+      "n_docs": 13,
+      "n_clean_non_ocr": 13,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 13,
+      "total_chars": 37287,
+      "p50_chars": 2165,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "verfassungsblog",
+      "corpus_group": "uk_comparative_blog",
+      "n_docs": 10249,
+      "n_clean_non_ocr": 10249,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 10249,
+      "total_chars": 125730229,
+      "p50_chars": 12123,
+      "min_year": 2009,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ohrh",
+      "corpus_group": "uk_comparative_blog",
+      "n_docs": 3376,
+      "n_clean_non_ocr": 3376,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 3376,
+      "total_chars": 16219792,
+      "p50_chars": 4606,
+      "min_year": 2012,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "iconnect",
+      "corpus_group": "uk_comparative_blog",
+      "n_docs": 2810,
+      "n_clean_non_ocr": 2810,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 2810,
+      "total_chars": 28010492,
+      "p50_chars": 8577,
+      "min_year": 2008,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ukcla",
+      "corpus_group": "uk_comparative_blog",
+      "n_docs": 1708,
+      "n_clean_non_ocr": 1708,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1708,
+      "total_chars": 21212940,
+      "p50_chars": 11589,
+      "min_year": 2011,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "nyu_lr",
+      "corpus_group": "us_control",
+      "n_docs": 1294,
+      "n_clean_non_ocr": 1294,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1294,
+      "total_chars": 192525548,
+      "p50_chars": 127205,
+      "min_year": 1996,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "ucla_lr",
+      "corpus_group": "us_control",
+      "n_docs": 694,
+      "n_clean_non_ocr": 694,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 694,
+      "total_chars": 97287359,
+      "p50_chars": 133786,
+      "min_year": 2001,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "california_lr",
+      "corpus_group": "us_control",
+      "n_docs": 630,
+      "n_clean_non_ocr": 630,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 539,
+      "total_chars": 60166201,
+      "p50_chars": 72017,
+      "min_year": 2022,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "texas_lr",
+      "corpus_group": "us_control",
+      "n_docs": 456,
+      "n_clean_non_ocr": 456,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 456,
+      "total_chars": 49040949,
+      "p50_chars": 91789,
+      "min_year": 2017,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "virginia_lr",
+      "corpus_group": "us_control",
+      "n_docs": 393,
+      "n_clean_non_ocr": 393,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 393,
+      "total_chars": 12961233,
+      "p50_chars": 26608,
+      "min_year": 2013,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "stanford_lr",
+      "corpus_group": "us_control",
+      "n_docs": 258,
+      "n_clean_non_ocr": 258,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 258,
+      "total_chars": 8807035,
+      "p50_chars": 30708,
+      "min_year": 2011,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "columbia_lr",
+      "corpus_group": "us_control",
+      "n_docs": 116,
+      "n_clean_non_ocr": 116,
+      "n_volume_bundles": 116,
+      "n_pub_date_reliable": 116,
+      "total_chars": 72779930,
+      "p50_chars": 850333,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "yale_jreg_bulletin",
+      "corpus_group": "us_control",
+      "n_docs": 73,
+      "n_clean_non_ocr": 73,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 73,
+      "total_chars": 3381861,
+      "p50_chars": 39769,
+      "min_year": 2016,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "just_security",
+      "corpus_group": "us_control_blog",
+      "n_docs": 13095,
+      "n_clean_non_ocr": 13095,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 13095,
+      "total_chars": 154507801,
+      "p50_chars": 10421,
+      "min_year": 2013,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "balkinization",
+      "corpus_group": "us_control_blog",
+      "n_docs": 6636,
+      "n_clean_non_ocr": 6636,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 6636,
+      "total_chars": 47760548,
+      "p50_chars": 5490,
+      "min_year": 2004,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "dorf_on_law",
+      "corpus_group": "us_control_blog",
+      "n_docs": 5660,
+      "n_clean_non_ocr": 5660,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 5660,
+      "total_chars": 43476148,
+      "p50_chars": 7444,
+      "min_year": 2006,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "yale_jreg_notice",
+      "corpus_group": "us_control_blog",
+      "n_docs": 3504,
+      "n_clean_non_ocr": 3504,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 3504,
+      "total_chars": 26546456,
+      "p50_chars": 5991,
+      "min_year": 2010,
+      "max_year": 2026
+    },
+    {
+      "source_repo": "lpe_blog",
+      "corpus_group": "us_control_blog",
+      "n_docs": 1364,
+      "n_clean_non_ocr": 1364,
+      "n_volume_bundles": 0,
+      "n_pub_date_reliable": 1364,
+      "total_chars": 13286612,
+      "p50_chars": 9504,
+      "min_year": 2017,
+      "max_year": 2026
+    }
+  ]
+}

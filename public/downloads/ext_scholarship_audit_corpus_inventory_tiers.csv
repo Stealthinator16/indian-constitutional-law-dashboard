@@ -1,0 +1,15 @@
+corpus_group,label,region,venue_type,n_repos,n_docs,n_clean_non_ocr,n_needs_ocr,n_volume_bundles,n_pub_date_reliable,total_chars_millions,p10_chars,p50_chars,p90_chars
+india_explainer_portal,India Legal Explainer Portals,India,portal,5,36086,36086,0,0,36086,528.84,5203,11453,25590
+us_control_blog,US Constitutional Blogs,US,blog,5,30259,30259,0,0,30259,285.58,3001,8252,16331
+uk_comparative_blog,UK & Comparative Blogs,UK_Comparative,blog,4,18143,18143,0,0,18143,191.17,4263,10241,16920
+india_fast_track,India Fast-Track OA Journals,India,journal,9,17924,17915,9,0,14558,638.54,14847,31367,56258
+high_signal_blog,India High-Signal Legal Blogs,India,blog,11,17652,17652,0,0,17652,188.7,2232,7681,19517
+india_firm_blog,India Law Firm Research Blogs,India,blog,23,10702,10702,0,0,9126,104.44,1965,7829,15935
+india_think_tank,India Legal Think Tanks,India,think_tank,16,9149,9149,0,0,4986,85.9,1956,6318,16606
+india_nlu_blog,India NLU Student Blogs,India,blog,46,5929,5929,0,0,5843,72.91,6436,10848,19467
+us_control,US Flagship Law Reviews,US,journal,8,3914,3914,0,116,3823,496.95,16395,102904,236490
+india_bioethics,India Bioethics (IJME),India,bioethics,1,2748,2748,0,0,2748,39.23,4033,10572,31116
+india_openalex_oa,India OpenAlex OA Law Papers,India,journal,1,2344,2340,4,0,2344,99.35,17056,34932,71182
+india_private_blog,India Private University Blogs,India,blog,12,1860,1860,0,0,1860,13.22,1492,7658,13234
+india_flagship,India Flagship NLU & Pure-Law Journals,India,journal,11,1583,1513,70,125,777,123.94,14038,49209,126073
+india_private_journal,India Private & Non-NLU Law Journals,India,journal,10,799,750,49,56,781,36.72,4649,35454,61957

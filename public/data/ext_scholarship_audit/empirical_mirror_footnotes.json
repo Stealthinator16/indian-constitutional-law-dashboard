@@ -1,0 +1,2313 @@
+{
+  "component_id": "ext_scholarship_audit",
+  "experiment": "Exp #9 & Phase-2 Footnotes: Empirical Deficit, One-Way Mirror & Citation Colonialism",
+  "verdict": "SOLID WITH CAVEAT (STRONGER AFTER FIXES)",
+  "empirical_and_mirror": {
+    "tiers": [
+      {
+        "corpus_group": "us_control",
+        "docs_all": 3914,
+        "docs_single": 3798,
+        "stat_core_ge3_single_n": 132,
+        "stat_core_ge3_single_pct": 3.48,
+        "stat_core_ge2_single_pct": 4.56,
+        "emp_broad_ge2_single_pct": 20.85,
+        "emp_broad_ge10_single_pct": 3.19,
+        "foreign_courts_all_pct": 3.76,
+        "foreign_courts_single_pct": 3.32,
+        "foreign_courts_non_us_all_pct": 3.76,
+        "foreign_courts_non_us_single_pct": 3.32,
+        "mentions_india_law_all_pct": 3.63,
+        "mentions_india_law_single_pct": 3.4,
+        "west_theorists_single_pct": 30.04,
+        "ind_scholars_single_pct": 0.74,
+        "west_to_ind_theorist_hit_ratio": 83.29,
+        "label": "US Flagship Law Reviews",
+        "region": "US",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "us_control_blog",
+        "docs_all": 30159,
+        "docs_single": 30159,
+        "stat_core_ge3_single_n": 4,
+        "stat_core_ge3_single_pct": 0.01,
+        "stat_core_ge2_single_pct": 0.05,
+        "emp_broad_ge2_single_pct": 0.31,
+        "emp_broad_ge10_single_pct": 0.0,
+        "foreign_courts_all_pct": 1.63,
+        "foreign_courts_single_pct": 1.63,
+        "foreign_courts_non_us_all_pct": 1.63,
+        "foreign_courts_non_us_single_pct": 1.63,
+        "mentions_india_law_all_pct": 0.2,
+        "mentions_india_law_single_pct": 0.2,
+        "west_theorists_single_pct": 4.43,
+        "ind_scholars_single_pct": 0.07,
+        "west_to_ind_theorist_hit_ratio": 71.7,
+        "label": "US Constitutional Blogs",
+        "region": "US",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "uk_comparative_blog",
+        "docs_all": 18131,
+        "docs_single": 18131,
+        "stat_core_ge3_single_n": 2,
+        "stat_core_ge3_single_pct": 0.01,
+        "stat_core_ge2_single_pct": 0.03,
+        "emp_broad_ge2_single_pct": 0.26,
+        "emp_broad_ge10_single_pct": 0.0,
+        "foreign_courts_all_pct": 21.66,
+        "foreign_courts_single_pct": 21.66,
+        "foreign_courts_non_us_all_pct": 19.2,
+        "foreign_courts_non_us_single_pct": 19.2,
+        "mentions_india_law_all_pct": 5.43,
+        "mentions_india_law_single_pct": 5.43,
+        "west_theorists_single_pct": 4.22,
+        "ind_scholars_single_pct": 1.8,
+        "west_to_ind_theorist_hit_ratio": 2.47,
+        "label": "UK & Comparative Blogs",
+        "region": "UK_Comparative",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "high_signal_blog",
+        "docs_all": 17645,
+        "docs_single": 17645,
+        "stat_core_ge3_single_n": 8,
+        "stat_core_ge3_single_pct": 0.05,
+        "stat_core_ge2_single_pct": 0.11,
+        "emp_broad_ge2_single_pct": 0.41,
+        "emp_broad_ge10_single_pct": 0.0,
+        "foreign_courts_all_pct": 3.88,
+        "foreign_courts_single_pct": 3.88,
+        "foreign_courts_non_us_all_pct": 2.32,
+        "foreign_courts_non_us_single_pct": 2.32,
+        "mentions_india_law_all_pct": 27.57,
+        "mentions_india_law_single_pct": 27.57,
+        "west_theorists_single_pct": 0.99,
+        "ind_scholars_single_pct": 4.41,
+        "west_to_ind_theorist_hit_ratio": 0.21,
+        "label": "India High-Signal Legal Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_think_tank",
+        "docs_all": 9110,
+        "docs_single": 9110,
+        "stat_core_ge3_single_n": 6,
+        "stat_core_ge3_single_pct": 0.07,
+        "stat_core_ge2_single_pct": 0.11,
+        "emp_broad_ge2_single_pct": 0.32,
+        "emp_broad_ge10_single_pct": 0.01,
+        "foreign_courts_all_pct": 1.26,
+        "foreign_courts_single_pct": 1.26,
+        "foreign_courts_non_us_all_pct": 0.46,
+        "foreign_courts_non_us_single_pct": 0.46,
+        "mentions_india_law_all_pct": 16.82,
+        "mentions_india_law_single_pct": 16.82,
+        "west_theorists_single_pct": 0.18,
+        "ind_scholars_single_pct": 2.16,
+        "west_to_ind_theorist_hit_ratio": 0.08,
+        "label": "India Legal Think Tanks",
+        "region": "India",
+        "venue_type": "think_tank"
+      },
+      {
+        "corpus_group": "india_firm_blog",
+        "docs_all": 10702,
+        "docs_single": 10702,
+        "stat_core_ge3_single_n": 2,
+        "stat_core_ge3_single_pct": 0.02,
+        "stat_core_ge2_single_pct": 0.04,
+        "emp_broad_ge2_single_pct": 0.11,
+        "emp_broad_ge10_single_pct": 0.0,
+        "foreign_courts_all_pct": 0.8,
+        "foreign_courts_single_pct": 0.8,
+        "foreign_courts_non_us_all_pct": 0.51,
+        "foreign_courts_non_us_single_pct": 0.51,
+        "mentions_india_law_all_pct": 20.71,
+        "mentions_india_law_single_pct": 20.71,
+        "west_theorists_single_pct": 0.01,
+        "ind_scholars_single_pct": 0.14,
+        "west_to_ind_theorist_hit_ratio": 0.05,
+        "label": "India Law Firm Research Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_nlu_blog",
+        "docs_all": 5912,
+        "docs_single": 5912,
+        "stat_core_ge3_single_n": 1,
+        "stat_core_ge3_single_pct": 0.02,
+        "stat_core_ge2_single_pct": 0.02,
+        "emp_broad_ge2_single_pct": 0.58,
+        "emp_broad_ge10_single_pct": 0.0,
+        "foreign_courts_all_pct": 6.09,
+        "foreign_courts_single_pct": 6.09,
+        "foreign_courts_non_us_all_pct": 2.98,
+        "foreign_courts_non_us_single_pct": 2.98,
+        "mentions_india_law_all_pct": 39.5,
+        "mentions_india_law_single_pct": 39.5,
+        "west_theorists_single_pct": 2.57,
+        "ind_scholars_single_pct": 4.55,
+        "west_to_ind_theorist_hit_ratio": 0.64,
+        "label": "India NLU Student Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_flagship",
+        "docs_all": 1513,
+        "docs_single": 1390,
+        "stat_core_ge3_single_n": 28,
+        "stat_core_ge3_single_pct": 2.01,
+        "stat_core_ge2_single_pct": 2.37,
+        "emp_broad_ge2_single_pct": 10.22,
+        "emp_broad_ge10_single_pct": 1.08,
+        "foreign_courts_all_pct": 22.6,
+        "foreign_courts_single_pct": 19.35,
+        "foreign_courts_non_us_all_pct": 12.29,
+        "foreign_courts_non_us_single_pct": 9.64,
+        "mentions_india_law_all_pct": 66.03,
+        "mentions_india_law_single_pct": 63.74,
+        "west_theorists_single_pct": 14.82,
+        "ind_scholars_single_pct": 20.0,
+        "west_to_ind_theorist_hit_ratio": 0.6,
+        "label": "India Flagship NLU & Pure-Law Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_bioethics",
+        "docs_all": 2748,
+        "docs_single": 2748,
+        "stat_core_ge3_single_n": 37,
+        "stat_core_ge3_single_pct": 1.35,
+        "stat_core_ge2_single_pct": 1.97,
+        "emp_broad_ge2_single_pct": 2.91,
+        "emp_broad_ge10_single_pct": 0.18,
+        "foreign_courts_all_pct": 1.16,
+        "foreign_courts_single_pct": 1.16,
+        "foreign_courts_non_us_all_pct": 0.55,
+        "foreign_courts_non_us_single_pct": 0.55,
+        "mentions_india_law_all_pct": 8.37,
+        "mentions_india_law_single_pct": 8.37,
+        "west_theorists_single_pct": 0.91,
+        "ind_scholars_single_pct": 0.44,
+        "west_to_ind_theorist_hit_ratio": 2.54,
+        "label": "India Bioethics (IJME)",
+        "region": "India",
+        "venue_type": "bioethics"
+      },
+      {
+        "corpus_group": "india_private_blog",
+        "docs_all": 1860,
+        "docs_single": 1860,
+        "stat_core_ge3_single_n": 0,
+        "stat_core_ge3_single_pct": 0.0,
+        "stat_core_ge2_single_pct": 0.0,
+        "emp_broad_ge2_single_pct": 0.05,
+        "emp_broad_ge10_single_pct": 0.0,
+        "foreign_courts_all_pct": 3.87,
+        "foreign_courts_single_pct": 3.87,
+        "foreign_courts_non_us_all_pct": 2.31,
+        "foreign_courts_non_us_single_pct": 2.31,
+        "mentions_india_law_all_pct": 22.74,
+        "mentions_india_law_single_pct": 22.74,
+        "west_theorists_single_pct": 0.81,
+        "ind_scholars_single_pct": 1.56,
+        "west_to_ind_theorist_hit_ratio": 0.56,
+        "label": "India Private University Blogs",
+        "region": "India",
+        "venue_type": "blog"
+      },
+      {
+        "corpus_group": "india_private_journal",
+        "docs_all": 750,
+        "docs_single": 722,
+        "stat_core_ge3_single_n": 0,
+        "stat_core_ge3_single_pct": 0.0,
+        "stat_core_ge2_single_pct": 0.0,
+        "emp_broad_ge2_single_pct": 2.63,
+        "emp_broad_ge10_single_pct": 0.14,
+        "foreign_courts_all_pct": 13.6,
+        "foreign_courts_single_pct": 11.08,
+        "foreign_courts_non_us_all_pct": 7.87,
+        "foreign_courts_non_us_single_pct": 6.09,
+        "mentions_india_law_all_pct": 64.67,
+        "mentions_india_law_single_pct": 63.3,
+        "west_theorists_single_pct": 5.12,
+        "ind_scholars_single_pct": 12.6,
+        "west_to_ind_theorist_hit_ratio": 0.35,
+        "label": "India Private & Non-NLU Law Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_explainer_portal",
+        "docs_all": 36038,
+        "docs_single": 36038,
+        "stat_core_ge3_single_n": 6,
+        "stat_core_ge3_single_pct": 0.02,
+        "stat_core_ge2_single_pct": 0.03,
+        "emp_broad_ge2_single_pct": 0.09,
+        "emp_broad_ge10_single_pct": 0.01,
+        "foreign_courts_all_pct": 2.26,
+        "foreign_courts_single_pct": 2.26,
+        "foreign_courts_non_us_all_pct": 1.36,
+        "foreign_courts_non_us_single_pct": 1.36,
+        "mentions_india_law_all_pct": 30.36,
+        "mentions_india_law_single_pct": 30.36,
+        "west_theorists_single_pct": 0.46,
+        "ind_scholars_single_pct": 0.74,
+        "west_to_ind_theorist_hit_ratio": 0.87,
+        "label": "India Legal Explainer Portals",
+        "region": "India",
+        "venue_type": "portal"
+      },
+      {
+        "corpus_group": "india_fast_track",
+        "docs_all": 17914,
+        "docs_single": 17914,
+        "stat_core_ge3_single_n": 79,
+        "stat_core_ge3_single_pct": 0.44,
+        "stat_core_ge2_single_pct": 0.65,
+        "emp_broad_ge2_single_pct": 3.86,
+        "emp_broad_ge10_single_pct": 0.24,
+        "foreign_courts_all_pct": 10.18,
+        "foreign_courts_single_pct": 10.18,
+        "foreign_courts_non_us_all_pct": 6.17,
+        "foreign_courts_non_us_single_pct": 6.17,
+        "mentions_india_law_all_pct": 64.56,
+        "mentions_india_law_single_pct": 64.56,
+        "west_theorists_single_pct": 3.25,
+        "ind_scholars_single_pct": 7.47,
+        "west_to_ind_theorist_hit_ratio": 0.36,
+        "label": "India Fast-Track OA Journals",
+        "region": "India",
+        "venue_type": "journal"
+      },
+      {
+        "corpus_group": "india_openalex_oa",
+        "docs_all": 2339,
+        "docs_single": 2339,
+        "stat_core_ge3_single_n": 84,
+        "stat_core_ge3_single_pct": 3.59,
+        "stat_core_ge2_single_pct": 4.62,
+        "emp_broad_ge2_single_pct": 10.35,
+        "emp_broad_ge10_single_pct": 1.62,
+        "foreign_courts_all_pct": 10.39,
+        "foreign_courts_single_pct": 10.39,
+        "foreign_courts_non_us_all_pct": 7.01,
+        "foreign_courts_non_us_single_pct": 7.01,
+        "mentions_india_law_all_pct": 54.13,
+        "mentions_india_law_single_pct": 54.13,
+        "west_theorists_single_pct": 3.98,
+        "ind_scholars_single_pct": 5.34,
+        "west_to_ind_theorist_hit_ratio": 0.62,
+        "label": "India OpenAlex OA Law Papers",
+        "region": "India",
+        "venue_type": "journal"
+      }
+    ],
+    "india_flagship_category_summary": {
+      "generalist_nlu_flagship_reviews": {
+        "repos": [
+          "nluassam_journals_pdf",
+          "nlud_cllra_pdf",
+          "nlud_jnlud_pdf",
+          "nujs_lr",
+          "rmlnlu_lr_pdf"
+        ],
+        "docs_single": 579,
+        "stat_core_ge3_n": 1,
+        "stat_core_ge3_pct": 0.17,
+        "stat_core_ge2_pct": 0.17,
+        "emp_broad_ge2_pct": 5.18
+      },
+      "gnlu_gjle_pdf": {
+        "category": "specialist",
+        "docs_single": 214,
+        "stat_core_ge3_n": 19,
+        "stat_core_ge3_pct": 8.88,
+        "stat_core_ge2_pct": 9.35,
+        "emp_broad_ge2_pct": 32.24
+      },
+      "jipr_niscpr": {
+        "category": "specialist",
+        "docs_single": 355,
+        "stat_core_ge3_n": 5,
+        "stat_core_ge3_pct": 1.41,
+        "stat_core_ge2_pct": 2.25,
+        "emp_broad_ge2_pct": 7.89
+      },
+      "nujs_jils_pdf": {
+        "category": "specialist",
+        "docs_single": 242,
+        "stat_core_ge3_n": 3,
+        "stat_core_ge3_pct": 1.24,
+        "stat_core_ge2_pct": 1.65,
+        "emp_broad_ge2_pct": 6.2
+      }
+    },
+    "india_flagship_repo_breakout": {
+      "gnlu_gjle_pdf": {
+        "category": "specialist",
+        "docs_single": 214,
+        "stat_core_ge3_n": 19,
+        "stat_core_ge3_pct": 8.88,
+        "stat_core_ge2_pct": 9.35,
+        "emp_broad_ge2_pct": 32.24
+      },
+      "jipr_niscpr": {
+        "category": "specialist",
+        "docs_single": 355,
+        "stat_core_ge3_n": 5,
+        "stat_core_ge3_pct": 1.41,
+        "stat_core_ge2_pct": 2.25,
+        "emp_broad_ge2_pct": 7.89
+      },
+      "nluassam_journals_pdf": {
+        "category": "generalist_nlu_law_review",
+        "docs_single": 33,
+        "stat_core_ge3_n": 0,
+        "stat_core_ge3_pct": 0.0,
+        "stat_core_ge2_pct": 0.0,
+        "emp_broad_ge2_pct": 6.06
+      },
+      "nlud_cllra_pdf": {
+        "category": "generalist_nlu_law_review",
+        "docs_single": 25,
+        "stat_core_ge3_n": 0,
+        "stat_core_ge3_pct": 0.0,
+        "stat_core_ge2_pct": 0.0,
+        "emp_broad_ge2_pct": 24.0
+      },
+      "nlud_jnlud_pdf": {
+        "category": "generalist_nlu_law_review",
+        "docs_single": 20,
+        "stat_core_ge3_n": 0,
+        "stat_core_ge3_pct": 0.0,
+        "stat_core_ge2_pct": 0.0,
+        "emp_broad_ge2_pct": 0.0
+      },
+      "nujs_jils_pdf": {
+        "category": "specialist",
+        "docs_single": 242,
+        "stat_core_ge3_n": 3,
+        "stat_core_ge3_pct": 1.24,
+        "stat_core_ge2_pct": 1.65,
+        "emp_broad_ge2_pct": 6.2
+      },
+      "nujs_lr": {
+        "category": "generalist_nlu_law_review",
+        "docs_single": 435,
+        "stat_core_ge3_n": 0,
+        "stat_core_ge3_pct": 0.0,
+        "stat_core_ge2_pct": 0.0,
+        "emp_broad_ge2_pct": 4.14
+      },
+      "rmlnlu_lr_pdf": {
+        "category": "generalist_nlu_law_review",
+        "docs_single": 66,
+        "stat_core_ge3_n": 1,
+        "stat_core_ge3_pct": 1.52,
+        "stat_core_ge2_pct": 1.52,
+        "emp_broad_ge2_pct": 6.06
+      }
+    }
+  },
+  "footnotes_citation_colonialism": {
+    "metadata": {
+      "generated_at_utc": "2026-12-24T11:27:05Z",
+      "seed": 42,
+      "total_articles_sampled": 950,
+      "total_footnotes_extracted": 91152,
+      "extraction_method": "PyMuPDF layout-aware visual-line span font-size clustering (<=0.88x document body size, below last body line + Roman/Arabic endnotes)",
+      "parquet_path": "/Users/kushagratiwari/Development/gautam-bhatia/scholarship_audit/results/footnotes_sample.parquet",
+      "runtime_seconds": 406.01
+    },
+    "tier_summary": {
+      "us_control": {
+        "n_articles_sampled": 300,
+        "n_articles_with_footnotes": 286,
+        "pct_articles_with_footnotes": 95.33,
+        "total_footnotes": 64955,
+        "mean_footnotes_per_article": 216.52,
+        "median_footnotes_per_article": 194.5,
+        "p25_footnotes": 133.0,
+        "p75_footnotes": 288.25,
+        "p90_footnotes": 375.6,
+        "mean_footnotes_nonzero_articles": 227.12,
+        "median_footnotes_nonzero_articles": 202.5,
+        "mean_footnotes_per_1k_words": 9.76,
+        "median_footnotes_per_1k_words": 10.13,
+        "mean_footnote_words": 41.89,
+        "median_footnote_words": 22.0,
+        "citation_counts": {
+          "indian_judicial": 6,
+          "foreign_judicial": 8368,
+          "western_theorist": 783,
+          "indian_scholar": 11,
+          "url_blog_news": 7783,
+          "india_legal_blog_news": 0
+        },
+        "classified_footnotes": 16547,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 0.009,
+          "foreign_judicial": 12.883,
+          "western_theorist": 1.205,
+          "indian_scholar": 0.017,
+          "url_blog_news": 11.982,
+          "india_legal_blog_news": 0.0
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 0.036,
+          "foreign_judicial": 50.571,
+          "western_theorist": 4.732,
+          "indian_scholar": 0.066,
+          "url_blog_news": 47.036,
+          "india_legal_blog_news": 0.0
+        },
+        "western_to_indian_scholar_ratio": 71.182,
+        "foreign_to_indian_judicial_ratio": 1394.667,
+        "article_prevalence_pct": {
+          "indian_judicial": 1.67,
+          "foreign_judicial": 85.0,
+          "western_theorist": 58.33,
+          "indian_scholar": 2.67,
+          "url_blog_news": 83.67,
+          "india_legal_blog_news": 0.0
+        }
+      },
+      "india_flagship": {
+        "n_articles_sampled": 350,
+        "n_articles_with_footnotes": 297,
+        "pct_articles_with_footnotes": 84.86,
+        "total_footnotes": 20469,
+        "mean_footnotes_per_article": 58.48,
+        "median_footnotes_per_article": 46.0,
+        "p25_footnotes": 4.0,
+        "p75_footnotes": 86.0,
+        "p90_footnotes": 128.0,
+        "mean_footnotes_nonzero_articles": 68.92,
+        "median_footnotes_nonzero_articles": 58.0,
+        "mean_footnotes_per_1k_words": 6.76,
+        "median_footnotes_per_1k_words": 7.37,
+        "mean_footnote_words": 21.81,
+        "median_footnote_words": 14.0,
+        "citation_counts": {
+          "indian_judicial": 2262,
+          "foreign_judicial": 507,
+          "western_theorist": 207,
+          "indian_scholar": 245,
+          "url_blog_news": 3681,
+          "india_legal_blog_news": 112
+        },
+        "classified_footnotes": 6559,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 11.051,
+          "foreign_judicial": 2.477,
+          "western_theorist": 1.011,
+          "indian_scholar": 1.197,
+          "url_blog_news": 17.983,
+          "india_legal_blog_news": 0.547
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 34.487,
+          "foreign_judicial": 7.73,
+          "western_theorist": 3.156,
+          "indian_scholar": 3.735,
+          "url_blog_news": 56.121,
+          "india_legal_blog_news": 1.708
+        },
+        "western_to_indian_scholar_ratio": 0.845,
+        "foreign_to_indian_judicial_ratio": 0.224,
+        "article_prevalence_pct": {
+          "indian_judicial": 53.71,
+          "foreign_judicial": 32.29,
+          "western_theorist": 22.29,
+          "indian_scholar": 22.57,
+          "url_blog_news": 74.57,
+          "india_legal_blog_news": 14.57
+        }
+      },
+      "india_fast_track": {
+        "n_articles_sampled": 300,
+        "n_articles_with_footnotes": 236,
+        "pct_articles_with_footnotes": 78.67,
+        "total_footnotes": 5728,
+        "mean_footnotes_per_article": 19.09,
+        "median_footnotes_per_article": 13.0,
+        "p25_footnotes": 2.0,
+        "p75_footnotes": 27.5,
+        "p90_footnotes": 47.0,
+        "mean_footnotes_nonzero_articles": 24.27,
+        "median_footnotes_nonzero_articles": 18.0,
+        "mean_footnotes_per_1k_words": 3.94,
+        "median_footnotes_per_1k_words": 3.69,
+        "mean_footnote_words": 16.3,
+        "median_footnote_words": 12.0,
+        "citation_counts": {
+          "indian_judicial": 620,
+          "foreign_judicial": 73,
+          "western_theorist": 15,
+          "indian_scholar": 33,
+          "url_blog_news": 1366,
+          "india_legal_blog_news": 71
+        },
+        "classified_footnotes": 2063,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 10.824,
+          "foreign_judicial": 1.274,
+          "western_theorist": 0.262,
+          "indian_scholar": 0.576,
+          "url_blog_news": 23.848,
+          "india_legal_blog_news": 1.24
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 30.053,
+          "foreign_judicial": 3.539,
+          "western_theorist": 0.727,
+          "indian_scholar": 1.6,
+          "url_blog_news": 66.214,
+          "india_legal_blog_news": 3.442
+        },
+        "western_to_indian_scholar_ratio": 0.455,
+        "foreign_to_indian_judicial_ratio": 0.118,
+        "article_prevalence_pct": {
+          "indian_judicial": 41.0,
+          "foreign_judicial": 12.33,
+          "western_theorist": 3.33,
+          "indian_scholar": 8.0,
+          "url_blog_news": 60.67,
+          "india_legal_blog_news": 12.67
+        }
+      }
+    },
+    "repo_summary": {
+      "burnishedlaw": {
+        "n_articles_sampled": 75,
+        "n_articles_with_footnotes": 51,
+        "pct_articles_with_footnotes": 68.0,
+        "total_footnotes": 1024,
+        "mean_footnotes_per_article": 13.65,
+        "median_footnotes_per_article": 10.0,
+        "p25_footnotes": 0.0,
+        "p75_footnotes": 20.0,
+        "p90_footnotes": 32.2,
+        "mean_footnotes_nonzero_articles": 20.08,
+        "median_footnotes_nonzero_articles": 16.0,
+        "mean_footnotes_per_1k_words": 3.39,
+        "median_footnotes_per_1k_words": 3.14,
+        "mean_footnote_words": 15.45,
+        "median_footnote_words": 11.0,
+        "citation_counts": {
+          "indian_judicial": 136,
+          "foreign_judicial": 11,
+          "western_theorist": 0,
+          "indian_scholar": 6,
+          "url_blog_news": 247,
+          "india_legal_blog_news": 9
+        },
+        "classified_footnotes": 395,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 13.281,
+          "foreign_judicial": 1.074,
+          "western_theorist": 0.0,
+          "indian_scholar": 0.586,
+          "url_blog_news": 24.121,
+          "india_legal_blog_news": 0.879
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 34.43,
+          "foreign_judicial": 2.785,
+          "western_theorist": 0.0,
+          "indian_scholar": 1.519,
+          "url_blog_news": 62.532,
+          "india_legal_blog_news": 2.278
+        },
+        "western_to_indian_scholar_ratio": 0.0,
+        "foreign_to_indian_judicial_ratio": 0.081
+      },
+      "gnlu_gjle_pdf": {
+        "n_articles_sampled": 95,
+        "n_articles_with_footnotes": 78,
+        "pct_articles_with_footnotes": 82.11,
+        "total_footnotes": 2424,
+        "mean_footnotes_per_article": 25.52,
+        "median_footnotes_per_article": 17.0,
+        "p25_footnotes": 1.0,
+        "p75_footnotes": 39.0,
+        "p90_footnotes": 73.0,
+        "mean_footnotes_nonzero_articles": 31.08,
+        "median_footnotes_nonzero_articles": 25.0,
+        "mean_footnotes_per_1k_words": 3.27,
+        "median_footnotes_per_1k_words": 2.51,
+        "mean_footnote_words": 23.56,
+        "median_footnote_words": 17.0,
+        "citation_counts": {
+          "indian_judicial": 167,
+          "foreign_judicial": 21,
+          "western_theorist": 44,
+          "indian_scholar": 19,
+          "url_blog_news": 549,
+          "india_legal_blog_news": 9
+        },
+        "classified_footnotes": 780,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 6.889,
+          "foreign_judicial": 0.866,
+          "western_theorist": 1.815,
+          "indian_scholar": 0.784,
+          "url_blog_news": 22.649,
+          "india_legal_blog_news": 0.371
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 21.41,
+          "foreign_judicial": 2.692,
+          "western_theorist": 5.641,
+          "indian_scholar": 2.436,
+          "url_blog_news": 70.385,
+          "india_legal_blog_news": 1.154
+        },
+        "western_to_indian_scholar_ratio": 2.316,
+        "foreign_to_indian_judicial_ratio": 0.126
+      },
+      "ijirl": {
+        "n_articles_sampled": 75,
+        "n_articles_with_footnotes": 68,
+        "pct_articles_with_footnotes": 90.67,
+        "total_footnotes": 1948,
+        "mean_footnotes_per_article": 25.97,
+        "median_footnotes_per_article": 20.0,
+        "p25_footnotes": 10.0,
+        "p75_footnotes": 42.0,
+        "p90_footnotes": 57.4,
+        "mean_footnotes_nonzero_articles": 28.65,
+        "median_footnotes_nonzero_articles": 22.0,
+        "mean_footnotes_per_1k_words": 5.04,
+        "median_footnotes_per_1k_words": 4.87,
+        "mean_footnote_words": 14.96,
+        "median_footnote_words": 13.0,
+        "citation_counts": {
+          "indian_judicial": 306,
+          "foreign_judicial": 29,
+          "western_theorist": 10,
+          "indian_scholar": 11,
+          "url_blog_news": 441,
+          "india_legal_blog_news": 30
+        },
+        "classified_footnotes": 778,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 15.708,
+          "foreign_judicial": 1.489,
+          "western_theorist": 0.513,
+          "indian_scholar": 0.565,
+          "url_blog_news": 22.639,
+          "india_legal_blog_news": 1.54
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 39.332,
+          "foreign_judicial": 3.728,
+          "western_theorist": 1.285,
+          "indian_scholar": 1.414,
+          "url_blog_news": 56.684,
+          "india_legal_blog_news": 3.856
+        },
+        "western_to_indian_scholar_ratio": 0.909,
+        "foreign_to_indian_judicial_ratio": 0.095
+      },
+      "ijlsi": {
+        "n_articles_sampled": 75,
+        "n_articles_with_footnotes": 66,
+        "pct_articles_with_footnotes": 88.0,
+        "total_footnotes": 1351,
+        "mean_footnotes_per_article": 18.01,
+        "median_footnotes_per_article": 13.0,
+        "p25_footnotes": 4.5,
+        "p75_footnotes": 28.0,
+        "p90_footnotes": 38.4,
+        "mean_footnotes_nonzero_articles": 20.47,
+        "median_footnotes_nonzero_articles": 14.0,
+        "mean_footnotes_per_1k_words": 3.79,
+        "median_footnotes_per_1k_words": 3.41,
+        "mean_footnote_words": 15.93,
+        "median_footnote_words": 13.0,
+        "citation_counts": {
+          "indian_judicial": 115,
+          "foreign_judicial": 28,
+          "western_theorist": 2,
+          "indian_scholar": 7,
+          "url_blog_news": 413,
+          "india_legal_blog_news": 26
+        },
+        "classified_footnotes": 549,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 8.512,
+          "foreign_judicial": 2.073,
+          "western_theorist": 0.148,
+          "indian_scholar": 0.518,
+          "url_blog_news": 30.57,
+          "india_legal_blog_news": 1.925
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 20.947,
+          "foreign_judicial": 5.1,
+          "western_theorist": 0.364,
+          "indian_scholar": 1.275,
+          "url_blog_news": 75.228,
+          "india_legal_blog_news": 4.736
+        },
+        "western_to_indian_scholar_ratio": 0.286,
+        "foreign_to_indian_judicial_ratio": 0.243
+      },
+      "lawbrigade": {
+        "n_articles_sampled": 75,
+        "n_articles_with_footnotes": 51,
+        "pct_articles_with_footnotes": 68.0,
+        "total_footnotes": 1405,
+        "mean_footnotes_per_article": 18.73,
+        "median_footnotes_per_article": 10.0,
+        "p25_footnotes": 0.0,
+        "p75_footnotes": 26.5,
+        "p90_footnotes": 49.4,
+        "mean_footnotes_nonzero_articles": 27.55,
+        "median_footnotes_nonzero_articles": 19.0,
+        "mean_footnotes_per_1k_words": 3.53,
+        "median_footnotes_per_1k_words": 2.84,
+        "mean_footnote_words": 19.13,
+        "median_footnote_words": 13.0,
+        "citation_counts": {
+          "indian_judicial": 63,
+          "foreign_judicial": 5,
+          "western_theorist": 3,
+          "indian_scholar": 9,
+          "url_blog_news": 265,
+          "india_legal_blog_news": 6
+        },
+        "classified_footnotes": 341,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 4.484,
+          "foreign_judicial": 0.356,
+          "western_theorist": 0.214,
+          "indian_scholar": 0.641,
+          "url_blog_news": 18.861,
+          "india_legal_blog_news": 0.427
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 18.475,
+          "foreign_judicial": 1.466,
+          "western_theorist": 0.88,
+          "indian_scholar": 2.639,
+          "url_blog_news": 77.713,
+          "india_legal_blog_news": 1.76
+        },
+        "western_to_indian_scholar_ratio": 0.333,
+        "foreign_to_indian_judicial_ratio": 0.079
+      },
+      "nujs_jils_pdf": {
+        "n_articles_sampled": 95,
+        "n_articles_with_footnotes": 80,
+        "pct_articles_with_footnotes": 84.21,
+        "total_footnotes": 5163,
+        "mean_footnotes_per_article": 54.35,
+        "median_footnotes_per_article": 56.0,
+        "p25_footnotes": 19.0,
+        "p75_footnotes": 76.5,
+        "p90_footnotes": 105.6,
+        "mean_footnotes_nonzero_articles": 64.54,
+        "median_footnotes_nonzero_articles": 61.0,
+        "mean_footnotes_per_1k_words": 7.17,
+        "median_footnotes_per_1k_words": 7.62,
+        "mean_footnote_words": 22.11,
+        "median_footnote_words": 14.0,
+        "citation_counts": {
+          "indian_judicial": 603,
+          "foreign_judicial": 105,
+          "western_theorist": 90,
+          "indian_scholar": 102,
+          "url_blog_news": 850,
+          "india_legal_blog_news": 29
+        },
+        "classified_footnotes": 1619,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 11.679,
+          "foreign_judicial": 2.034,
+          "western_theorist": 1.743,
+          "indian_scholar": 1.976,
+          "url_blog_news": 16.463,
+          "india_legal_blog_news": 0.562
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 37.245,
+          "foreign_judicial": 6.485,
+          "western_theorist": 5.559,
+          "indian_scholar": 6.3,
+          "url_blog_news": 52.502,
+          "india_legal_blog_news": 1.791
+        },
+        "western_to_indian_scholar_ratio": 0.882,
+        "foreign_to_indian_judicial_ratio": 0.174
+      },
+      "nujs_lr": {
+        "n_articles_sampled": 96,
+        "n_articles_with_footnotes": 88,
+        "pct_articles_with_footnotes": 91.67,
+        "total_footnotes": 10087,
+        "mean_footnotes_per_article": 105.07,
+        "median_footnotes_per_article": 95.0,
+        "p25_footnotes": 52.75,
+        "p75_footnotes": 139.25,
+        "p90_footnotes": 225.0,
+        "mean_footnotes_nonzero_articles": 114.62,
+        "median_footnotes_nonzero_articles": 104.0,
+        "mean_footnotes_per_1k_words": 9.68,
+        "median_footnotes_per_1k_words": 10.37,
+        "mean_footnote_words": 22.31,
+        "median_footnote_words": 13.0,
+        "citation_counts": {
+          "indian_judicial": 1304,
+          "foreign_judicial": 317,
+          "western_theorist": 53,
+          "indian_scholar": 117,
+          "url_blog_news": 1469,
+          "india_legal_blog_news": 49
+        },
+        "classified_footnotes": 3096,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 12.928,
+          "foreign_judicial": 3.143,
+          "western_theorist": 0.525,
+          "indian_scholar": 1.16,
+          "url_blog_news": 14.563,
+          "india_legal_blog_news": 0.486
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 42.119,
+          "foreign_judicial": 10.239,
+          "western_theorist": 1.712,
+          "indian_scholar": 3.779,
+          "url_blog_news": 47.448,
+          "india_legal_blog_news": 1.583
+        },
+        "western_to_indian_scholar_ratio": 0.453,
+        "foreign_to_indian_judicial_ratio": 0.243
+      },
+      "nyu_lr": {
+        "n_articles_sampled": 150,
+        "n_articles_with_footnotes": 148,
+        "pct_articles_with_footnotes": 98.67,
+        "total_footnotes": 32424,
+        "mean_footnotes_per_article": 216.16,
+        "median_footnotes_per_article": 189.0,
+        "p25_footnotes": 152.25,
+        "p75_footnotes": 278.5,
+        "p90_footnotes": 370.0,
+        "mean_footnotes_nonzero_articles": 219.08,
+        "median_footnotes_nonzero_articles": 189.5,
+        "mean_footnotes_per_1k_words": 10.28,
+        "median_footnotes_per_1k_words": 10.29,
+        "mean_footnote_words": 45.68,
+        "median_footnote_words": 25.0,
+        "citation_counts": {
+          "indian_judicial": 3,
+          "foreign_judicial": 4349,
+          "western_theorist": 423,
+          "indian_scholar": 3,
+          "url_blog_news": 2941,
+          "india_legal_blog_news": 0
+        },
+        "classified_footnotes": 7533,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 0.009,
+          "foreign_judicial": 13.413,
+          "western_theorist": 1.305,
+          "indian_scholar": 0.009,
+          "url_blog_news": 9.07,
+          "india_legal_blog_news": 0.0
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 0.04,
+          "foreign_judicial": 57.733,
+          "western_theorist": 5.615,
+          "indian_scholar": 0.04,
+          "url_blog_news": 39.042,
+          "india_legal_blog_news": 0.0
+        },
+        "western_to_indian_scholar_ratio": 141.0,
+        "foreign_to_indian_judicial_ratio": 1449.667
+      },
+      "rmlnlu_lr_pdf": {
+        "n_articles_sampled": 64,
+        "n_articles_with_footnotes": 51,
+        "pct_articles_with_footnotes": 79.69,
+        "total_footnotes": 2795,
+        "mean_footnotes_per_article": 43.67,
+        "median_footnotes_per_article": 42.5,
+        "p25_footnotes": 1.0,
+        "p75_footnotes": 63.75,
+        "p90_footnotes": 95.4,
+        "mean_footnotes_nonzero_articles": 54.8,
+        "median_footnotes_nonzero_articles": 52.0,
+        "mean_footnotes_per_1k_words": 6.93,
+        "median_footnotes_per_1k_words": 7.95,
+        "mean_footnote_words": 17.94,
+        "median_footnote_words": 14.0,
+        "citation_counts": {
+          "indian_judicial": 188,
+          "foreign_judicial": 64,
+          "western_theorist": 20,
+          "indian_scholar": 7,
+          "url_blog_news": 813,
+          "india_legal_blog_news": 25
+        },
+        "classified_footnotes": 1064,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 6.726,
+          "foreign_judicial": 2.29,
+          "western_theorist": 0.716,
+          "indian_scholar": 0.25,
+          "url_blog_news": 29.088,
+          "india_legal_blog_news": 0.894
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 17.669,
+          "foreign_judicial": 6.015,
+          "western_theorist": 1.88,
+          "indian_scholar": 0.658,
+          "url_blog_news": 76.41,
+          "india_legal_blog_news": 2.35
+        },
+        "western_to_indian_scholar_ratio": 2.857,
+        "foreign_to_indian_judicial_ratio": 0.34
+      },
+      "ucla_lr": {
+        "n_articles_sampled": 150,
+        "n_articles_with_footnotes": 138,
+        "pct_articles_with_footnotes": 92.0,
+        "total_footnotes": 32531,
+        "mean_footnotes_per_article": 216.87,
+        "median_footnotes_per_article": 219.0,
+        "p25_footnotes": 97.25,
+        "p75_footnotes": 313.5,
+        "p90_footnotes": 387.0,
+        "mean_footnotes_nonzero_articles": 235.73,
+        "median_footnotes_nonzero_articles": 231.5,
+        "mean_footnotes_per_1k_words": 9.25,
+        "median_footnotes_per_1k_words": 9.8,
+        "mean_footnote_words": 38.12,
+        "median_footnote_words": 19.0,
+        "citation_counts": {
+          "indian_judicial": 3,
+          "foreign_judicial": 4019,
+          "western_theorist": 360,
+          "indian_scholar": 8,
+          "url_blog_news": 4842,
+          "india_legal_blog_news": 0
+        },
+        "classified_footnotes": 9014,
+        "citation_share_pct_all_footnotes": {
+          "indian_judicial": 0.009,
+          "foreign_judicial": 12.354,
+          "western_theorist": 1.107,
+          "indian_scholar": 0.025,
+          "url_blog_news": 14.884,
+          "india_legal_blog_news": 0.0
+        },
+        "citation_share_pct_classified_footnotes": {
+          "indian_judicial": 0.033,
+          "foreign_judicial": 44.586,
+          "western_theorist": 3.994,
+          "indian_scholar": 0.089,
+          "url_blog_news": 53.716,
+          "india_legal_blog_news": 0.0
+        },
+        "western_to_indian_scholar_ratio": 45.0,
+        "foreign_to_indian_judicial_ratio": 1339.667
+      }
+    },
+    "statistical_tests": {
+      "us_control_vs_india_flagship": {
+        "footnotes_per_article_mwu_u": 91813.0,
+        "footnotes_per_article_p": 5.021e-61,
+        "footnotes_per_article_cohens_d": 1.517,
+        "footnotes_per_1k_words_mwu_u": 71370.0,
+        "footnotes_per_1k_words_p": 2.564e-15
+      },
+      "india_flagship_vs_india_fast_track": {
+        "footnotes_per_article_mwu_u": 74706.5,
+        "footnotes_per_article_p": 1.037e-20,
+        "footnotes_per_article_cohens_d": 0.898,
+        "footnotes_per_1k_words_mwu_u": 70025.5,
+        "footnotes_per_1k_words_p": 1.78e-13
+      },
+      "us_control_vs_india_fast_track": {
+        "footnotes_per_article_mwu_u": 84509.5,
+        "footnotes_per_article_p": 1.828e-77,
+        "footnotes_per_article_cohens_d": 2.041,
+        "footnotes_per_1k_words_mwu_u": 78889.0,
+        "footnotes_per_1k_words_p": 1.777e-57
+      }
+    },
+    "pagerank_authority_graphs": {
+      "us_control": {
+        "n_unique_authorities": 80,
+        "n_articles_with_authorities": 207,
+        "cocitation_nodes": 80,
+        "cocitation_edges": 1416,
+        "cocitation_density": 0.4481,
+        "top_20_bipartite_pagerank": [
+          {
+            "authority": "Richard Posner",
+            "type": "western_theorist",
+            "pagerank": 0.030887,
+            "article_count": 52,
+            "footnote_count": 85
+          },
+          {
+            "authority": "Cass Sunstein",
+            "type": "western_theorist",
+            "pagerank": 0.028505,
+            "article_count": 46,
+            "footnote_count": 91
+          },
+          {
+            "authority": "Antonin Scalia",
+            "type": "western_theorist",
+            "pagerank": 0.02027,
+            "article_count": 35,
+            "footnote_count": 68
+          },
+          {
+            "authority": "Dred Scott v. Sandford",
+            "type": "foreign_case",
+            "pagerank": 0.016662,
+            "article_count": 15,
+            "footnote_count": 63
+          },
+          {
+            "authority": "Richard Epstein",
+            "type": "western_theorist",
+            "pagerank": 0.01568,
+            "article_count": 31,
+            "footnote_count": 38
+          },
+          {
+            "authority": "Lawrence v. Texas",
+            "type": "foreign_case",
+            "pagerank": 0.014763,
+            "article_count": 21,
+            "footnote_count": 51
+          },
+          {
+            "authority": "Brown v. Board of Education",
+            "type": "foreign_case",
+            "pagerank": 0.014366,
+            "article_count": 20,
+            "footnote_count": 46
+          },
+          {
+            "authority": "Kimberlé Crenshaw",
+            "type": "western_theorist",
+            "pagerank": 0.013774,
+            "article_count": 23,
+            "footnote_count": 32
+          },
+          {
+            "authority": "Akhil Amar",
+            "type": "western_theorist",
+            "pagerank": 0.012018,
+            "article_count": 21,
+            "footnote_count": 34
+          },
+          {
+            "authority": "Laurence Tribe",
+            "type": "western_theorist",
+            "pagerank": 0.010842,
+            "article_count": 24,
+            "footnote_count": 35
+          },
+          {
+            "authority": "Roe v. Wade",
+            "type": "foreign_case",
+            "pagerank": 0.01014,
+            "article_count": 20,
+            "footnote_count": 37
+          },
+          {
+            "authority": "Ronald Dworkin",
+            "type": "western_theorist",
+            "pagerank": 0.009448,
+            "article_count": 16,
+            "footnote_count": 32
+          },
+          {
+            "authority": "Loper Bright Enterprises v. Raimondo",
+            "type": "foreign_case",
+            "pagerank": 0.009003,
+            "article_count": 6,
+            "footnote_count": 41
+          },
+          {
+            "authority": "Mark Tushnet",
+            "type": "western_theorist",
+            "pagerank": 0.008634,
+            "article_count": 15,
+            "footnote_count": 31
+          },
+          {
+            "authority": "Lawrence Lessig",
+            "type": "western_theorist",
+            "pagerank": 0.008566,
+            "article_count": 15,
+            "footnote_count": 21
+          },
+          {
+            "authority": "William Blackstone",
+            "type": "western_theorist",
+            "pagerank": 0.008195,
+            "article_count": 17,
+            "footnote_count": 20
+          },
+          {
+            "authority": "Erwin Chemerinsky",
+            "type": "western_theorist",
+            "pagerank": 0.008142,
+            "article_count": 18,
+            "footnote_count": 23
+          },
+          {
+            "authority": "Oliver Wendell Holmes",
+            "type": "western_theorist",
+            "pagerank": 0.007931,
+            "article_count": 15,
+            "footnote_count": 23
+          },
+          {
+            "authority": "Korematsu v. United States",
+            "type": "foreign_case",
+            "pagerank": 0.007717,
+            "article_count": 9,
+            "footnote_count": 13
+          },
+          {
+            "authority": "Jack Balkin",
+            "type": "western_theorist",
+            "pagerank": 0.007482,
+            "article_count": 18,
+            "footnote_count": 24
+          }
+        ],
+        "top_20_cocitation_pagerank": [
+          {
+            "authority": "Cass Sunstein",
+            "type": "western_theorist",
+            "pagerank": 0.041087,
+            "degree": 67,
+            "article_count": 46,
+            "footnote_count": 91
+          },
+          {
+            "authority": "Richard Posner",
+            "type": "western_theorist",
+            "pagerank": 0.036668,
+            "degree": 61,
+            "article_count": 52,
+            "footnote_count": 85
+          },
+          {
+            "authority": "Antonin Scalia",
+            "type": "western_theorist",
+            "pagerank": 0.03177,
+            "degree": 56,
+            "article_count": 35,
+            "footnote_count": 68
+          },
+          {
+            "authority": "Roe v. Wade",
+            "type": "foreign_case",
+            "pagerank": 0.03091,
+            "degree": 60,
+            "article_count": 20,
+            "footnote_count": 37
+          },
+          {
+            "authority": "Laurence Tribe",
+            "type": "western_theorist",
+            "pagerank": 0.028447,
+            "degree": 64,
+            "article_count": 24,
+            "footnote_count": 35
+          },
+          {
+            "authority": "Jack Balkin",
+            "type": "western_theorist",
+            "pagerank": 0.025021,
+            "degree": 62,
+            "article_count": 18,
+            "footnote_count": 24
+          },
+          {
+            "authority": "Richard Epstein",
+            "type": "western_theorist",
+            "pagerank": 0.024544,
+            "degree": 53,
+            "article_count": 31,
+            "footnote_count": 38
+          },
+          {
+            "authority": "Mark Tushnet",
+            "type": "western_theorist",
+            "pagerank": 0.023774,
+            "degree": 60,
+            "article_count": 15,
+            "footnote_count": 31
+          },
+          {
+            "authority": "Bruce Ackerman",
+            "type": "western_theorist",
+            "pagerank": 0.023742,
+            "degree": 56,
+            "article_count": 15,
+            "footnote_count": 23
+          },
+          {
+            "authority": "Brown v. Board of Education",
+            "type": "foreign_case",
+            "pagerank": 0.023642,
+            "degree": 61,
+            "article_count": 20,
+            "footnote_count": 46
+          },
+          {
+            "authority": "Ronald Dworkin",
+            "type": "western_theorist",
+            "pagerank": 0.022887,
+            "degree": 56,
+            "article_count": 16,
+            "footnote_count": 32
+          },
+          {
+            "authority": "Alexander Bickel",
+            "type": "western_theorist",
+            "pagerank": 0.022008,
+            "degree": 58,
+            "article_count": 13,
+            "footnote_count": 15
+          },
+          {
+            "authority": "Erwin Chemerinsky",
+            "type": "western_theorist",
+            "pagerank": 0.021765,
+            "degree": 56,
+            "article_count": 18,
+            "footnote_count": 23
+          },
+          {
+            "authority": "Lawrence v. Texas",
+            "type": "foreign_case",
+            "pagerank": 0.021366,
+            "degree": 52,
+            "article_count": 21,
+            "footnote_count": 51
+          },
+          {
+            "authority": "Akhil Amar",
+            "type": "western_theorist",
+            "pagerank": 0.020843,
+            "degree": 60,
+            "article_count": 21,
+            "footnote_count": 34
+          },
+          {
+            "authority": "John Hart Ely",
+            "type": "western_theorist",
+            "pagerank": 0.020454,
+            "degree": 52,
+            "article_count": 11,
+            "footnote_count": 16
+          },
+          {
+            "authority": "Oliver Wendell Holmes",
+            "type": "western_theorist",
+            "pagerank": 0.019129,
+            "degree": 54,
+            "article_count": 15,
+            "footnote_count": 23
+          },
+          {
+            "authority": "Dobbs v. Jackson Women's Health",
+            "type": "foreign_case",
+            "pagerank": 0.017841,
+            "degree": 49,
+            "article_count": 13,
+            "footnote_count": 19
+          },
+          {
+            "authority": "Shelby County v. Holder",
+            "type": "foreign_case",
+            "pagerank": 0.017799,
+            "degree": 50,
+            "article_count": 14,
+            "footnote_count": 16
+          },
+          {
+            "authority": "Plessy v. Ferguson",
+            "type": "foreign_case",
+            "pagerank": 0.017754,
+            "degree": 51,
+            "article_count": 12,
+            "footnote_count": 14
+          }
+        ],
+        "top_15_cocitation_pairs": [
+          {
+            "authority_a": "Antonin Scalia",
+            "type_a": "western_theorist",
+            "authority_b": "Richard Posner",
+            "type_b": "western_theorist",
+            "co_cited_articles": 17
+          },
+          {
+            "authority_a": "Antonin Scalia",
+            "type_a": "western_theorist",
+            "authority_b": "Cass Sunstein",
+            "type_b": "western_theorist",
+            "co_cited_articles": 16
+          },
+          {
+            "authority_a": "Richard Posner",
+            "type_a": "western_theorist",
+            "authority_b": "Richard Epstein",
+            "type_b": "western_theorist",
+            "co_cited_articles": 15
+          },
+          {
+            "authority_a": "Cass Sunstein",
+            "type_a": "western_theorist",
+            "authority_b": "Richard Posner",
+            "type_b": "western_theorist",
+            "co_cited_articles": 12
+          },
+          {
+            "authority_a": "Cass Sunstein",
+            "type_a": "western_theorist",
+            "authority_b": "Laurence Tribe",
+            "type_b": "western_theorist",
+            "co_cited_articles": 11
+          },
+          {
+            "authority_a": "Cass Sunstein",
+            "type_a": "western_theorist",
+            "authority_b": "Richard Epstein",
+            "type_b": "western_theorist",
+            "co_cited_articles": 10
+          },
+          {
+            "authority_a": "Antonin Scalia",
+            "type_a": "western_theorist",
+            "authority_b": "Jack Balkin",
+            "type_b": "western_theorist",
+            "co_cited_articles": 9
+          },
+          {
+            "authority_a": "Cass Sunstein",
+            "type_a": "western_theorist",
+            "authority_b": "Mark Tushnet",
+            "type_b": "western_theorist",
+            "co_cited_articles": 9
+          },
+          {
+            "authority_a": "Cass Sunstein",
+            "type_a": "western_theorist",
+            "authority_b": "Bruce Ackerman",
+            "type_b": "western_theorist",
+            "co_cited_articles": 9
+          },
+          {
+            "authority_a": "Cass Sunstein",
+            "type_a": "western_theorist",
+            "authority_b": "Jack Balkin",
+            "type_b": "western_theorist",
+            "co_cited_articles": 9
+          },
+          {
+            "authority_a": "Laurence Tribe",
+            "type_a": "western_theorist",
+            "authority_b": "Richard Posner",
+            "type_b": "western_theorist",
+            "co_cited_articles": 9
+          },
+          {
+            "authority_a": "Erwin Chemerinsky",
+            "type_a": "western_theorist",
+            "authority_b": "Richard Posner",
+            "type_b": "western_theorist",
+            "co_cited_articles": 8
+          },
+          {
+            "authority_a": "Antonin Scalia",
+            "type_a": "western_theorist",
+            "authority_b": "Richard Epstein",
+            "type_b": "western_theorist",
+            "co_cited_articles": 8
+          },
+          {
+            "authority_a": "Antonin Scalia",
+            "type_a": "western_theorist",
+            "authority_b": "Lawrence v. Texas",
+            "type_b": "foreign_case",
+            "co_cited_articles": 8
+          },
+          {
+            "authority_a": "Antonin Scalia",
+            "type_a": "western_theorist",
+            "authority_b": "Laurence Tribe",
+            "type_b": "western_theorist",
+            "co_cited_articles": 8
+          }
+        ]
+      },
+      "india_flagship": {
+        "n_unique_authorities": 121,
+        "n_articles_with_authorities": 150,
+        "cocitation_nodes": 121,
+        "cocitation_edges": 1067,
+        "cocitation_density": 0.14697,
+        "top_20_bipartite_pagerank": [
+          {
+            "authority": "Suresh Kumar Koushal v. Naz Foundation",
+            "type": "indian_case",
+            "pagerank": 0.024608,
+            "article_count": 18,
+            "footnote_count": 74
+          },
+          {
+            "authority": "Navtej Singh Johar v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.024048,
+            "article_count": 15,
+            "footnote_count": 77
+          },
+          {
+            "authority": "Upendra Baxi",
+            "type": "indian_scholar",
+            "pagerank": 0.021728,
+            "article_count": 17,
+            "footnote_count": 44
+          },
+          {
+            "authority": "K.S. Puttaswamy v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.019642,
+            "article_count": 18,
+            "footnote_count": 49
+          },
+          {
+            "authority": "Richard Posner",
+            "type": "western_theorist",
+            "pagerank": 0.019383,
+            "article_count": 23,
+            "footnote_count": 32
+          },
+          {
+            "authority": "Maneka Gandhi v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.01095,
+            "article_count": 15,
+            "footnote_count": 18
+          },
+          {
+            "authority": "Martha Nussbaum",
+            "type": "western_theorist",
+            "pagerank": 0.00984,
+            "article_count": 12,
+            "footnote_count": 21
+          },
+          {
+            "authority": "M.C. Mehta v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.009426,
+            "article_count": 11,
+            "footnote_count": 16
+          },
+          {
+            "authority": "Gautam Bhatia",
+            "type": "indian_scholar",
+            "pagerank": 0.008948,
+            "article_count": 8,
+            "footnote_count": 26
+          },
+          {
+            "authority": "Kesavananda Bharati v. State of Kerala",
+            "type": "indian_case",
+            "pagerank": 0.008404,
+            "article_count": 11,
+            "footnote_count": 18
+          },
+          {
+            "authority": "Cass Sunstein",
+            "type": "western_theorist",
+            "pagerank": 0.00837,
+            "article_count": 12,
+            "footnote_count": 13
+          },
+          {
+            "authority": "Flavia Agnes",
+            "type": "indian_scholar",
+            "pagerank": 0.007488,
+            "article_count": 6,
+            "footnote_count": 12
+          },
+          {
+            "authority": "Marc Galanter",
+            "type": "indian_scholar",
+            "pagerank": 0.007042,
+            "article_count": 7,
+            "footnote_count": 15
+          },
+          {
+            "authority": "Roe v. Wade",
+            "type": "foreign_case",
+            "pagerank": 0.006955,
+            "article_count": 6,
+            "footnote_count": 11
+          },
+          {
+            "authority": "H.L.A. Hart",
+            "type": "western_theorist",
+            "pagerank": 0.006803,
+            "article_count": 7,
+            "footnote_count": 11
+          },
+          {
+            "authority": "Bachan Singh v. State of Punjab",
+            "type": "indian_case",
+            "pagerank": 0.006645,
+            "article_count": 4,
+            "footnote_count": 12
+          },
+          {
+            "authority": "John Rawls",
+            "type": "western_theorist",
+            "pagerank": 0.006125,
+            "article_count": 4,
+            "footnote_count": 15
+          },
+          {
+            "authority": "Hans Kelsen",
+            "type": "western_theorist",
+            "pagerank": 0.006117,
+            "article_count": 4,
+            "footnote_count": 4
+          },
+          {
+            "authority": "M.P. Singh",
+            "type": "indian_scholar",
+            "pagerank": 0.006081,
+            "article_count": 8,
+            "footnote_count": 8
+          },
+          {
+            "authority": "Fali Nariman",
+            "type": "indian_scholar",
+            "pagerank": 0.005755,
+            "article_count": 5,
+            "footnote_count": 6
+          }
+        ],
+        "top_20_cocitation_pagerank": [
+          {
+            "authority": "Suresh Kumar Koushal v. Naz Foundation",
+            "type": "indian_case",
+            "pagerank": 0.035776,
+            "degree": 63,
+            "article_count": 18,
+            "footnote_count": 74
+          },
+          {
+            "authority": "Navtej Singh Johar v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.032387,
+            "degree": 60,
+            "article_count": 15,
+            "footnote_count": 77
+          },
+          {
+            "authority": "K.S. Puttaswamy v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.02913,
+            "degree": 50,
+            "article_count": 18,
+            "footnote_count": 49
+          },
+          {
+            "authority": "Tarunabh Khaitan",
+            "type": "indian_scholar",
+            "pagerank": 0.025376,
+            "degree": 55,
+            "article_count": 9,
+            "footnote_count": 12
+          },
+          {
+            "authority": "Richard Posner",
+            "type": "western_theorist",
+            "pagerank": 0.025194,
+            "degree": 46,
+            "article_count": 23,
+            "footnote_count": 32
+          },
+          {
+            "authority": "Upendra Baxi",
+            "type": "indian_scholar",
+            "pagerank": 0.023069,
+            "degree": 48,
+            "article_count": 17,
+            "footnote_count": 44
+          },
+          {
+            "authority": "Ronald Dworkin",
+            "type": "western_theorist",
+            "pagerank": 0.022007,
+            "degree": 42,
+            "article_count": 9,
+            "footnote_count": 10
+          },
+          {
+            "authority": "Gautam Bhatia",
+            "type": "indian_scholar",
+            "pagerank": 0.021847,
+            "degree": 49,
+            "article_count": 8,
+            "footnote_count": 26
+          },
+          {
+            "authority": "Martha Nussbaum",
+            "type": "western_theorist",
+            "pagerank": 0.020266,
+            "degree": 41,
+            "article_count": 12,
+            "footnote_count": 21
+          },
+          {
+            "authority": "Kesavananda Bharati v. State of Kerala",
+            "type": "indian_case",
+            "pagerank": 0.020131,
+            "degree": 39,
+            "article_count": 11,
+            "footnote_count": 18
+          },
+          {
+            "authority": "Lawrence v. Texas",
+            "type": "foreign_case",
+            "pagerank": 0.018149,
+            "degree": 39,
+            "article_count": 7,
+            "footnote_count": 8
+          },
+          {
+            "authority": "M.P. Jain",
+            "type": "indian_scholar",
+            "pagerank": 0.017008,
+            "degree": 35,
+            "article_count": 9,
+            "footnote_count": 10
+          },
+          {
+            "authority": "M.C. Mehta v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.016211,
+            "degree": 28,
+            "article_count": 11,
+            "footnote_count": 16
+          },
+          {
+            "authority": "B.R. Ambedkar",
+            "type": "indian_scholar",
+            "pagerank": 0.016129,
+            "degree": 40,
+            "article_count": 9,
+            "footnote_count": 10
+          },
+          {
+            "authority": "S.R. Bommai v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.015658,
+            "degree": 29,
+            "article_count": 8,
+            "footnote_count": 10
+          },
+          {
+            "authority": "Cass Sunstein",
+            "type": "western_theorist",
+            "pagerank": 0.014634,
+            "degree": 24,
+            "article_count": 12,
+            "footnote_count": 13
+          },
+          {
+            "authority": "Sudhir Krishnaswamy",
+            "type": "indian_scholar",
+            "pagerank": 0.01408,
+            "degree": 31,
+            "article_count": 6,
+            "footnote_count": 6
+          },
+          {
+            "authority": "Shayara Bano v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.013365,
+            "degree": 32,
+            "article_count": 6,
+            "footnote_count": 8
+          },
+          {
+            "authority": "M.P. Singh",
+            "type": "indian_scholar",
+            "pagerank": 0.013088,
+            "degree": 33,
+            "article_count": 8,
+            "footnote_count": 8
+          },
+          {
+            "authority": "Marc Galanter",
+            "type": "indian_scholar",
+            "pagerank": 0.012971,
+            "degree": 32,
+            "article_count": 7,
+            "footnote_count": 15
+          }
+        ],
+        "top_15_cocitation_pairs": [
+          {
+            "authority_a": "K.S. Puttaswamy v. Union of India",
+            "type_a": "indian_case",
+            "authority_b": "Navtej Singh Johar v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 8
+          },
+          {
+            "authority_a": "Suresh Kumar Koushal v. Naz Foundation",
+            "type_a": "indian_case",
+            "authority_b": "Navtej Singh Johar v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 8
+          },
+          {
+            "authority_a": "Richard Posner",
+            "type_a": "western_theorist",
+            "authority_b": "K.S. Puttaswamy v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 6
+          },
+          {
+            "authority_a": "K.S. Puttaswamy v. Union of India",
+            "type_a": "indian_case",
+            "authority_b": "Gautam Bhatia",
+            "type_b": "indian_scholar",
+            "co_cited_articles": 6
+          },
+          {
+            "authority_a": "Tarunabh Khaitan",
+            "type_a": "indian_scholar",
+            "authority_b": "Suresh Kumar Koushal v. Naz Foundation",
+            "type_b": "indian_case",
+            "co_cited_articles": 6
+          },
+          {
+            "authority_a": "Cass Sunstein",
+            "type_a": "western_theorist",
+            "authority_b": "Richard Posner",
+            "type_b": "western_theorist",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "Upendra Baxi",
+            "type_a": "indian_scholar",
+            "authority_b": "Marc Galanter",
+            "type_b": "indian_scholar",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "Richard Posner",
+            "type_a": "western_theorist",
+            "authority_b": "Ronald Dworkin",
+            "type_b": "western_theorist",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "Richard Posner",
+            "type_a": "western_theorist",
+            "authority_b": "Martha Nussbaum",
+            "type_b": "western_theorist",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "Kesavananda Bharati v. State of Kerala",
+            "type_a": "indian_case",
+            "authority_b": "M.P. Jain",
+            "type_b": "indian_scholar",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "Kesavananda Bharati v. State of Kerala",
+            "type_a": "indian_case",
+            "authority_b": "S.R. Bommai v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "M.P. Jain",
+            "type_a": "indian_scholar",
+            "authority_b": "S.R. Bommai v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "K.S. Puttaswamy v. Union of India",
+            "type_a": "indian_case",
+            "authority_b": "Suresh Kumar Koushal v. Naz Foundation",
+            "type_b": "indian_case",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "Gautam Bhatia",
+            "type_a": "indian_scholar",
+            "authority_b": "Suresh Kumar Koushal v. Naz Foundation",
+            "type_b": "indian_case",
+            "co_cited_articles": 5
+          },
+          {
+            "authority_a": "Suresh Kumar Koushal v. Naz Foundation",
+            "type_a": "indian_case",
+            "authority_b": "Lawrence v. Texas",
+            "type_b": "foreign_case",
+            "co_cited_articles": 5
+          }
+        ]
+      },
+      "india_fast_track": {
+        "n_unique_authorities": 52,
+        "n_articles_with_authorities": 59,
+        "cocitation_nodes": 52,
+        "cocitation_edges": 98,
+        "cocitation_density": 0.07391,
+        "top_20_bipartite_pagerank": [
+          {
+            "authority": "Maneka Gandhi v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.026889,
+            "article_count": 11,
+            "footnote_count": 13
+          },
+          {
+            "authority": "K.S. Puttaswamy v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.02272,
+            "article_count": 6,
+            "footnote_count": 10
+          },
+          {
+            "authority": "Hussainara Khatoon v. State of Bihar",
+            "type": "indian_case",
+            "pagerank": 0.022549,
+            "article_count": 5,
+            "footnote_count": 14
+          },
+          {
+            "authority": "M.P. Jain",
+            "type": "indian_scholar",
+            "pagerank": 0.020477,
+            "article_count": 5,
+            "footnote_count": 6
+          },
+          {
+            "authority": "M.C. Mehta v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.017274,
+            "article_count": 5,
+            "footnote_count": 6
+          },
+          {
+            "authority": "Cass Sunstein",
+            "type": "western_theorist",
+            "pagerank": 0.016574,
+            "article_count": 3,
+            "footnote_count": 6
+          },
+          {
+            "authority": "A.K. Gopalan v. State of Madras",
+            "type": "indian_case",
+            "pagerank": 0.01607,
+            "article_count": 5,
+            "footnote_count": 8
+          },
+          {
+            "authority": "Shayara Bano v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.016063,
+            "article_count": 3,
+            "footnote_count": 7
+          },
+          {
+            "authority": "Navtej Singh Johar v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.016001,
+            "article_count": 4,
+            "footnote_count": 8
+          },
+          {
+            "authority": "Suresh Kumar Koushal v. Naz Foundation",
+            "type": "indian_case",
+            "pagerank": 0.014146,
+            "article_count": 3,
+            "footnote_count": 7
+          },
+          {
+            "authority": "Gautam Bhatia",
+            "type": "indian_scholar",
+            "pagerank": 0.013426,
+            "article_count": 4,
+            "footnote_count": 4
+          },
+          {
+            "authority": "D.K. Basu v. State of West Bengal",
+            "type": "indian_case",
+            "pagerank": 0.012957,
+            "article_count": 6,
+            "footnote_count": 7
+          },
+          {
+            "authority": "B.R. Ambedkar",
+            "type": "indian_scholar",
+            "pagerank": 0.012816,
+            "article_count": 3,
+            "footnote_count": 4
+          },
+          {
+            "authority": "Shreya Singhal v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.012035,
+            "article_count": 3,
+            "footnote_count": 3
+          },
+          {
+            "authority": "I.C. Golaknath v. State of Punjab",
+            "type": "indian_case",
+            "pagerank": 0.011833,
+            "article_count": 4,
+            "footnote_count": 4
+          },
+          {
+            "authority": "Bachan Singh v. State of Punjab",
+            "type": "indian_case",
+            "pagerank": 0.010444,
+            "article_count": 2,
+            "footnote_count": 3
+          },
+          {
+            "authority": "Joseph Shine v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.009581,
+            "article_count": 3,
+            "footnote_count": 3
+          },
+          {
+            "authority": "Flavia Agnes",
+            "type": "indian_scholar",
+            "pagerank": 0.009009,
+            "article_count": 1,
+            "footnote_count": 1
+          },
+          {
+            "authority": "V.N. Shukla",
+            "type": "indian_scholar",
+            "pagerank": 0.009009,
+            "article_count": 1,
+            "footnote_count": 2
+          },
+          {
+            "authority": "Jeremy Bentham",
+            "type": "western_theorist",
+            "pagerank": 0.009009,
+            "article_count": 1,
+            "footnote_count": 1
+          }
+        ],
+        "top_20_cocitation_pagerank": [
+          {
+            "authority": "Maneka Gandhi v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.083585,
+            "degree": 18,
+            "article_count": 11,
+            "footnote_count": 13
+          },
+          {
+            "authority": "A.K. Gopalan v. State of Madras",
+            "type": "indian_case",
+            "pagerank": 0.053843,
+            "degree": 13,
+            "article_count": 5,
+            "footnote_count": 8
+          },
+          {
+            "authority": "K.S. Puttaswamy v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.051372,
+            "degree": 12,
+            "article_count": 6,
+            "footnote_count": 10
+          },
+          {
+            "authority": "D.K. Basu v. State of West Bengal",
+            "type": "indian_case",
+            "pagerank": 0.04363,
+            "degree": 7,
+            "article_count": 6,
+            "footnote_count": 7
+          },
+          {
+            "authority": "Hussainara Khatoon v. State of Bihar",
+            "type": "indian_case",
+            "pagerank": 0.034057,
+            "degree": 6,
+            "article_count": 5,
+            "footnote_count": 14
+          },
+          {
+            "authority": "Cass Sunstein",
+            "type": "western_theorist",
+            "pagerank": 0.033723,
+            "degree": 3,
+            "article_count": 3,
+            "footnote_count": 6
+          },
+          {
+            "authority": "ADM Jabalpur v. Shivkant Shukla",
+            "type": "indian_case",
+            "pagerank": 0.033448,
+            "degree": 9,
+            "article_count": 3,
+            "footnote_count": 3
+          },
+          {
+            "authority": "Indian Young Lawyers Ass'n v. State of Kerala (Sabarimala)",
+            "type": "indian_case",
+            "pagerank": 0.032691,
+            "degree": 9,
+            "article_count": 2,
+            "footnote_count": 2
+          },
+          {
+            "authority": "Navtej Singh Johar v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.031253,
+            "degree": 5,
+            "article_count": 4,
+            "footnote_count": 8
+          },
+          {
+            "authority": "I.C. Golaknath v. State of Punjab",
+            "type": "indian_case",
+            "pagerank": 0.029097,
+            "degree": 6,
+            "article_count": 4,
+            "footnote_count": 4
+          },
+          {
+            "authority": "Plessy v. Ferguson",
+            "type": "foreign_case",
+            "pagerank": 0.028866,
+            "degree": 8,
+            "article_count": 2,
+            "footnote_count": 2
+          },
+          {
+            "authority": "Marc Galanter",
+            "type": "indian_scholar",
+            "pagerank": 0.027336,
+            "degree": 5,
+            "article_count": 2,
+            "footnote_count": 2
+          },
+          {
+            "authority": "Arnesh Kumar v. State of Bihar",
+            "type": "indian_case",
+            "pagerank": 0.026236,
+            "degree": 5,
+            "article_count": 3,
+            "footnote_count": 3
+          },
+          {
+            "authority": "Joseph Shine v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.02423,
+            "degree": 4,
+            "article_count": 3,
+            "footnote_count": 3
+          },
+          {
+            "authority": "Gautam Bhatia",
+            "type": "indian_scholar",
+            "pagerank": 0.022624,
+            "degree": 5,
+            "article_count": 4,
+            "footnote_count": 4
+          },
+          {
+            "authority": "Bachan Singh v. State of Punjab",
+            "type": "indian_case",
+            "pagerank": 0.022614,
+            "degree": 2,
+            "article_count": 2,
+            "footnote_count": 3
+          },
+          {
+            "authority": "H.L.A. Hart",
+            "type": "western_theorist",
+            "pagerank": 0.022614,
+            "degree": 2,
+            "article_count": 1,
+            "footnote_count": 1
+          },
+          {
+            "authority": "M.C. Mehta v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.021892,
+            "degree": 6,
+            "article_count": 5,
+            "footnote_count": 6
+          },
+          {
+            "authority": "Shayara Bano v. Union of India",
+            "type": "indian_case",
+            "pagerank": 0.020752,
+            "degree": 4,
+            "article_count": 3,
+            "footnote_count": 7
+          },
+          {
+            "authority": "Brown v. Board of Education",
+            "type": "foreign_case",
+            "pagerank": 0.019535,
+            "degree": 6,
+            "article_count": 1,
+            "footnote_count": 1
+          }
+        ],
+        "top_15_cocitation_pairs": [
+          {
+            "authority_a": "D.K. Basu v. State of West Bengal",
+            "type_a": "indian_case",
+            "authority_b": "Hussainara Khatoon v. State of Bihar",
+            "type_b": "indian_case",
+            "co_cited_articles": 4
+          },
+          {
+            "authority_a": "D.K. Basu v. State of West Bengal",
+            "type_a": "indian_case",
+            "authority_b": "Maneka Gandhi v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 4
+          },
+          {
+            "authority_a": "Hussainara Khatoon v. State of Bihar",
+            "type_a": "indian_case",
+            "authority_b": "Maneka Gandhi v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 4
+          },
+          {
+            "authority_a": "A.K. Gopalan v. State of Madras",
+            "type_a": "indian_case",
+            "authority_b": "Maneka Gandhi v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 4
+          },
+          {
+            "authority_a": "D.K. Basu v. State of West Bengal",
+            "type_a": "indian_case",
+            "authority_b": "A.K. Gopalan v. State of Madras",
+            "type_b": "indian_case",
+            "co_cited_articles": 3
+          },
+          {
+            "authority_a": "D.K. Basu v. State of West Bengal",
+            "type_a": "indian_case",
+            "authority_b": "Arnesh Kumar v. State of Bihar",
+            "type_b": "indian_case",
+            "co_cited_articles": 3
+          },
+          {
+            "authority_a": "K.S. Puttaswamy v. Union of India",
+            "type_a": "indian_case",
+            "authority_b": "Navtej Singh Johar v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 2
+          },
+          {
+            "authority_a": "K.S. Puttaswamy v. Union of India",
+            "type_a": "indian_case",
+            "authority_b": "Maneka Gandhi v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 2
+          },
+          {
+            "authority_a": "K.S. Puttaswamy v. Union of India",
+            "type_a": "indian_case",
+            "authority_b": "Gautam Bhatia",
+            "type_b": "indian_scholar",
+            "co_cited_articles": 2
+          },
+          {
+            "authority_a": "Navtej Singh Johar v. Union of India",
+            "type_a": "indian_case",
+            "authority_b": "Suresh Kumar Koushal v. Naz Foundation",
+            "type_b": "indian_case",
+            "co_cited_articles": 2
+          },
+          {
+            "authority_a": "Hussainara Khatoon v. State of Bihar",
+            "type_a": "indian_case",
+            "authority_b": "Arnesh Kumar v. State of Bihar",
+            "type_b": "indian_case",
+            "co_cited_articles": 2
+          },
+          {
+            "authority_a": "A.K. Gopalan v. State of Madras",
+            "type_a": "indian_case",
+            "authority_b": "ADM Jabalpur v. Shivkant Shukla",
+            "type_b": "indian_case",
+            "co_cited_articles": 2
+          },
+          {
+            "authority_a": "A.K. Gopalan v. State of Madras",
+            "type_a": "indian_case",
+            "authority_b": "Arnesh Kumar v. State of Bihar",
+            "type_b": "indian_case",
+            "co_cited_articles": 2
+          },
+          {
+            "authority_a": "ADM Jabalpur v. Shivkant Shukla",
+            "type_a": "indian_case",
+            "authority_b": "Maneka Gandhi v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 2
+          },
+          {
+            "authority_a": "Maneka Gandhi v. Union of India",
+            "type_a": "indian_case",
+            "authority_b": "M.C. Mehta v. Union of India",
+            "type_b": "indian_case",
+            "co_cited_articles": 2
+          }
+        ]
+      }
+    }
+  }
+}
