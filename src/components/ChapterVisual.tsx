@@ -19,11 +19,16 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
     story.visualData.timeline ? story.visualData.timeline.length - 1 : 0
   );
 
+  const activeMetricCaption =
+    story.visualType === 'multi-metric' && story.visualData.metricViews
+      ? story.visualData.metricViews[activeMetricIdx]?.caption || story.visualSubtitle
+      : story.visualSubtitle;
+
   return (
     <figure>
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <figcaption className="font-sans text-[16px] font-medium leading-snug text-ink">
-          {story.visualTitle}
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <figcaption className="font-sans text-[14px] leading-snug text-muted">
+          {activeMetricCaption}
         </figcaption>
 
         {story.visualType === 'multi-metric' && story.visualData.metricViews && (
@@ -230,7 +235,7 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
         </div>
       )}
 
-      {/* 4. Interactive Timeline Line */}
+      {/* 4. Interactive Timeline Line (native SVG paths to avoid React 19 hydration freeze) */}
       {story.visualType === 'timeline-line' && story.visualData.timeline && (
         <div className="mt-5">
           {(() => {
@@ -292,22 +297,15 @@ export default function ChapterVisual({ story }: ChapterVisualProps) {
                     );
                   })}
 
-                  <motion.path
-                    d={areaPath}
-                    fill="url(#chapterNewsprintWash)"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5, ease: 'easeOut' }}
-                  />
-                  <motion.path
+                  <path d={areaPath} fill="url(#chapterNewsprintWash)" />
+                  <path
                     d={linePath}
+                    pathLength={1}
                     fill="none"
                     stroke="#B52E24"
                     strokeWidth="2.4"
                     strokeLinejoin="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                    className="svg-line-draw"
                   />
 
                   <line
