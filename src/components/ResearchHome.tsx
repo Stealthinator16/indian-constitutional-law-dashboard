@@ -527,13 +527,7 @@ export default function ResearchHome({
             href={joinBase(baseUrl, 'studies/art145-evasion/')}
             className="group block font-editorial text-[23px] leading-[1.32] tracking-[-0.01em] text-ink transition-colors hover:text-vermilion sm:text-[25px]"
           >
-            Five-judge Constitution Benches decided 40% of Supreme Court rulings in the 1950s; today they decide barely 1%.{' '}
-            <span
-              className="inline-block font-sans text-[19px] text-muted transition-all group-hover:translate-x-0.5 group-hover:text-vermilion"
-              aria-hidden="true"
-            >
-              →
-            </span>
+            Five-judge Constitution Benches decided 40% of Supreme Court rulings in the 1950s; today they decide barely 1%.
           </a>
           <div className="mt-6">
             <AnnualConstitutionBenchChart annualSeries={annualSeries} />
@@ -545,13 +539,7 @@ export default function ResearchHome({
             href={joinBase(baseUrl, 'studies/uapa-bail/')}
             className="group block font-editorial text-[23px] leading-[1.32] tracking-[-0.01em] text-ink transition-colors hover:text-vermilion sm:text-[25px]"
           >
-            Under the same anti-terror law, bail grants swing from 80% in the Bombay High Court down to 25% in Patna.{' '}
-            <span
-              className="inline-block font-sans text-[19px] text-muted transition-all group-hover:translate-x-0.5 group-hover:text-vermilion"
-              aria-hidden="true"
-            >
-              →
-            </span>
+            Under the same anti-terror law, bail grants swing from 80% in the Bombay High Court down to 25% in Patna.
           </a>
           <div className="mt-6">
             <UapaCourtChart />
@@ -563,13 +551,7 @@ export default function ResearchHome({
             href={joinBase(baseUrl, 'studies/threshold-avoidance/')}
             className="group block font-editorial text-[23px] leading-[1.32] tracking-[-0.01em] text-ink transition-colors hover:text-vermilion sm:text-[25px]"
           >
-            More than half of all government courtroom victories end at preliminary doorways before judges ever weigh the evidence.{' '}
-            <span
-              className="inline-block font-sans text-[19px] text-muted transition-all group-hover:translate-x-0.5 group-hover:text-vermilion"
-              aria-hidden="true"
-            >
-              →
-            </span>
+            More than half of all government courtroom victories end at preliminary doorways before judges ever weigh the evidence.
           </a>
           <div className="mt-6">
             <ThresholdDoorwayChart />
@@ -581,13 +563,7 @@ export default function ResearchHome({
             href={joinBase(baseUrl, 'studies/puttaswamy-paradox/')}
             className="group block font-editorial text-[23px] leading-[1.32] tracking-[-0.01em] text-ink transition-colors hover:text-vermilion sm:text-[25px]"
           >
-            After the 2017 privacy ruling, proportionality citations jumped seventeen-fold, yet citizens invoking it outside speech and privacy win barely one in eight cases.{' '}
-            <span
-              className="inline-block font-sans text-[19px] text-muted transition-all group-hover:translate-x-0.5 group-hover:text-vermilion"
-              aria-hidden="true"
-            >
-              →
-            </span>
+            After the 2017 privacy ruling, proportionality citations jumped seventeen-fold, yet citizens invoking it outside speech and privacy win barely one in eight cases.
           </a>
           <div className="mt-6">
             <PuttaswamyParadoxChart />
@@ -604,16 +580,10 @@ export default function ResearchHome({
           <a
             key={story.studyId}
             href={joinBase(baseUrl, `studies/${story.slug}/`)}
-            className="group flex items-baseline justify-between gap-6 py-6"
+            className="group block py-6"
           >
             <span className="font-editorial text-[20.5px] leading-[1.42] text-ink transition-colors group-hover:text-vermilion sm:text-[21.5px]">
               {story.oneLineHook}
-            </span>
-            <span
-              className="shrink-0 font-sans text-[16px] text-muted transition-all group-hover:translate-x-0.5 group-hover:text-vermilion"
-              aria-hidden="true"
-            >
-              →
             </span>
           </a>
         ))}
